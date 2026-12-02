@@ -177,6 +177,9 @@
         .dato { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(243,234,210,0.12); font-size: 0.92rem; text-align: left; }
         .dato span:first-child { color: var(--suave); padding-right: 12px; flex-shrink: 0; }
         .dato b { text-align: right; }
+        .conf-tot { text-align: right; }
+        .conf-tot small { display: block; margin-top: 1px; font-size: 0.68rem; color: var(--suave); opacity: 0.85; }
+        .conf-tot small:empty { display: none; }
         .dato.total b { font: 700 1.3rem var(--serif); color: var(--oro); }
         /* ---------- Prueba: estilo "reloj" solo en el inicio (verde profundo con brillo + dorado cálido) ---------- */
         #home {
@@ -394,10 +397,10 @@
                 <div class="dato"><span>Hora</span><b id="confHora"></b></div>
                 <div class="dato"><span>Servicios</span><b id="confServ"></b></div>
                 <div class="dato"><span>Duración</span><b id="confDur"></b></div>
-                <div class="dato total"><span>Total</span><b id="confTotal"></b></div>
+                <div class="dato total"><span>Total</span><div class="conf-tot"><b id="confTotal"></b><small id="confCup"></small></div></div>
                 <div class="dato"><span>Dirección</span><b>Maceo 254 e/ Cables y Ángel Guerra</b></div>
             </div>
-            <div class="aviso">En unos minutos te enviaremos un mensaje con los datos de tu cita. Puedes tomar una captura de esta pantalla. <b>No necesitas hacer nada más.</b> ¡Nos vemos pronto!</div>
+            <div class="aviso">En unos minutos te enviaremos un mensaje con los datos de tu cita. <b>No necesitas hacer nada más.</b> ¡Nos vemos pronto!</div>
             <button type="button" class="btn btn-oro" onclick="cerrarConfirmacion()">Listo</button>
         </div>
     </div>
@@ -918,7 +921,9 @@ phoneInput.addEventListener('input', async () => {
             document.getElementById('confHora').textContent = timeSelect.value;
             document.getElementById('confServ').textContent = selected.join(', ');
             document.getElementById('confDur').textContent = liveDuration.textContent;
+            total = Math.round(total * 100) / 100;
             document.getElementById('confTotal').textContent = fmtUsd(total);
+            document.getElementById('confCup').textContent = TASA > 0 ? fmtCup(total * TASA) + ' · 1 USD = ' + TASA + ' CUP' : '';
             document.getElementById('confirmBox').classList.add('open');
         }
 
