@@ -5,6 +5,7 @@
     <meta name="description" content="Bienvenido a Mono's Barbería. Especialistas en cortes de caballero, barbas y estilo vintage. Reserva tu cita fácilmente desde nuestra web.">
     <meta name="keywords" content="barbería, corte de cabello, Mono's Barbería, barbero, reserva de citas, barber shop">
     <meta name="author" content="Félix">
+    <meta name="robots" content="noindex, nofollow">
     <meta property="og:title" content="Mono's Barbería">
     <meta property="og:description" content="Agenda tu cita para un corte de nivel profesional.">
     <meta property="og:image" content="https://monosbarberia.github.io/Monos-barber-a/logo.jpg">
@@ -31,7 +32,7 @@
             --verde-2: #234530;
             --crema: #f3ead2;
             --oro: #cbb26a;
-            --oro-grad: linear-gradient(135deg, #f1e1a6 0%, #cbb26a 45%, #a98b40 100%);
+            --oro-grad: linear-gradient(135deg, #f8eab6 0%, #dcc477 26%, #b8973f 62%, #ecd890 100%);
             --linea: rgba(243, 234, 210, 0.2);
             --suave: rgba(243, 234, 210, 0.72);
             --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -57,7 +58,7 @@
 
         /* ---------- Botones ---------- */
         .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0 18px; border-radius: 12px; font: 700 0.95rem var(--sans); letter-spacing: 0.8px; text-transform: uppercase; text-decoration: none; text-align: center; cursor: pointer; border: 1px solid transparent; }
-        .btn-oro { position: relative; overflow: hidden; background-color: var(--oro); background-image: var(--oro-grad); color: var(--verde); box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .btn-oro { position: relative; overflow: hidden; background-color: var(--oro); background-image: var(--oro-grad); color: var(--verde); box-shadow: 0 4px 12px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -2px 4px rgba(120,90,20,0.38); }
         .btn-oro:active { filter: brightness(0.95); }
         .btn-oro:disabled { background-image: none; background-color: rgba(243,234,210,0.1); color: rgba(243,234,210,0.4); box-shadow: none; cursor: not-allowed; }
         .btn-oro:not(:disabled)::after { content: ''; position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent); transform: translateX(-150%) skewX(-20deg); animation: sheen 3s ease-in-out infinite; will-change: transform; pointer-events: none; }
@@ -77,8 +78,8 @@
         #home { background-image: radial-gradient(ellipse 85% 34% at 50% 26%, rgba(96,150,104,0.28), rgba(96,150,104,0)); background-size: 100% 100%; background-repeat: no-repeat; }
         #home .col { flex: 1; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
         .home-top { padding-top: 8px; }
-        .logo { display: block; width: 62%; max-width: 230px; height: auto; margin: 0 auto 8px; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45)); }
-        .marca { margin: 0; font: 700 0.95rem var(--serif); letter-spacing: 5px; text-transform: uppercase; color: var(--oro); }
+        .logo { display: block; width: 70%; max-width: 262px; height: auto; margin: 0 auto 8px; position: relative; left: -2.5%; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45)); }
+        .marca { margin: 0; padding-left: 5px; font: 700 0.95rem var(--serif); letter-spacing: 5px; text-transform: uppercase; color: var(--oro); }
         .home-mid { padding: 14px 0; }
         .slogan { margin: 0 0 6px; font: italic 600 1.4rem/1.2 var(--serif); }
         .bienvenida { margin: 0 auto 18px; max-width: 320px; font-size: 0.88rem; line-height: 1.5; color: var(--suave); }
@@ -104,14 +105,19 @@
         .grp { margin: 18px 0 8px; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--suave); }
 
         .service-row { display: flex; align-items: center; margin-bottom: 10px; }
-        .service-item { flex: 1; display: flex; justify-content: space-between; align-items: center; min-height: 56px; margin-bottom: 0; padding: 0 16px; background: rgba(0,0,0,0.18); border: 1px solid var(--linea); border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; -webkit-user-select: none; user-select: none; transition: background-color 0.2s, border-color 0.2s; }
+        .service-item { flex: 1; display: flex; justify-content: space-between; align-items: center; min-height: 68px; margin-bottom: 0; padding: 8px 16px; background: rgba(0,0,0,0.18); border: 1px solid var(--linea); border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; -webkit-user-select: none; user-select: none; transition: background-color 0.2s, border-color 0.2s; }
         .service-item input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
-        .service-item span:last-child { font: 700 1.4rem var(--serif); color: var(--oro); white-space: nowrap; padding-left: 10px; }
+        .service-item > span:first-child { font-size: 1.1rem; }
+        .precio-box { flex-shrink: 0; text-align: right; padding-left: 10px; line-height: 1.15; }
+        .p-usd { display: block; font: 700 1.45rem var(--serif); color: var(--oro); white-space: nowrap; }
+        .p-tasa { display: block; margin-top: 2px; font: 400 0.66rem var(--sans); letter-spacing: 0.2px; color: var(--suave); opacity: 0.8; white-space: nowrap; }
+        .p-tasa:empty { display: none; }
         .service-item.selected { background-color: var(--oro); background-image: var(--oro-grad); border-color: var(--oro); color: var(--verde); }
-        .service-item.selected span:last-child { color: var(--verde); }
-        .service-row + .service-row, .extras .service-item { margin-top: 0; }
-        .extras .service-item { margin-bottom: 10px; }
+        .service-item.selected .p-usd, .service-item.selected .p-tasa { color: var(--verde); }
         .info-btn { flex-shrink: 0; width: 40px; height: 40px; margin-left: 8px; border-radius: 50%; border: 1px solid rgba(243,234,210,0.3); background: transparent; color: var(--suave); font: italic 700 1.1rem var(--serif); cursor: pointer; padding: 0; }
+
+        .tasa-nota { margin: 6px 2px 0; font-size: 0.72rem; text-align: center; color: var(--suave); }
+        .cortesia { margin: 14px 0 0; padding: 12px 14px; background: rgba(0,0,0,0.25); border-left: 3px solid var(--oro); border-radius: 8px; font-size: 0.9rem; line-height: 1.45; }
 
         /* ---------- Barra inferior ---------- */
         .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background-color: #162b1b; border-top: 1px solid var(--linea); padding: 10px 20px 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
@@ -167,7 +173,60 @@
         .dato span:first-child { color: var(--suave); padding-right: 12px; flex-shrink: 0; }
         .dato b { text-align: right; }
         .dato.total b { font: 700 1.3rem var(--serif); color: var(--oro); }
-        @media (max-height: 640px) { .logo { width: 48%; } .bienvenida { margin-bottom: 12px; } }
+        /* ---------- Prueba: estilo "reloj" solo en el inicio (verde profundo con brillo + dorado cálido) ---------- */
+        #home {
+            background-color: #16301d;
+            background-image:
+                radial-gradient(ellipse 80% 38% at 50% 24%, rgba(46, 160, 96, 0.30), rgba(46, 160, 96, 0) 70%),
+                linear-gradient(160deg, #21502f 0%, #1a3d25 45%, #122a19 100%);
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+        #home .marca {
+            background: linear-gradient(180deg, #f6e7ad 0%, #cbb26a 55%, #a98b40 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+        #home .card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 45%, rgba(0,0,0,0.18) 100%);
+            border-color: rgba(240, 220, 150, 0.28);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.10);
+        }
+        #home .btn-oro { background-image: linear-gradient(135deg, #f6e7ad 0%, #d9bf72 38%, #b8963f 72%, #8f7430 100%); }
+        #home .field-wrap:focus-within { border-color: #46c283; box-shadow: 0 0 0 3px rgba(70, 194, 131, 0.18); }
+        #home .btn-line { border-color: rgba(240, 220, 150, 0.28); }
+
+        /* ===== ESTILO RELOJ (todo estático: degradados y sombras suaves, sin filtros ni blur) ===== */
+        body { background-color: #173620; }
+        .screen {
+            --g1: 0.20; --g2: 0.10;
+            --fondo:
+                radial-gradient(ellipse 80% 36% at 50% 16%, rgba(52,170,102,var(--g1)) 0%, rgba(30,110,66,var(--g2)) 42%, rgba(28,56,35,0) 78%),
+                radial-gradient(ellipse 120% 55% at 12% 0%, rgba(255,255,255,0.06), rgba(255,255,255,0) 60%),
+                linear-gradient(180deg, #1f4a2c 0%, #163220 100%);
+        }
+        #home { --g1: 0.40; --g2: 0.20; }
+        .screen, #home { background-color: #173620; background-image: var(--fondo); background-size: 100% 100%; background-repeat: no-repeat; }
+        .logo { filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45)) drop-shadow(0 0 14px rgba(63,194,122,0.22)); }
+        .marca { background: linear-gradient(180deg, #f6e7b0 0%, #cdb06a 55%, #a98b40 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+        .stitch::after { border-color: rgba(214,190,112,0.55); }
+        .card { background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 40%, rgba(0,0,0,0.20) 100%); border-color: rgba(214,190,112,0.38); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.14), inset -1px -1px 0 rgba(0,0,0,0.28), 0 10px 24px rgba(0,0,0,0.42); }
+        .field-wrap { background: rgba(0,0,0,0.32); border-color: rgba(214,190,112,0.30); box-shadow: inset 0 2px 5px rgba(0,0,0,0.38); }
+        .field-wrap:focus-within { border-color: #4fd18b; box-shadow: inset 0 2px 5px rgba(0,0,0,0.38), 0 0 0 2px rgba(63,194,122,0.30); }
+        .service-item { background-image: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(0,0,0,0.16)); border-color: rgba(214,190,112,0.28); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.08), inset -1px -1px 0 rgba(0,0,0,0.22); }
+        .service-item.selected { border-color: #dcc477; box-shadow: 0 3px 10px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -2px 4px rgba(120,90,20,0.38); }
+        .info-btn { border-color: rgba(214,190,112,0.38); }
+        input[type="date"], select { background-color: rgba(0,0,0,0.32); border-color: rgba(214,190,112,0.30); box-shadow: inset 0 2px 5px rgba(0,0,0,0.38); }
+        input[type="date"]:focus, select:focus { border-color: #4fd18b; box-shadow: inset 0 2px 5px rgba(0,0,0,0.38), 0 0 0 2px rgba(63,194,122,0.30); }
+        .btn-line { border-color: rgba(214,190,112,0.38); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.08), inset -1px -1px 0 rgba(0,0,0,0.25); }
+        .bar { background-color: #132c1a; background-image: linear-gradient(180deg, #183623, #112718); border-top-color: rgba(214,190,112,0.38); }
+        .modal { background-color: #1d4029; background-image: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(0,0,0,0.20)); border-color: rgba(214,190,112,0.40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.12), 0 16px 40px rgba(0,0,0,0.5); }
+        .info-tooltip { border-color: rgba(214,190,112,0.4); }
+        /* ===== fin ESTILO RELOJ ===== */
+
+        @media (max-height: 640px) { .logo { width: 56%; } .bienvenida { margin-bottom: 12px; } }
         @media (max-width: 340px) { .quick .btn-line { font-size: 0.7rem; letter-spacing: 0.3px; } .titulo h2 { font-size: 1.7rem; } }
         @media (prefers-reduced-motion: reduce) { .btn-oro::after { animation: none; } }
     </style>
@@ -214,56 +273,46 @@
             <div class="grp">Corte y arreglo</div>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'main-cut')">
-                        <span><input type="checkbox" name="service" value="Corte sencillo" data-price="400" data-group="main-cut" data-name="Corte sencillo"> Corte sencillo</span>
-                        <span>$400</span>
+                        <span><input type="checkbox" name="service" value="Corte sencillo" data-price="0.70" data-group="main-cut" data-name="Corte sencillo"> Corte sencillo</span>
+                        <span class="precio-box"><b class="p-usd">$0.70 USD</b><small class="p-tasa"></small></span>
                     </label>
                     <button type="button" class="info-btn" data-info="Corte con tijera o con máquina sencillo. También puede ser un afeitado completo de cabeza." aria-label="Más información">i</button>
                 </div>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'main-cut')">
-                        <span><input type="checkbox" name="service" value="Degradado" data-price="650" data-group="main-cut" data-name="Degradado"> Degradado</span>
-                        <span>$650</span>
+                        <span><input type="checkbox" name="service" value="Degradado" data-price="1.00" data-group="main-cut" data-name="Degradado"> Degradado</span>
+                        <span class="precio-box"><b class="p-usd">$1.00 USD</b><small class="p-tasa"></small></span>
                     </label>
                     <button type="button" class="info-btn" data-info="Corte degradado desde el cero o desde el afeitado, hasta el número que desee, según el tipo de corte y estilo que se vaya a realizar." aria-label="Más información">i</button>
                 </div>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Barba" data-price="150" data-group="addon" data-name="Barba"> Barba</span>
-                        <span>$150</span>
+                        <span><input type="checkbox" name="service" value="Barba" data-price="0.30" data-group="addon" data-name="Barba"> Barba</span>
+                        <span class="precio-box"><b class="p-usd">$0.30 USD</b><small class="p-tasa"></small></span>
                     </label>
                     <button type="button" class="info-btn" data-info="Perfilado de barba o afeitado completo, según la preferencia del cliente." aria-label="Más información">i</button>
                 </div>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Diseño Personalizado" data-price="100" data-group="addon" data-name="Diseño Personalizado"> Diseño Personalizado</span>
-                        <span>$100</span>
+                        <span><input type="checkbox" name="service" value="Diseño Personalizado" data-price="0.20" data-group="addon" data-name="Diseño Personalizado"> Diseño Personalizado</span>
+                        <span class="precio-box"><b class="p-usd">$0.20 USD</b><small class="p-tasa"></small></span>
                     </label>
                     <button type="button" class="info-btn" data-info="Diseño personalizado que puede incluir dibujos o figuras a elección del cliente." aria-label="Más información">i</button>
                 </div>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Peinado" data-price="200" data-group="addon" data-name="Peinado"> Peinado</span>
-                        <span>$200</span>
+                        <span><input type="checkbox" name="service" value="Peinado" data-price="0.30" data-group="addon" data-name="Peinado"> Peinado</span>
+                        <span class="precio-box"><b class="p-usd">$0.30 USD</b><small class="p-tasa"></small></span>
                     </label>
                     <button type="button" class="info-btn" data-info="Peinado y estilizado con los productos disponibles en el momento." aria-label="Más información">i</button>
                 </div>
 
-            <div class="grp">Para acompañar</div>
-            <div class="extras">
-                <label class="service-item" onclick="toggleExtra(this, 'cafeCheck')">
-                    <span><input type="checkbox" id="cafeCheck" data-price="40" data-name="Café expresso"> Café expresso</span>
-                    <span>+$40</span>
-                </label>
-                <label class="service-item" onclick="toggleExtra(this, 'ponqueCheck')">
-                    <span><input type="checkbox" id="ponqueCheck" data-price="100" data-name="Ponquecito casero"> Ponquecito casero</span>
-                    <span>+$100</span>
-                </label>
-
-            </div>
+            <p class="tasa-nota hidden" id="tasaNota"></p>
+            <p class="cortesia hidden" id="avisoPonque">Tu corte incluye un ponquecito de cortesía, si lo deseas.</p>
         </div>
         <div class="bar">
             <div class="col">
-                <div><small class="js-dur">Elige un servicio</small><span class="total js-total">$0</span></div>
+                <div><small class="js-dur">Elige un servicio</small><span class="total js-total">$0.00 USD</span></div>
                 <button type="button" class="btn btn-oro" id="btnToDate" disabled>Siguiente</button>
             </div>
         </div>
@@ -286,9 +335,9 @@
                     <label class="lab" for="time">Hora</label>
                     <select id="time" required disabled><option value="">Selecciona fecha primero...</option></select>
                 </div>
-                <div class="card stitch resumen">
+                <div class="card stitch resumen hidden">
                     <div><small>Duración</small><b id="live-duration">--</b></div>
-                    <div class="t"><small>Total</small><b id="live-total">$0</b></div>
+                    <div class="t"><small>Total</small><b id="live-total">$0.00 USD</b></div>
                 </div>
                 <div class="card stitch terms">
                     <p class="terms-t">Términos de reserva</p>
@@ -385,7 +434,25 @@
         const tooltip = document.getElementById('globalTooltip');
         const bookingForm = document.getElementById('bookingForm');
         const howBox = document.getElementById('howBox');
-
+// ---- Clientes bloqueados ----
+const bloqCache = {};
+async function telBloqueado() {
+    const t = phoneInput.value.trim();
+    if (!/^[0-9]{8}$/.test(t)) return false;
+    if (bloqCache[t] !== undefined) return bloqCache[t];
+    try {
+        const { data, error } = await window.supabaseClient.rpc('telefono_bloqueado', { p_tel: t });
+        if (error) throw error;
+        bloqCache[t] = (data === true);
+    } catch (e) { return false; }
+    return bloqCache[t];
+}
+let _estabaBloqueado = false;
+phoneInput.addEventListener('input', async () => {
+    const b = await telBloqueado();
+    if (dateInput.value && b !== _estabaBloqueado) updateTimeSlots();
+    _estabaBloqueado = b;
+});
         function nuevoUUID() {
             if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
             return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
@@ -516,39 +583,32 @@
             }
             updateSummary();
         }
-        function toggleExtra(label, id) {
-            const cb = document.getElementById(id);
-            cb.checked = !cb.checked;
-            label.classList.toggle('selected', cb.checked);
-            updateSummary();
-        }
         function getSelectedBlocksCount() {
             return document.querySelectorAll('input[name="service"]:checked').length <= 1 ? 1 : 2;
         }
 
         function updateSummary() {
-            let total = 0, selectedCount = 0, isDegradado = false, addonsCount = 0;
+            let total = 0, selectedCount = 0, isDegradado = false, addonsCount = 0, conPonque = false;
             document.querySelectorAll('input[name="service"]').forEach(cb => {
                 if (cb.checked) {
                     selectedCount++;
-                    total += parseInt(cb.getAttribute('data-price'));
+                    total += parseFloat(cb.getAttribute('data-price'));
                     if (cb.value === 'Degradado') isDegradado = true;
+                    if (cb.value === 'Degradado' || cb.value === 'Corte sencillo') conPonque = true;
                     if (cb.getAttribute('data-group') === 'addon') addonsCount++;
                 }
             });
-            ['cafeCheck', 'ponqueCheck'].forEach(id => {
-                const cb = document.getElementById(id);
-                if (cb && cb.checked) total += parseInt(cb.getAttribute('data-price'));
-            });
+            total = Math.round(total * 100) / 100;
             let durationText = '--';
             if (selectedCount === 1) durationText = '30 minutos';
             else if (isDegradado && addonsCount === 3) durationText = '1 hora y 30 min';
             else if (selectedCount > 1) durationText = '1 hora aprox.';
 
-            liveTotal.textContent = '$' + total;
+            liveTotal.textContent = fmtUsd(total);
             liveDuration.textContent = durationText;
-            document.querySelectorAll('.js-total').forEach(e => { e.textContent = '$' + total; });
+            document.querySelectorAll('.js-total').forEach(e => { e.textContent = fmtUsd(total); });
             document.querySelectorAll('.js-dur').forEach(e => { e.textContent = durationText === '--' ? 'Elige un servicio' : durationText; });
+            document.getElementById('avisoPonque').classList.toggle('hidden', !conPonque);
             btnToDate.disabled = selectedCount === 0;
             validateSubmit();
             if (dateInput.value && datetimeScreen.classList.contains('active')) updateTimeSlots();
@@ -631,6 +691,7 @@
                     return nextSlot ? freeSlots.includes(nextSlot) : false;
                 });
             }
+            if (await telBloqueado()) availableSlots = [];
             if (availableSlots.length === 0) {
                 timeSelect.innerHTML = '<option value="">No hay turnos disponibles este día</option>';
                 timeSelect.disabled = true;
@@ -704,20 +765,42 @@
 
         // Precios desde Supabase (si falla, se quedan los que ya están escritos)
         function normKey(s) { return String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+        function fmtUsd(n) { return '$' + (Math.round((+n || 0) * 100) / 100).toFixed(2) + ' USD'; }
         async function cargarPrecios() {
             try {
-                const { data, error } = await window.supabaseClient.from('precios').select('servicio,precio');
-                if (error || !data || !data.length) return;
-                const mapa = {};
-                data.forEach(r => { mapa[normKey(r.servicio)] = parseInt(r.precio); });
-                document.querySelectorAll('input[data-price]').forEach(inp => {
-                    const precio = mapa[normKey(inp.getAttribute('data-name') || inp.value)];
-                    if (!Number.isFinite(precio)) return;
-                    inp.setAttribute('data-price', precio);
-                    const etiqueta = inp.closest('.service-item').querySelector(':scope > span:last-child');
-                    if (etiqueta) etiqueta.textContent = (inp.id ? '+$' : '$') + precio;
-                });
-                updateSummary();
+                const { data, error } = await window.supabaseClient.from('precios').select('servicio,precio_usd');
+                if (!error && data && data.length) {
+                    const mapa = {};
+                    data.forEach(r => { const v = parseFloat(r.precio_usd); if (Number.isFinite(v)) mapa[normKey(r.servicio)] = v; });
+                    document.querySelectorAll('input[name="service"]').forEach(inp => {
+                        const precio = mapa[normKey(inp.getAttribute('data-name') || inp.value)];
+                        if (!Number.isFinite(precio)) return;
+                        inp.setAttribute('data-price', precio);
+                        const et = inp.closest('.service-item').querySelector('.p-usd');
+                        if (et) et.textContent = fmtUsd(precio);
+                    });
+                    updateSummary();
+                }
+            } catch (e) {}
+            cargarTasa();
+        }
+        // Tasa del día (si falla, simplemente no se muestra y la reserva sigue funcionando)
+        async function cargarTasa() {
+            try {
+                const { data, error } = await window.supabaseClient.rpc('obtener_tasa');
+                if (error || !data) return;
+                const t = parseFloat(data.tasa);
+                if (!Number.isFinite(t) || t <= 0) return;
+                document.querySelectorAll('.p-tasa').forEach(e => { e.textContent = '1 USD = ' + t + ' CUP'; });
+                if (data.fecha && data.fecha !== getTodayStr()) {
+                    const p = String(data.fecha).split('-');
+                    if (p.length === 3) {
+                        const mes = new Intl.DateTimeFormat('es-ES', { month: 'short' }).format(new Date(+p[0], +p[1] - 1, +p[2])).replace('.', '');
+                        const nota = document.getElementById('tasaNota');
+                        nota.textContent = 'Tasa registrada el ' + parseInt(p[2], 10) + ' ' + mes;
+                        nota.classList.remove('hidden');
+                    }
+                }
             } catch (e) {}
         }
         if (window.supabaseClient) cargarPrecios();
@@ -740,16 +823,11 @@
             let totalReserva = 0;
             document.querySelectorAll('input[name="service"]:checked').forEach(cb => {
                 serviciosElegidos.push(cb.value);
-                totalReserva += parseInt(cb.getAttribute('data-price'));
+                totalReserva += parseFloat(cb.getAttribute('data-price'));
             });
-            [{ id: 'cafeCheck', label: 'Cafe expresso' }, { id: 'ponqueCheck', label: 'Ponquecito casero' }].forEach(ex => {
-                const cb = document.getElementById(ex.id);
-                if (cb && cb.checked) {
-                    serviciosElegidos.push(ex.label);
-                    totalReserva += parseInt(cb.getAttribute('data-price'));
-                }
-            });
+            
 
+            totalReserva = Math.round(totalReserva * 100) / 100;
             const reservaId = nuevoUUID();
             const filas = getSlotsForBooking(turnoSeleccionado).map(turno => ({
                 fecha, turno, nombre, telefono,
@@ -757,7 +835,8 @@
                 notificado: false,
                 estado: 'ocupado',
                 servicios: serviciosElegidos.join(', '),
-                total: totalReserva
+                total: 0,
+                total_usd: totalReserva
             }));
 
             const textoOriginal = submitBtn.textContent;
@@ -777,7 +856,10 @@
                 validateSubmit();
                 if (error.message && error.message.includes('LIMITE_SEMANAL')) {
                     alert('Este numero de telefono ya tiene 3 citas reservadas esta semana. Si necesitas otro turno, escribenos directo por WhatsApp.');
-                } else if (error.code === '23505') {
+                } else if (error.message && error.message.includes('CLIENTE_BLOQUEADO')) {
+    alert('Ese horario se acaba de ocupar. Elige otro turno disponible.');
+    updateTimeSlots();
+} else if (error.code === '23505') {
                     alert('Ese horario se acaba de ocupar. Elige otro turno disponible.');
                     updateTimeSlots();
                 } else if (error.message && error.message.includes('BLOQUEADO')) {
@@ -804,28 +886,22 @@
             let total = 0;
             document.querySelectorAll('input[name="service"]:checked').forEach(cb => {
                 selected.push(cb.value);
-                total += parseInt(cb.getAttribute('data-price'));
+                total += parseFloat(cb.getAttribute('data-price'));
             });
-            [{ id: 'cafeCheck', label: 'Café expresso' }, { id: 'ponqueCheck', label: 'Ponquecito casero' }].forEach(ex => {
-                const cb = document.getElementById(ex.id);
-                if (cb && cb.checked) {
-                    selected.push(ex.label);
-                    total += parseInt(cb.getAttribute('data-price'));
-                }
-            });
+            
             document.getElementById('confNombre').textContent = 'Gracias por elegirnos, ' + nombre.split(' ')[0] + '.';
             document.getElementById('confDia').textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + ' ' + p[2] + '/' + p[1] + '/' + p[0];
             document.getElementById('confHora').textContent = timeSelect.value;
             document.getElementById('confServ').textContent = selected.join(', ');
             document.getElementById('confDur').textContent = liveDuration.textContent;
-            document.getElementById('confTotal').textContent = '$' + total;
+            document.getElementById('confTotal').textContent = fmtUsd(total);
             document.getElementById('confirmBox').classList.add('open');
         }
 
         function cerrarConfirmacion() {
             document.getElementById('confirmBox').classList.remove('open');
             document.querySelectorAll('.service-item.selected').forEach(el => el.classList.remove('selected'));
-            document.querySelectorAll('input[name="service"], #cafeCheck, #ponqueCheck').forEach(cb => { cb.checked = false; });
+            document.querySelectorAll('input[name="service"]').forEach(cb => { cb.checked = false; });
             dateInput.value = '';
             acceptTerms.checked = false;
             submitBtn.textContent = 'Confirmar';
@@ -839,6 +915,23 @@
         validarLogin();
         updateSummary();
         window.scrollTo(0, 0);
+
+        // Al volver a la web, se recarga con la versión más nueva.
+        // En el inicio: tras 15 s fuera. A mitad de una reserva: tras 10 min (para no perder lo que eligió).
+        let ocultoDesde = 0;
+        function recargarFresco() { location.replace(location.pathname + '?r=' + Date.now()); }
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) { ocultoDesde = Date.now(); return; }
+            if (!ocultoDesde) return;
+            const fuera = Date.now() - ocultoDesde;
+            ocultoDesde = 0;
+            const enFlujo = !homeScreen.classList.contains('active');
+            const ventana = document.getElementById('confirmBox').classList.contains('open');
+            if (!ventana && fuera > (enFlujo ? 600000 : 15000)) recargarFresco();
+        });
+        window.addEventListener('pageshow', function(e) {
+            if (e.persisted && homeScreen.classList.contains('active') && !document.getElementById('confirmBox').classList.contains('open')) recargarFresco();
+        });
     </script>
 </body>
 </html>
