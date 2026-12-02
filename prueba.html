@@ -54,7 +54,7 @@
 
         .screen { display: none; min-height: 100vh; min-height: 100dvh; flex-direction: column; padding: 16px 20px 20px; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
         .screen.active { display: flex; }
-        .screen.con-barra { padding-bottom: 110px; }
+        .screen.con-barra { padding-bottom: 135px; }
 
         /* ---------- Botones ---------- */
         .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0 18px; border-radius: 12px; font: 700 0.95rem var(--sans); letter-spacing: 0.8px; text-transform: uppercase; text-decoration: none; text-align: center; cursor: pointer; border: 1px solid transparent; }
@@ -116,6 +116,8 @@
         .service-item.selected .p-usd, .service-item.selected .p-tasa { color: var(--verde); }
         .info-btn { flex-shrink: 0; width: 40px; height: 40px; margin-left: 8px; border-radius: 50%; border: 1px solid rgba(243,234,210,0.3); background: transparent; color: var(--suave); font: italic 700 1.1rem var(--serif); cursor: pointer; padding: 0; }
 
+        .bar .total-cup { margin-top: 1px; font-size: 0.68rem; opacity: 0.85; }
+        .bar .total-cup:empty { display: none; }
         .tasa-nota { margin: 6px 2px 0; font-size: 0.72rem; text-align: center; color: var(--suave); }
         .cortesia { margin: 14px 0 0; padding: 12px 14px; background: rgba(0,0,0,0.25); border-left: 3px solid var(--oro); border-radius: 8px; font-size: 0.9rem; line-height: 1.45; }
 
@@ -312,7 +314,7 @@
         </div>
         <div class="bar">
             <div class="col">
-                <div><small class="js-dur">Elige un servicio</small><span class="total js-total">$0.00 USD</span></div>
+                <div><small class="js-dur">Elige un servicio</small><span class="total js-total">$0.00 USD</span><small class="total-cup" id="totalCup"></small></div>
                 <button type="button" class="btn btn-oro" id="btnToDate" disabled>Siguiente</button>
             </div>
         </div>
@@ -604,6 +606,8 @@ phoneInput.addEventListener('input', async () => {
             else if (isDegradado && addonsCount === 3) durationText = '1 hora y 30 min';
             else if (selectedCount > 1) durationText = '1 hora aprox.';
 
+            ultimoTotal = total;
+            pintaCambio();
             liveTotal.textContent = fmtUsd(total);
             liveDuration.textContent = durationText;
             document.querySelectorAll('.js-total').forEach(e => { e.textContent = fmtUsd(total); });
@@ -765,6 +769,16 @@ phoneInput.addEventListener('input', async () => {
 
         // Precios desde Supabase (si falla, se quedan los que ya están escritos)
         function normKey(s) { return String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+        let TASA = 0, ultimoTotal = 0;
+        function fmtCup(n) { return '= ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' CUP'; }
+        function pintaCambio() {
+            document.querySelectorAll('input[name="service"]').forEach(inp => {
+                const et = inp.closest('.service-item').querySelector('.p-tasa');
+                if (et) et.textContent = TASA > 0 ? fmtCup(parseFloat(inp.getAttribute('data-price')) * TASA) : '';
+            });
+            const tc = document.getElementById('totalCup');
+            if (tc) tc.textContent = (TASA > 0 && ultimoTotal > 0) ? fmtCup(ultimoTotal * TASA) : '';
+        }
         function fmtUsd(n) { return '$' + (Math.round((+n || 0) * 100) / 100).toFixed(2) + ' USD'; }
         async function cargarPrecios() {
             try {
@@ -791,14 +805,16 @@ phoneInput.addEventListener('input', async () => {
                 if (error || !data) return;
                 const t = parseFloat(data.tasa);
                 if (!Number.isFinite(t) || t <= 0) return;
-                document.querySelectorAll('.p-tasa').forEach(e => { e.textContent = '1 USD = ' + t + ' CUP'; });
+                TASA = t;
+                pintaCambio();
+                const nota = document.getElementById('tasaNota');
+                nota.textContent = '1 USD = ' + t + ' CUP · referencial';
+                nota.classList.remove('hidden');
                 if (data.fecha && data.fecha !== getTodayStr()) {
                     const p = String(data.fecha).split('-');
                     if (p.length === 3) {
                         const mes = new Intl.DateTimeFormat('es-ES', { month: 'short' }).format(new Date(+p[0], +p[1] - 1, +p[2])).replace('.', '');
-                        const nota = document.getElementById('tasaNota');
-                        nota.textContent = 'Tasa registrada el ' + parseInt(p[2], 10) + ' ' + mes;
-                        nota.classList.remove('hidden');
+                        nota.textContent = '1 USD = ' + t + ' CUP · tasa del ' + parseInt(p[2], 10) + ' ' + mes + ' · referencial';
                     }
                 }
             } catch (e) {}
