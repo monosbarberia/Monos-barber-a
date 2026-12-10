@@ -122,7 +122,7 @@
         .prox-banner { margin: 18px 0 12px; padding: 10px 14px; text-align: center; background: linear-gradient(135deg, rgba(203,178,106,0.18), rgba(0,0,0,0.22)); border: 1px dashed rgba(214,190,112,0.7); border-radius: 12px; }
         .prox-banner b { display: block; font: 700 1.25rem/1.2 var(--serif); letter-spacing: 3px; text-transform: uppercase; color: var(--oro); }
         .prox-banner small { display: block; margin-top: 2px; font-size: 0.74rem; color: var(--suave); }
-        .cortesia { margin: 14px 0 0; padding: 12px 14px; background: rgba(0,0,0,0.25); border-left: 3px solid var(--oro); border-radius: 8px; font-size: 0.9rem; line-height: 1.45; }
+        .cortesia { margin: -4px 6px 12px; font-size: 0.8rem; line-height: 1.35; color: var(--suave); }
 
         /* ---------- Barra inferior ---------- */
         .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background-color: #162b1b; border-top: 1px solid var(--linea); padding: 10px 20px 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
@@ -286,6 +286,7 @@
                     </label>
                     <button type="button" class="info-btn" data-info="Corte con tijera o con máquina sencillo. También puede ser un afeitado completo de cabeza." aria-label="Más información">i</button>
                 </div>
+                <p class="cortesia hidden" data-for="Corte sencillo">Incluye un ponquecito de cortesía, si lo deseas.</p>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'main-cut')">
                         <span><input type="checkbox" name="service" value="Degradado" data-price="1.00" data-group="main-cut" data-name="Degradado"> Degradado</span>
@@ -293,6 +294,7 @@
                     </label>
                     <button type="button" class="info-btn" data-info="Corte degradado desde el cero o desde el afeitado, hasta el número que desee, según el tipo de corte y estilo que se vaya a realizar." aria-label="Más información">i</button>
                 </div>
+                <p class="cortesia hidden" data-for="Degradado">Incluye un ponquecito de cortesía, si lo deseas.</p>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
                         <span><input type="checkbox" name="service" value="Barba" data-price="0.30" data-group="addon" data-name="Barba"> Barba</span>
@@ -346,7 +348,6 @@
                     <button type="button" class="info-btn" data-info="Tratamiento de mascarilla facial con carbón activado." aria-label="Más información">i</button>
                 </div>
 
-            <p class="cortesia hidden" id="avisoPonque">Tu corte incluye un ponquecito de cortesía, si lo deseas.</p>
         </div>
         <div class="bar">
             <div class="col">
@@ -632,12 +633,11 @@ phoneInput.addEventListener('input', async () => {
         }
 
         function updateSummary() {
-            let total = 0, selectedCount = 0, conPonque = false;
+            let total = 0, selectedCount = 0;
             document.querySelectorAll('input[name="service"]').forEach(cb => {
                 if (cb.checked) {
                     selectedCount++;
                     total += parseFloat(cb.getAttribute('data-price'));
-                    if (cb.value === 'Degradado' || cb.value === 'Corte sencillo') conPonque = true;
                 }
             });
             total = Math.round(total * 100) / 100;
@@ -650,7 +650,7 @@ phoneInput.addEventListener('input', async () => {
             liveDuration.textContent = durationText;
             document.querySelectorAll('.js-total').forEach(e => { e.textContent = fmtUsd(total); });
             document.querySelectorAll('.js-dur').forEach(e => { e.textContent = durationText === '--' ? 'Elige un servicio' : durationText; });
-            document.getElementById('avisoPonque').classList.toggle('hidden', !conPonque);
+            document.querySelectorAll('.cortesia').forEach(el => { const cb = document.querySelector('input[name="service"][value="' + el.dataset.for + '"]'); el.classList.toggle('hidden', !(cb && cb.checked)); });
             btnToDate.disabled = selectedCount === 0 || selectedCount > MAX_BLOQUES;
             validateSubmit();
             if (dateInput.value && datetimeScreen.classList.contains('active')) updateTimeSlots();
