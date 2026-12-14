@@ -45,6 +45,10 @@ h1{margin:10px 0 2px;font:700 2.3rem/1.1 var(--serif);color:var(--oro)}
 .qty{display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.3);border:1px solid var(--linea);border-radius:12px;min-height:40px}
 .qty button{width:42px;height:40px;background:none;border:0;color:var(--oro);font-size:1.4rem;cursor:pointer}
 .qty b{font-variant-numeric:lining-nums}
+.promo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;background:linear-gradient(135deg,rgba(203,178,106,.22),rgba(0,0,0,.2));box-shadow:inset 1px 1px 0 rgba(255,255,255,.1)}
+.promo b{display:block;font:700 1.35rem/1.1 var(--serif);color:var(--oro)}
+.promo span{display:block;margin-top:2px;font-size:.82rem;color:var(--suave)}
+.promo .btn{width:auto;min-width:104px;flex-shrink:0;text-decoration:none}
 .msg{grid-column:1/-1;text-align:center;color:var(--suave);padding:24px 0}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(180deg,#183623,#112718);border-top:1px solid var(--linea);padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar .w{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -87,9 +91,11 @@ textarea.f{height:auto;padding:12px 14px;resize:vertical}
     <a class="res" id="lnkRes" href="prueba.html">Reservar cita</a>
   </div>
   <h1>Tienda</h1>
-  <p class="sub">Productos profesionales para tu cuidado. Recógelos en la barbería o pídelos a domicilio.</p>
+  <p class="sub">Productos profesionales para tu cuidado. Recógelos en la barbería o recíbelos con entrega.</p>
+  <aside class="promo"><div><b>Reserva tu cita</b><span>Corte, barba y más. Elige tu día y hora en minutos.</span></div><a class="btn sm lnkres" href="prueba.html">Reservar</a></aside>
   <nav class="chips" id="chips" aria-label="Categorías"></nav>
   <main class="grid" id="grid"><p class="msg">Cargando productos...</p></main>
+  <aside class="promo" style="margin-top:18px"><div><b>Completa tu look</b><span>Después de tus productos, un buen corte. Reserva tu turno.</span></div><a class="btn sm lnkres" href="prueba.html">Reservar</a></aside>
 </div>
 <div class="bar hidden" id="bar"><div class="w">
   <div><small id="bN">0 productos</small><span class="tot" id="bT">$0.00 USD</span><small id="bC"></small></div>
@@ -111,7 +117,7 @@ cargarSB(0);
 </script>
 <script>
 const URL_RESERVAS="prueba.html",MAX_QTY=20;
-document.getElementById("lnkRes").href=URL_RESERVAS;
+document.querySelectorAll("#lnkRes,.lnkres").forEach(a=>{a.href=URL_RESERVAS});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgUrl=p=>p?SB_URL+"/storage/v1/object/public/productos/"+encodeURIComponent(p):"";
@@ -193,7 +199,7 @@ function abrirCarrito(){
   <div id="cLista"></div>
   <span class="lab">¿Cómo lo quieres?</span>
   <div class="ops"><button type="button" class="op on" id="opR" onclick="tipo('recoger')">Recoger<small>En la barbería</small></button>
-  <button type="button" class="op" id="opD" onclick="tipo('domicilio')">A domicilio<small id="opDs">Costo adicional</small></button></div>
+  <button type="button" class="op" id="opD" onclick="tipo('domicilio')">Entrega<small id="opDs">Costo adicional</small></button></div>
   <div class="nota" id="cNota"></div>
   <span class="lab">Nombre</span><input class="f" id="fNom" maxlength="60" autocomplete="name" placeholder="Tu nombre" value="${esc(nom)}">
   <span class="lab">Teléfono</span><input class="f" id="fTel" type="tel" inputmode="numeric" maxlength="8" autocomplete="tel" placeholder="8 dígitos" value="${esc(tel)}">
@@ -218,10 +224,10 @@ function pintaCarrito(){
   $("#opDs").textContent=dom?"+ "+cup(dom):"Costo adicional";
   const rec=INFO&&INFO.recogida?INFO.recogida:"en horario de atención";
   $("#cNota").innerHTML=ORD.tipo==="domicilio"
-    ?`<b>Entrega a domicilio:</b> ${esc(INFO&&INFO.entrega?INFO.entrega.texto:"te confirmaremos la hora")}.`
+    ?`<b>Entrega:</b> ${esc(INFO&&INFO.entrega?INFO.entrega.texto:"te confirmaremos la fecha")}.<br><small>Los pedidos hechos antes de las 5:30 pm se entregan el mismo día; después, al día siguiente.</small>`
     :`<b>Recógelo en:</b> Maceo 254 e/ Cables y Ángel Guerra, ${esc(rec)}.`;
   const t=totales(),dm=ORD.tipo==="domicilio"?dom:0;
-  $("#cTot").innerHTML=`<div><span>Productos</span><span>${usd(t.u)}${T?" (= "+cup(t.u*T)+")":""}</span></div>`+(dm?`<div><span>Domicilio</span><span>${cup(dm)}</span></div>`:"")+
+  $("#cTot").innerHTML=`<div><span>Productos</span><span>${usd(t.u)}${T?" (= "+cup(t.u*T)+")":""}</span></div>`+(dm?`<div><span>Entrega</span><span>${cup(dm)}</span></div>`:"")+
     `<div class="gt"><span>Total</span><span>${T?cup(t.u*T+dm):usd(t.u)+(dm?" + "+cup(dm):"")}</span></div>`;
 }
 async function enviar(){
@@ -251,7 +257,7 @@ function exito(d,nombre){
   const dom=d.tipo==="domicilio",T=+d.tasa>0?+d.tasa:0;
   abrir(`<div class="sh"><h2>¡Gracias por tu compra, ${esc(nombre.split(" ")[0])}!</h2><button class="x" aria-label="Cerrar" onclick="cerrar()">&#10005;</button></div>
   <p class="desc">Recibimos tu pedido <b>#${esc(d.id)}</b>.</p>
-  <div class="sum"><div><span>Productos</span><span>${usd(+d.subtotal_usd)}${T?" (= "+cup(d.subtotal_usd*T)+")":""}</span></div>${dom?`<div><span>Domicilio</span><span>${cup(+d.domicilio_cup)}</span></div>`:""}${d.total_cup?`<div class="gt"><span>Total</span><span>${cup(+d.total_cup)}</span></div>`:""}</div>
+  <div class="sum"><div><span>Productos</span><span>${usd(+d.subtotal_usd)}${T?" (= "+cup(d.subtotal_usd*T)+")":""}</span></div>${dom?`<div><span>Entrega</span><span>${cup(+d.domicilio_cup)}</span></div>`:""}${d.total_cup?`<div class="gt"><span>Total</span><span>${cup(+d.total_cup)}</span></div>`:""}</div>
   <div class="nota">${dom?`<b>Entrega:</b> ${esc(d.entrega&&d.entrega.texto?d.entrega.texto:"te confirmaremos la hora")}.`:`<b>Recógelo en:</b> Maceo 254 e/ Cables y Ángel Guerra, ${esc(INFO&&INFO.recogida?INFO.recogida:"en horario de atención")}.`}<br>Pagas al ${dom?"recibirlo":"recogerlo"}, en USD o CUP. El valor en CUP se calcula a la tasa del día, guiada por elTOQUE.</div>
   <button class="btn" style="margin-bottom:10px" onclick="cerrar()">Seguir comprando</button>
   <a class="btn ghost" style="text-decoration:none" href="${URL_RESERVAS}">Reservar una cita</a>`);
