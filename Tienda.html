@@ -17,7 +17,7 @@ html,body{margin:0}
 body{min-height:100vh;background:#fff;color:var(--txt);font:15px/1.4 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
 .w{max-width:760px;margin:0 auto;padding:0 12px}
 .hidden{display:none!important}
-.hd{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#25503a,#1c3823);padding-top:env(safe-area-inset-top);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.hd{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#25503a,#1c3823);padding-top:env(safe-area-inset-top);padding-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .hr{display:flex;align-items:center;gap:6px;padding:8px 0 6px}
 .ib{background:none;border:0;color:#fff;padding:6px;cursor:pointer;display:flex;border-radius:8px}
 .ib svg{width:28px;height:28px}
@@ -29,7 +29,7 @@ body{min-height:100vh;background:#fff;color:var(--txt);font:15px/1.4 var(--sans)
 .us span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cartbtn{position:relative}
 .cartbtn i{position:absolute;top:0;right:-2px;min-width:19px;height:19px;border-radius:10px;padding:0 5px;background:var(--oro-grad);color:var(--verde);font:700 .72rem/19px var(--sans);text-align:center;font-style:normal}
-.sb{display:flex;height:44px;margin-bottom:10px;border-radius:9px;overflow:hidden;background:#fff}
+.sb{display:flex;height:44px;border-radius:9px;overflow:hidden;background:#fff}
 .sb input{flex:1;min-width:0;border:0;outline:0;background:#fff;padding:0 12px;font:1rem var(--sans);color:var(--txt)}
 .sb input::placeholder{color:#8a948b}
 .sb .x{width:34px;border:0;background:#fff;color:#8a948b;font-size:1.1rem;cursor:pointer}
@@ -37,7 +37,8 @@ body{min-height:100vh;background:#fff;color:var(--txt);font:15px/1.4 var(--sans)
 .sb .go svg{width:22px;height:22px}
 .band{background:var(--verde2);color:#fff;font-size:.82rem}
 .band .w{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px}
-.band span{opacity:.92}
+.band span{opacity:.95;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media(max-width:380px){.band span{font-size:.74rem}.pill{padding:7px 11px;font-size:.74rem}}
 .pill{background:var(--oro-grad);color:var(--verde);border-radius:18px;padding:7px 14px;font-weight:700;font-size:.8rem;text-decoration:none;white-space:nowrap}
 .fil{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:.85rem;color:var(--sub)}
 .fil b{color:var(--verde)}
@@ -135,7 +136,7 @@ textarea.f{height:auto;padding:12px 14px;resize:vertical}
     <button type="submit" class="go" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
   </form>
 </div></header>
-<div class="band"><div class="w"><span>Recoge en la barbería · sin costo</span><a class="pill lnkres" href="prueba.html">Reservar cita</a></div></div>
+<div class="band"><div class="w"><span>¿Quieres lucir limpio, fino y mono?</span><a class="pill lnkres" href="prueba.html">Reservar cita</a></div></div>
 
 <main class="w">
   <div class="fil hidden" id="fil"></div>
