@@ -5,6 +5,7 @@
     <meta name="description" content="Bienvenido a Mono's Barbería. Especialistas en cortes de caballero, barbas y estilo vintage. Reserva tu cita fácilmente desde nuestra web.">
     <meta name="keywords" content="barbería, corte de cabello, Mono's Barbería, barbero, reserva de citas, barber shop">
     <meta name="author" content="Félix">
+    <meta name="robots" content="noindex, nofollow">
     <meta property="og:title" content="Mono's Barbería">
     <meta property="og:description" content="Agenda tu cita para un corte de nivel profesional.">
     <meta property="og:image" content="https://monosbarberia.github.io/Monos-barber-a/logo.jpg">
@@ -580,6 +581,8 @@ phoneInput.addEventListener('input', async () => {
 
         btnStart.addEventListener('click', function() {
             if (btnStart.disabled) return;
+            guardarDatos(nameInput.value.trim(), phoneInput.value.trim());
+            guardarDatos(nameInput.value.trim(), phoneInput.value.trim());
             const hola = 'Hola, ' + nameInput.value.trim().split(' ')[0];
             document.getElementById('helloChip').textContent = hola;
             document.getElementById('helloChip2').textContent = hola;
