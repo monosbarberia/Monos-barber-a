@@ -468,5 +468,78 @@ function pintaGrid(){
 if(PRODS.length){pintaFiltro();pintaGrid()}
 </script>
 <!-- ===== FIN DEL DISEÑO NUEVO ===== -->
+<!-- ===== ESTILO CLARO DE RESERVAS (pegar justo antes de </body>, después del menú) ===== -->
+<style>
+body{background:#f8f9fa;color:#111a2b;font-size:15px}
+.screen,.modal,.info-tooltip{--crema:#111a2b;--suave:#5f6674;--linea:#e5e7eb;color:#111a2b}
+.screen,#home{background:#f8f9fa;background-image:none;padding-top:0}
+.stitch::before,.stitch::after{display:none}
+
+/* Cabeceras verde bosque */
+.home-top,.screen .top{margin:0 -20px;background:linear-gradient(180deg,#25503a,#1c3823)}
+.home-top{padding:calc(12px + env(safe-area-inset-top,0px)) 20px 12px}
+.logo{width:150px;margin:0 auto 4px}
+.marca{font-size:.75rem}
+.screen .top{position:sticky;top:0;z-index:30;padding:env(safe-area-inset-top,0px) 14px 0;min-height:calc(50px + env(safe-area-inset-top,0px))}
+.back,.hello{color:#fff;font-size:.88rem}
+.titulo{margin:14px 0 8px}
+.titulo h2,#services .titulo h2,#datetime .titulo h2{font:700 1.05rem var(--sans)}
+.titulo span{color:#7b8494;text-transform:none;letter-spacing:0}
+.prog{background:#e5e7eb}
+.slogan{font-size:1.2rem;color:#1c3823}
+.bienvenida{font-size:.8rem}
+
+/* Tarjetas y campos */
+.card,#home .card,.service-item{background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 2px 8px rgba(17,26,43,.07)}
+.card,#home .card{padding:16px}
+.lab,.grp{font-size:.66rem;color:#7b8494}
+.field-wrap,input[type="date"],select{background:#fff;border:1px solid #d6dbd0;box-shadow:none}
+input[type="date"],select{height:44px;color:#111a2b}
+.field-wrap input{height:42px;color:#111a2b;caret-color:#1c3823;font-size:16px}
+.field-wrap input::placeholder{color:#8a948b}
+.field-wrap input:-webkit-autofill{-webkit-text-fill-color:#111a2b;box-shadow:0 0 0 1000px #fff inset}
+.field-wrap:focus-within,#home .field-wrap:focus-within,input[type="date"]:focus,select:focus{border-color:#2b5c3b;box-shadow:none}
+select option{background:#fff}
+input[type="date"]::-webkit-calendar-picker-indicator{filter:none}
+
+/* Servicios */
+.service-row{margin-bottom:8px}
+.service-item{min-height:52px;padding:6px 12px;font-size:.9rem}
+.service-item>span:first-child{font-size:.92rem}
+.service-item.selected{background-color:#c9a45c;background-image:none;border-color:#c9a45c;color:#14241a}
+.p-usd{font-size:.98rem;color:#111a2b}
+.p-tasa{font-size:.7rem}
+.info-btn{width:32px;height:32px;font-size:.95rem;border-color:#d6dbd0;background:#fff}
+.prox-banner{background:#f7f4e6}
+.prox-banner b,.terms-t{font:700 .92rem var(--sans);color:#1c3823;letter-spacing:1px}
+
+/* Botones dorados como en la tienda */
+.btn{min-height:40px;border-radius:8px;font-size:.8rem;letter-spacing:.4px}
+.btn-oro,#home .btn-oro{background-color:#c9a45c;background-image:none;color:#14241a;box-shadow:none}
+.btn-oro:not(:disabled)::after{display:none}
+.btn-oro:disabled,#home .btn-oro:disabled{background:#e6e9e1;color:#8c968d}
+.btn-line,#home .btn-line{min-height:38px;font-size:.7rem;color:#1c3823;border-color:#c9a45c;background:#fff;box-shadow:none}
+.btn-link{font-size:.82rem}
+
+/* Barra de total, resumen y ventanas */
+.bar{background:#fff;background-image:none;border-top:1px solid #e5e7eb;padding-top:8px}
+.bar .col{color:#111a2b}
+.bar small{color:#5f6674}
+.bar .total{font-size:1.15rem;color:#1c3823}
+.cuando span{font-size:.9rem;color:#1c3823}
+.bar .btn{min-width:130px}
+.terms{padding:16px}
+.terms-l{font-size:.85rem}
+.check{background:#f7f4e6;border-color:#c9a45c;font-size:.85rem}
+.check input{accent-color:#1c3823}
+.modal,.info-tooltip{background:#fff;background-image:none;border-color:#e5e7eb}
+.modal h3{font:700 1.1rem var(--sans);color:#1c3823}
+.modal p,.paso,.dato{font-size:.85rem}
+.paso b{color:#1c3823}
+.aviso{background:#f7f4e6;font-size:.8rem}
+.dato{border-bottom-color:#e5e7eb}
+.dato.total b,.resumen .t b{color:#1c3823}
+</style>
+<!-- ===== FIN DEL ESTILO CLARO ===== -->
 </body>
 </html>
