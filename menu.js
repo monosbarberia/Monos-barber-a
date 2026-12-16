@@ -37,3 +37,22 @@ const mostrarAntes=showScreen;
 showScreen=function(n){mostrarAntes(n);marca(n==='home'?'inicio':'citas')};
 const frescoAntes=recargarFresco;
 recargarFresco=function(){if(caja.style.display!=='block')frescoAntes()};
+
+/* Inicio: franja verde y logo más grandes. Cita: icono de persona + nombre */
+document.head.insertAdjacentHTML('beforeend',`<style>
+#home .home-top{padding:calc(34px + env(safe-area-inset-top,0px)) 20px 30px}
+#home .logo{width:230px;max-width:68%;margin:0 auto 10px}
+#home .marca{font-size:.95rem}
+.hello{display:flex;align-items:center;gap:5px;font:600 .75rem var(--sans)}
+.hello svg{width:20px;height:20px;flex-shrink:0}
+.hello span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-height:640px){#home .home-top{padding-top:18px;padding-bottom:16px}#home .logo{width:170px}}
+</style>`);
+btnStart.addEventListener('click',function(){
+  const n=nameInput.value.trim().split(' ')[0];
+  ['helloChip','helloChip2'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span></span>';
+    el.lastChild.textContent=n;
+  });
+});
