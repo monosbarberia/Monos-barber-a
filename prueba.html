@@ -332,6 +332,7 @@ body{background:#f8f4ea}
 #home .field-wrap input:-webkit-autofill{-webkit-text-fill-color:#111a2b;box-shadow:0 0 0 1000px #fff inset}
 #home .field-wrap:focus-within{border-color:#c8a15c;box-shadow:0 0 0 2px rgba(200,161,92,.25)}
 .dato b,.dato.total b,.resumen b,.resumen .t b{font-family:var(--sans);font-variant-numeric:lining-nums}
+#tiendaBox{background:#f8f4ea}
 </style>
     
 </head>
@@ -1095,7 +1096,7 @@ phoneInput.addEventListener('input', async () => {
   <button type="button" data-v="tienda"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8 8a4 4 0 0 1 8 0"/></svg>Tienda</button>
 </nav>
 <script>
-const ARCHIVO_TIENDA="tienda.html";
+const ARCHIVO_TIENDA="tienda-prueba.html";
 let marco=null;
 const caja=document.getElementById('tiendaBox');
 function marca(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
