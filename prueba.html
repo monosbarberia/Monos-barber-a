@@ -238,6 +238,7 @@
         @media (max-width: 340px) { .quick .btn-line { font-size: 0.7rem; letter-spacing: 0.3px; } .titulo h2 { font-size: 1.7rem; } }
         @media (prefers-reduced-motion: reduce) { .btn-oro::after { animation: none; } }
     </style>
+    <link rel="stylesheet" href="estilo-reservas.css?v=1">
 </head>
 <body>
     <div class="info-tooltip" id="globalTooltip"></div>
@@ -253,6 +254,7 @@
                 <p class="slogan">Para que luzcas limpio, fino, mono...</p>
                 <p class="bienvenida">Dirigida por Félix y Paola. Elegancia clásica con estilo moderno y atención al detalle.</p>
                 <div class="card stitch">
+                    <p class="rtc">Reserva tu cita</p>
                     <label class="lab" for="clientName">Nombre</label>
                     <div class="field-wrap" id="wrapName"><input type="text" id="clientName" placeholder="Tu nombre" maxlength="60" autocomplete="name" required></div>
                     <label class="lab" for="clientPhone">Teléfono</label>
@@ -991,6 +993,12 @@ phoneInput.addEventListener('input', async () => {
             if (e.persisted && homeScreen.classList.contains('active') && !document.getElementById('confirmBox').classList.contains('open')) recargarFresco();
         });
     </script>
-<script src="menu.js" data-tienda="tienda.html"></script>
+<div id="tiendaBox"><p>Cargando tienda...</p></div>
+<nav class="nav" id="nav">
+  <button type="button" data-v="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></svg>Inicio</button>
+  <button type="button" data-v="citas"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>Citas</button>
+  <button type="button" data-v="tienda"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8 8a4 4 0 0 1 8 0"/></svg>Tienda</button>
+</nav>
+<script src="menu-nuevo.js?v=1" data-tienda="tienda.html"></script>
 </body>
 </html>
