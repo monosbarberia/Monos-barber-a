@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#1c3823">
 <title>Tienda | Mono's Barbería</title>
 <link rel="icon" href="favicon.jpg">
+<link rel="preconnect" href="https://ldxxflhwpyzldisydhmd.supabase.co">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
@@ -252,7 +254,7 @@ body{background:#f8f4ea;color:#111a2b}
 var SB_URL="https://ldxxflhwpyzldisydhmd.supabase.co",SB_KEY="sb_publishable_zYVUWmP8r6s21WegS23RxQ_G-MOf1TH";
 function cargarSB(i){
   var u=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'];
-  if(i>=u.length){document.getElementById('grid').innerHTML='<p class="msg">No se pudo cargar la tienda. Revisa tu señal e intenta de nuevo.</p>';return}
+  if(i>=u.length){if(localStorage.getItem('mono_catalogo'))return;document.getElementById('grid').innerHTML='<p class="msg">No se pudo cargar la tienda. Revisa tu señal e intenta de nuevo.</p>';return}
   var s=document.createElement('script');s.src=u[i];s.async=true;
   s.onload=function(){window.sb=window.supabase.createClient(SB_URL,SB_KEY);cargar()};
   s.onerror=function(){cargarSB(i+1)};document.head.appendChild(s);
@@ -268,7 +270,8 @@ const imgUrl=p=>p?SB_URL+"/storage/v1/object/public/productos/"+encodeURICompone
 const num=n=>(Math.round(n*100)/100).toFixed(2);
 const usd=n=>"$"+num(n)+" USD";
 const cup=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")+" CUP";
-const tasa=()=>INFO&&+INFO.tasa>0?+INFO.tasa:0;
+const EXTRA_TASA=20; // CUP que se suman a la tasa del día
+const tasa=()=>INFO&&+INFO.tasa>0?+INFO.tasa+EXTRA_TASA:0;
 let INFO=null,CATS=[],PRODS=[],cat="all",CART={},ORD={tipo:"recoger"},USER=null,QS="";
 try{CART=JSON.parse(localStorage.getItem("mono_cart")||"{}")||{}}catch(e){CART={}}
 const guardaCart=()=>{try{localStorage.setItem("mono_cart",JSON.stringify(CART))}catch(e){}};
@@ -343,9 +346,11 @@ async function cargar(){
     if(c.error||p.error)throw new Error("carga");
     CATS=c.data||[];PRODS=(p.data||[]).map(x=>({...x,precio_usd:+x.precio_usd}));INFO=i.data||null;
   }catch(e){
+    if(PRODS.length){toast("Mala señal: ves la última lista guardada");return}
     $("#grid").innerHTML='<p class="msg">No se pudo cargar la tienda. Revisa tu señal e intenta de nuevo.<br><br><button class="btn sm" style="width:auto;display:inline-flex" onclick="cargar()">Reintentar</button></p>';return;
   }
   indexa();
+  try{localStorage.setItem("mono_catalogo",JSON.stringify({CATS,PRODS,INFO}))}catch(e){}
   Object.keys(CART).forEach(id=>{const p=prod(id);if(!p||p.stock<1)delete CART[id];else CART[id]=Math.min(CART[id],p.stock,MAX_QTY)});
   guardaCart();pintaFiltro();pintaGrid();pintaCart();
 }
@@ -427,7 +432,7 @@ function abrirCarrito(){
   <div id="cDir" class="hidden"><span class="lab">Dirección de entrega</span><textarea class="f" id="fDir" rows="2" maxlength="200" placeholder="Calle, número, entre calles, referencias"></textarea></div>
   <span class="lab">Nota (opcional)</span><input class="f" id="fNot" maxlength="200" placeholder="Algo que debamos saber">
   <div class="sum" id="cTot" style="margin-top:14px"></div>
-  <div class="nota">Pagas en efectivo al recoger o recibir, en USD o en CUP. El valor en CUP se calcula a la tasa del día de la entrega, guiada por elTOQUE.</div>
+  <div class="nota">Pagas en efectivo al recoger o recibir, en USD o en CUP. El valor en CUP se calcula a la tasa del día de la entrega, tomando como referencia elTOQUE.</div>
   <div class="err" id="fErr"></div>
   <button class="btn" id="fOk" onclick="enviar()">Confirmar pedido</button>`);
   $("#fTel").oninput=function(){this.value=this.value.replace(/\D/g,"").slice(0,8)};
@@ -476,11 +481,11 @@ async function enviar(){
   CART={};guardaCart();pintaCart();exito(r.data,nombre);cargar();
 }
 function exito(d,nombre){
-  const dom=d.tipo==="domicilio",T=+d.tasa>0?+d.tasa:0;
+  const dom=d.tipo==="domicilio",T=+d.tasa>0?+d.tasa+EXTRA_TASA:0;
   abrir(`<div class="sh"><h2>¡Gracias por tu compra, ${esc(nombre.split(" ")[0])}!</h2><button class="xb" aria-label="Cerrar" onclick="cerrar()">&#10005;</button></div>
   <p class="desc">Recibimos tu pedido <b>#${esc(d.id)}</b>.</p>
-  <div class="sum"><div><span>Productos</span><span>${usd(+d.subtotal_usd)}${T?" (= "+cup(d.subtotal_usd*T)+")":""}</span></div>${dom?`<div><span>Entrega</span><span>${cup(+d.domicilio_cup)}</span></div>`:""}${d.total_cup?`<div class="gt"><span>Total</span><span>${cup(+d.total_cup)}</span></div>`:""}</div>
-  <div class="nota">${dom?`<b>Entrega:</b> ${esc(d.entrega&&d.entrega.texto?d.entrega.texto:"te confirmaremos la fecha")}.`:`<b>Recógelo en:</b> Maceo 254 e/ Cables y Ángel Guerra, ${esc(INFO&&INFO.recogida?INFO.recogida:"en horario de atención")}.`}<br>Pagas al ${dom?"recibirlo":"recogerlo"}, en USD o CUP. El valor en CUP se calcula a la tasa del día, guiada por elTOQUE.</div>
+  <div class="sum"><div><span>Productos</span><span>${usd(+d.subtotal_usd)}${T?" (= "+cup(d.subtotal_usd*T)+")":""}</span></div>${dom?`<div><span>Entrega</span><span>${cup(+d.domicilio_cup)}</span></div>`:""}${T?`<div class="gt"><span>Total</span><span>${cup(Math.round(d.subtotal_usd*T)+(dom?+d.domicilio_cup:0))}</span></div>`:""}</div>
+  <div class="nota">${dom?`<b>Entrega:</b> ${esc(d.entrega&&d.entrega.texto?d.entrega.texto:"te confirmaremos la fecha")}.`:`<b>Recógelo en:</b> Maceo 254 e/ Cables y Ángel Guerra, ${esc(INFO&&INFO.recogida?INFO.recogida:"en horario de atención")}.`}<br>Pagas al ${dom?"recibirlo":"recogerlo"}, en USD o CUP. El valor en CUP se calcula a la tasa del día, tomando como referencia elTOQUE.</div>
   <button class="btn" style="margin-bottom:10px" onclick="cerrar()">Seguir comprando</button>
   <a class="btn ghost" href="${URL_RESERVAS}">Reservar una cita</a>`);
 }
@@ -533,6 +538,7 @@ function pintaGrid(){
   $("#grid").innerHTML=l.map(p=>{const c=CATS.find(x=>x.id===p.categoria_id);
     return `<article class="it"><div class="im${p.stock<1?" ag":""}" onclick="detalle(${p.id})">${p.imagen?`<img loading="lazy" decoding="async" alt="${esc(p.nombre)}" src="${imgUrl(p.imagen)}" onerror="this.remove()">`:"Sin foto"}${p.stock<1?'<span class="ag-t">Agotado</span>':""}</div><div class="tx" onclick="detalle(${p.id})"><div class="kat">${c?esc(c.nombre):""}</div><div class="nm">${esc(p.nombre)}</div><div class="ds">${esc(p.descripcion||"")}</div></div><div class="prow"><div class="pu">$${num(p.precio_usd)}<small>USD</small></div><div class="pc">${T?"= "+cup(p.precio_usd*T):""}</div></div><div class="ctl" id="ctl-${p.id}">${ctlHtml(p)}</div></article>`}).join("");
 }
+if(!PRODS.length){try{const g=JSON.parse(localStorage.getItem("mono_catalogo"));if(g&&g.PRODS.length){CATS=g.CATS;PRODS=g.PRODS;INFO=g.INFO;indexa();pintaCart()}}catch(e){}}
 if(PRODS.length){pintaFiltro();pintaGrid()}
 </script>
 
