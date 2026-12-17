@@ -8,7 +8,6 @@
 <title>Tienda | Mono's Barbería</title>
 <link rel="icon" href="favicon.jpg">
 <link rel="preconnect" href="https://ldxxflhwpyzldisydhmd.supabase.co">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
@@ -206,25 +205,6 @@ body{background:#f8f4ea;color:#111a2b}
 </style>
 </head>
 <body>
-<div class="gate hidden" id="gate">
-  <div class="top"><img src="logo.png" alt="Mono's Barbería"><p class="marca">Barbería Holguín</p></div>
-  <div class="in">
-    <div><p class="slogan">“Para que luzcas limpio, fino, mono...”</p>
-    <p class="bien">Dirigida por Félix y Paola. Elegancia clásica con estilo moderno y atención al detalle.</p>
-    <div class="card"><p class="rtc">Entra a la tienda</p>
-      <label class="lab" for="gNom">Nombre</label><div class="fw n"><input id="gNom" maxlength="60" autocomplete="name" placeholder="Tu nombre"></div>
-      <label class="lab" for="gTel">Teléfono</label><div class="fw t"><input id="gTel" type="tel" inputmode="numeric" maxlength="8" autocomplete="tel" placeholder="8 dígitos"></div>
-      <div class="err" id="gErr"></div>
-      <button type="button" class="btn" onclick="entrar()">Entrar</button>
-    </div></div>
-    <div class="quick">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Monos+Barberia+Holguin" target="_blank" rel="noopener">Ubicación</a>
-                    <a href="https://www.instagram.com/monosbarberiaholguin/" target="_blank" rel="noopener">Instagram</a>
-                    <a href="https://www.facebook.com/profile.php?id=61550881144010" target="_blank" rel="noopener">Facebook</a>
-                </div>
-  </div>
-</div>
-
 <header class="hd"><div class="w">
   <div class="hr">
     <button class="ib" aria-label="Categorías" onclick="abrirMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -252,14 +232,17 @@ body{background:#f8f4ea;color:#111a2b}
 
 <script>
 var SB_URL="https://ldxxflhwpyzldisydhmd.supabase.co",SB_KEY="sb_publishable_zYVUWmP8r6s21WegS23RxQ_G-MOf1TH";
-function cargarSB(i){
-  var u=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'];
-  if(i>=u.length){if(localStorage.getItem('mono_catalogo'))return;document.getElementById('grid').innerHTML='<p class="msg">No se pudo cargar la tienda. Revisa tu señal e intenta de nuevo.</p>';return}
-  var s=document.createElement('script');s.src=u[i];s.async=true;
-  s.onload=function(){window.sb=window.supabase.createClient(SB_URL,SB_KEY);cargar()};
-  s.onerror=function(){cargarSB(i+1)};document.head.appendChild(s);
+// Conexión directa: no hay que descargar ninguna librería
+async function api(ruta,cuerpo,ms){
+  const c=ms?new AbortController():null,t=ms&&setTimeout(()=>c.abort(),ms);
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/"+ruta,{method:cuerpo?"POST":"GET",cache:"no-store",signal:c?c.signal:undefined,headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:cuerpo?JSON.stringify(cuerpo):undefined});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d&&d.message||"HTTP "+r.status);
+    return d;
+  }finally{clearTimeout(t)}
 }
-cargarSB(0);
+var sb={rpc:async(n,a)=>{try{return{data:await api("rpc/"+n,a||{})}}catch(e){return{error:{message:e.name==="TypeError"?"NETWORK":e.message}}}}};
 </script>
 <script>
 const URL_RESERVAS="prueba.html",MAX_QTY=20;
@@ -270,8 +253,7 @@ const imgUrl=p=>p?SB_URL+"/storage/v1/object/public/productos/"+encodeURICompone
 const num=n=>(Math.round(n*100)/100).toFixed(2);
 const usd=n=>"$"+num(n)+" USD";
 const cup=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")+" CUP";
-const EXTRA_TASA=20; // CUP que se suman a la tasa del día
-const tasa=()=>INFO&&+INFO.tasa>0?+INFO.tasa+EXTRA_TASA:0;
+const tasa=()=>INFO&&+INFO.tasa>0?+INFO.tasa:0;
 let INFO=null,CATS=[],PRODS=[],cat="all",CART={},ORD={tipo:"recoger"},USER=null,QS="";
 try{CART=JSON.parse(localStorage.getItem("mono_cart")||"{}")||{}}catch(e){CART={}}
 const guardaCart=()=>{try{localStorage.setItem("mono_cart",JSON.stringify(CART))}catch(e){}};
@@ -280,16 +262,10 @@ const prod=id=>PRODS.find(p=>p.id===+id);
 
 /* ---- acceso con nombre y teléfono (igual que la web de reservas) ---- */
 function leerUser(){try{const n=localStorage.getItem("mono_nombre")||"",t=localStorage.getItem("mono_tel")||"";return n.trim().length>=2&&/^[0-9]{8}$/.test(t)?{nombre:n.trim(),tel:t}:null}catch(e){return null}}
-function mostrarGate(){const u=leerUser();$("#gNom").value=u?u.nombre:"";$("#gTel").value=u?u.tel:"";$("#gErr").textContent="";$("#gate").classList.remove("hidden")}
-$("#gTel").oninput=function(){this.value=this.value.replace(/\D/g,"").slice(0,8)};
-function entrar(){
-  const n=$("#gNom").value.trim(),t=$("#gTel").value.replace(/\D/g,"");
-  if(n.length<2)return $("#gErr").textContent="Escribe tu nombre.";
-  if(!/^[0-9]{8}$/.test(t))return $("#gErr").textContent="El teléfono debe tener 8 dígitos.";
-  try{localStorage.setItem("mono_nombre",n);localStorage.setItem("mono_tel",t)}catch(e){}
-  USER={nombre:n,tel:t};$("#gate").classList.add("hidden");pintaUser();
-}
+// El inicio de sesión es el de la web de reservas
+function mostrarGate(){if(window.parent!==window&&window.parent.pedirSesion)window.parent.pedirSesion();else location.replace(URL_RESERVAS)}
 function pintaUser(){$("#usN").textContent=USER?USER.nombre.split(" ")[0]:"Entrar"}
+function actualizarUsuario(){USER=leerUser();pintaUser()}
 USER=leerUser();if(USER)pintaUser();else mostrarGate();
 
 /* ---- búsqueda con sinónimos ---- */
@@ -337,23 +313,27 @@ $("#q").oninput=function(){clearTimeout(tq);tq=setTimeout(()=>{QS=this.value;$("
 $("#qx").onclick=()=>{$("#q").value="";QS="";$("#qx").classList.add("hidden");pintaGrid()};
 
 /* ---- catálogo ---- */
+let cargando=false;
 async function cargar(){
-  try{
-    const [c,p,i]=await Promise.all([
-      sb.from("categorias").select("id,nombre,orden").order("orden"),
-      sb.from("productos").select("id,categoria_id,nombre,descripcion,palabras,precio_usd,stock,imagen").order("nombre"),
-      sb.rpc("tienda_info")]);
-    if(c.error||p.error)throw new Error("carga");
-    CATS=c.data||[];PRODS=(p.data||[]).map(x=>({...x,precio_usd:+x.precio_usd}));INFO=i.data||null;
-  }catch(e){
-    if(PRODS.length){toast("Mala señal: ves la última lista guardada");return}
-    $("#grid").innerHTML='<p class="msg">No se pudo cargar la tienda. Revisa tu señal e intenta de nuevo.<br><br><button class="btn sm" style="width:auto;display:inline-flex" onclick="cargar()">Reintentar</button></p>';return;
+  if(cargando)return;cargando=true;
+  for(const ms of [8000,15000,25000]){
+    try{
+      const [c,p,i]=await Promise.all([
+        api("categorias?select=id,nombre,orden&order=orden",null,ms),
+        api("productos?select=id,categoria_id,nombre,descripcion,palabras,precio_usd,stock,imagen&order=nombre",null,ms),
+        api("rpc/tienda_info",{},ms).catch(()=>INFO)]);
+      CATS=c;PRODS=p.map(x=>({...x,precio_usd:+x.precio_usd}));INFO=i;
+      indexa();
+      try{localStorage.setItem("mono_catalogo",JSON.stringify({CATS,PRODS,INFO}))}catch(e){}
+      Object.keys(CART).forEach(id=>{const x=prod(id);if(!x||x.stock<1)delete CART[id];else CART[id]=Math.min(CART[id],x.stock,MAX_QTY)});
+      guardaCart();pintaFiltro();pintaGrid();pintaCart();cargando=false;return;
+    }catch(e){if(!PRODS.length)$("#grid").innerHTML='<p class="msg">Señal débil, reintentando...</p>'}
   }
-  indexa();
-  try{localStorage.setItem("mono_catalogo",JSON.stringify({CATS,PRODS,INFO}))}catch(e){}
-  Object.keys(CART).forEach(id=>{const p=prod(id);if(!p||p.stock<1)delete CART[id];else CART[id]=Math.min(CART[id],p.stock,MAX_QTY)});
-  guardaCart();pintaFiltro();pintaGrid();pintaCart();
+  cargando=false;
+  if(PRODS.length)toast("Mala señal: ves la última lista guardada");
+  else $("#grid").innerHTML='<p class="msg">No se pudo cargar la tienda. Revisa tu señal.<br><br><button class="btn sm" style="width:auto;display:inline-flex" onclick="cargar()">Reintentar</button></p>';
 }
+window.addEventListener("online",cargar);
 /* categorías: menú lateral discreto */
 function catsUsadas(){
   const l=CATS.filter(c=>PRODS.some(p=>p.categoria_id===c.id)).map(c=>({id:c.id,nombre:c.nombre,n:PRODS.filter(p=>p.categoria_id===c.id).length}));
@@ -481,7 +461,7 @@ async function enviar(){
   CART={};guardaCart();pintaCart();exito(r.data,nombre);cargar();
 }
 function exito(d,nombre){
-  const dom=d.tipo==="domicilio",T=+d.tasa>0?+d.tasa+EXTRA_TASA:0;
+  const dom=d.tipo==="domicilio",T=+d.tasa>0?+d.tasa:0;
   abrir(`<div class="sh"><h2>¡Gracias por tu compra, ${esc(nombre.split(" ")[0])}!</h2><button class="xb" aria-label="Cerrar" onclick="cerrar()">&#10005;</button></div>
   <p class="desc">Recibimos tu pedido <b>#${esc(d.id)}</b>.</p>
   <div class="sum"><div><span>Productos</span><span>${usd(+d.subtotal_usd)}${T?" (= "+cup(d.subtotal_usd*T)+")":""}</span></div>${dom?`<div><span>Entrega</span><span>${cup(+d.domicilio_cup)}</span></div>`:""}${T?`<div class="gt"><span>Total</span><span>${cup(Math.round(d.subtotal_usd*T)+(dom?+d.domicilio_cup:0))}</span></div>`:""}</div>
@@ -540,6 +520,7 @@ function pintaGrid(){
 }
 if(!PRODS.length){try{const g=JSON.parse(localStorage.getItem("mono_catalogo"));if(g&&g.PRODS.length){CATS=g.CATS;PRODS=g.PRODS;INFO=g.INFO;indexa();pintaCart()}}catch(e){}}
 if(PRODS.length){pintaFiltro();pintaGrid()}
+cargar();
 </script>
 
 </body>
