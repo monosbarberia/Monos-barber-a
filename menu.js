@@ -56,3 +56,60 @@ btnStart.addEventListener('click',function(){
     el.lastChild.textContent=n;
   });
 });
+
+/* ===== Detalles como las fotos de referencia ===== */
+(function(){
+const ic=(d,c)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='${c||'#bf9b55'}' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>${d}</svg>`)}")`;
+const user=ic("<circle cx='12' cy='8' r='4'/><path d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/>"),
+tel=ic("<path d='M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z'/>"),
+pin=ic("<path d='M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z'/><circle cx='12' cy='10' r='2.5'/>"),
+insta=ic("<rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><path d='M17.5 6.5h.01'/>"),
+face=ic("<circle cx='12' cy='12' r='9'/><path d='M13 21v-8h3M10 13h3V9.500c0-1.500 1-2.500 3-2.500'/>"),
+help=ic("<circle cx='12' cy='12' r='9'/><path d='M9.500 9a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17h.01'/>",'#6b665c'),
+bell=ic("<path d='M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4'/>",'#7a5c25'),
+off=ic("<circle cx='12' cy='12' r='9'/>",'#14301f'),
+on=ic("<circle cx='12' cy='12' r='9'/><path d='M8 12l3 3 5-6'/>",'#14301f');
+document.head.insertAdjacentHTML('beforeend',`<style>
+body,.screen,#home{background:#f8f4ea}
+.home-top,#home .home-top{background:linear-gradient(115deg,#12301f,#25503a)}
+.screen .top{background:#142e1f}
+.back,.hello{color:#d9b979}
+#home .slogan{color:#14301f;font-size:1.05rem}
+.slogan::before{content:"“"}.slogan::after{content:"”"}
+.card,#home .card{background:#fcfaf4;border:1px solid #e8dcc0;box-shadow:0 6px 16px rgba(90,70,30,.1)}
+.rtc{margin:0 0 12px;text-align:left;font-weight:700;font-size:.85rem;color:#bf9b55;text-transform:uppercase}
+.lab,.grp{color:#77726a}
+.grp{color:#b08f4f}
+.field-wrap{border-color:#e6d9bd;background-repeat:no-repeat;background-position:12px center;background-size:18px}
+#wrapName{background-image:${user}}#wrapPhone{background-image:${tel}}
+.field-wrap input{padding-left:40px;background:transparent}
+.btn-oro,#home .btn-oro{background:linear-gradient(100deg,#c8a15c,#e2c382 50%,#c8a15c);color:#14241a;box-shadow:0 3px 8px rgba(120,90,30,.25)}
+.btn-oro:disabled,#home .btn-oro:disabled{background:linear-gradient(100deg,#c8a15c,#e2c382 50%,#c8a15c);color:#14241a;opacity:.55}
+.btn-link{color:#6b665c}
+#btnHow::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;background:${help} center/contain no-repeat}
+.quick .btn-line,#home .quick .btn-line{color:#b08f4f;border-color:#cfae6c;background:#fcfaf4;gap:5px}
+.quick a::before{content:"";width:14px;height:14px;flex-shrink:0;background:center/contain no-repeat}
+.quick a:nth-child(1)::before{background-image:${pin}}.quick a:nth-child(2)::before{background-image:${insta}}.quick a:nth-child(3)::before{background-image:${face}}
+@media(max-width:380px){.quick a::before{display:none}}
+.titulo span{color:#b08f4f}
+.prog{background:#ede5d2}
+.service-item,.service-item.selected{background:#f9f4e9;border:1px solid #ddc699;color:#111a2b;box-shadow:0 2px 5px rgba(90,70,30,.08)}
+.service-item.selected{background:#f4e9cf;border-color:#b8934a}
+.service-item.selected .p-usd{color:#111a2b}
+.p-tasa,.service-item.selected .p-tasa{color:#8a7446}
+.service-row:not(.locked) .service-item>span:first-child{display:flex;align-items:center;gap:9px}
+.service-row:not(.locked) .service-item>span:first-child::before{content:"";width:21px;height:21px;flex-shrink:0;background:${off} center/contain no-repeat}
+.service-row:not(.locked) .service-item.selected>span:first-child::before{background-image:${on}}
+.cortesia{color:#8a7446}
+.info-btn{background:transparent;border:1.500px solid #c8a15c;color:#b08f4f}
+.prox-banner{background:#f8eed6;border:1px dashed #d5b877}
+.prox-banner b{color:#7a5c25}
+.prox-banner b::before{content:"";display:inline-block;width:18px;height:18px;margin-right:7px;vertical-align:-3px;background:${bell} center/contain no-repeat}
+.bar{background:#fcfaf4;border-top-color:#eadfc6}
+#btnToDate::after{content:"→";display:inline;position:static;width:auto;height:auto;background:none;transform:none;animation:none;margin-left:9px;font-size:1rem}
+.nav{background:#fcfaf4;border-top-color:#eadfc6}
+.nav button.on{color:#bf9b55}
+.nav button.on::after{content:"";position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);width:5px;height:5px;border-radius:50%;background:#c8a15c}
+</style>`);
+document.querySelector('#home .card').insertAdjacentHTML('afterbegin','<p class="rtc">Reserva tu cita</p>');
+})();
