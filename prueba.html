@@ -333,6 +333,9 @@ body{background:#f8f4ea}
 #home .field-wrap:focus-within{border-color:#c8a15c;box-shadow:0 0 0 2px rgba(200,161,92,.25)}
 .dato b,.dato.total b,.resumen b,.resumen .t b{font-family:var(--sans);font-variant-numeric:lining-nums}
 #tiendaBox{background:#f8f4ea}
+.hello{cursor:pointer;min-height:44px}
+.hello::after{content:"✎";font-size:.85rem;opacity:.8}
+#avisoSesion{margin:10px 0 0;text-align:center;font-size:.8rem;color:#b3261e}
 </style>
     
 </head>
@@ -355,7 +358,8 @@ body{background:#f8f4ea}
                     <div class="field-wrap" id="wrapName"><input type="text" id="clientName" placeholder="Tu nombre" maxlength="60" autocomplete="name" required></div>
                     <label class="lab" for="clientPhone">Teléfono</label>
                     <div class="field-wrap" id="wrapPhone"><input type="tel" id="clientPhone" placeholder="8 dígitos" pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="tel" required></div>
-                    <button type="button" class="btn btn-oro" id="btnStart" disabled>Reservar</button>
+                    <button type="button" class="btn btn-oro" id="btnStart" disabled>Entrar</button>
+                    <p id="avisoSesion" class="hidden" role="alert">Toca «Entrar» para poder reservar.</p>
                 </div>
             </div>
             <div class="home-bottom">
@@ -494,7 +498,7 @@ body{background:#f8f4ea}
             <h3>Cómo reservar</h3>
             <p>Solo 4 pasos y tu turno queda listo.</p>
             <div class="pasos">
-                <div class="paso"><span class="num">1</span><span><b>Nombre y teléfono</b>, y toca <b>«Reservar»</b>.</span></div>
+                <div class="paso"><span class="num">1</span><span><b>Nombre y teléfono</b>, y toca <b>«Entrar»</b>.</span></div>
                 <div class="paso"><span class="num">2</span><span><b>Elige tus servicios</b> y toca <b>«Siguiente»</b>. Los precios van en USD, con su referencia en CUP.</span></div>
                 <div class="paso"><span class="num">3</span><span><b>Elige día y hora</b>, acepta las condiciones y toca <b>«Confirmar»</b>.</span></div>
                 <div class="paso"><span class="num">4</span><span><b>¡Listo!</b> Tu cita queda reservada.</span></div>
@@ -1092,7 +1096,7 @@ phoneInput.addEventListener('input', async () => {
 <div id="tiendaBox"><p>Cargando tienda...</p></div>
 <nav class="nav" id="nav">
   <button type="button" data-v="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></svg>Inicio</button>
-  <button type="button" data-v="citas"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>Citas</button>
+  <button type="button" data-v="citas"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>Reservar</button>
   <button type="button" data-v="tienda"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8 8a4 4 0 0 1 8 0"/></svg>Tienda</button>
 </nav>
 <script>
@@ -1107,13 +1111,11 @@ function sesionATienda(){
   d.getElementById('gNom').value=u.nombre;d.getElementById('gTel').value=u.tel;w.entrar();
 }
 function cerrarTienda(){
-  if(caja.style.display==='block'){cargarDatos();validarLogin()}
+  if(caja.style.display==='block'){cargarDatos();validarLogin();document.querySelectorAll('.hello span').forEach(s=>{s.textContent=nameInput.value.trim().split(' ')[0]})}
   caja.style.display='none';document.body.style.overflow=''}
 // La tienda (y sus fotos) solo se descarga la primera vez que se entra
 function abrirTienda(){
   caja.style.display='block';document.body.style.overflow='hidden';
-  const n=nameInput.value.trim(),t=phoneInput.value.trim();
-  if(n.length>=2&&/^[0-9]{8}$/.test(t))guardarDatos(n,t);
   if(marco){sesionATienda();return}
   marco=document.createElement('iframe');marco.title='Tienda';
   marco.onload=function(){
@@ -1125,12 +1127,24 @@ function abrirTienda(){
   };
   marco.src=ARCHIVO_TIENDA;caja.appendChild(marco);
 }
-function irCitas(){
-  cerrarTienda();marca('citas');
-  if(!homeScreen.classList.contains('active'))return;
-  if(!btnStart.disabled)btnStart.click();
-  else{marca('inicio');nameInput.focus()}
+function haySesion(){
+  try{const n=localStorage.getItem('mono_nombre'),t=localStorage.getItem('mono_tel');
+    return !!n&&!!t&&n===nameInput.value.trim()&&t===phoneInput.value.trim()}catch(e){return !btnStart.disabled}
 }
+function irCitas(){
+  cerrarTienda();
+  if(!homeScreen.classList.contains('active')){marca('citas');return}
+  if(haySesion()&&!btnStart.disabled){btnStart.click();return}
+  marca('inicio');
+  document.getElementById('avisoSesion').classList.remove('hidden');
+  if(btnStart.disabled)nameInput.focus();
+}
+[nameInput,phoneInput].forEach(x=>x.addEventListener('input',()=>document.getElementById('avisoSesion').classList.add('hidden')));
+btnStart.addEventListener('click',()=>document.getElementById('avisoSesion').classList.add('hidden'));
+document.querySelectorAll('.hello').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('aria-label','Cambiar nombre y teléfono');
+  el.addEventListener('click',()=>{showScreen('home');nameInput.focus();nameInput.select()});
+});
 document.getElementById('nav').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
   if(v==='inicio'){cerrarTienda();showScreen('home')}
