@@ -336,6 +336,7 @@ body{background:#f8f4ea}
 .hello{cursor:pointer;min-height:44px}
 .hello::after{content:"✎";font-size:.85rem;opacity:.8}
 #avisoSesion{margin:10px 0 0;text-align:center;font-size:.8rem;color:#b3261e}
+#home .home-top{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
 </style>
     
 </head>
@@ -1105,18 +1106,23 @@ let marco=null;
 const caja=document.getElementById('tiendaBox');
 function marca(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
 function sesionATienda(){
-  const w=marco&&marco.contentWindow,d=marco&&marco.contentDocument;
-  if(!w||!d||typeof w.entrar!=='function')return;
-  const u=w.leerUser();if(!u)return;
-  d.getElementById('gNom').value=u.nombre;d.getElementById('gTel').value=u.tel;w.entrar();
+  const w=marco&&marco.contentWindow;
+  if(w&&typeof w.actualizarUsuario==='function')w.actualizarUsuario();
+}
+let pendienteTienda=false;
+function sesionGuardada(){try{return (localStorage.getItem('mono_nombre')||'').trim().length>=2&&/^[0-9]{8}$/.test(localStorage.getItem('mono_tel')||'')}catch(e){return false}}
+function pedirSesion(){
+  pendienteTienda=true;cerrarTienda();showScreen('home');marca('inicio');
+  const a=document.getElementById('avisoSesion');a.textContent='Toca «Entrar» para ver la tienda.';a.classList.remove('hidden');
 }
 function cerrarTienda(){
   if(caja.style.display==='block'){cargarDatos();validarLogin();document.querySelectorAll('.hello span').forEach(s=>{s.textContent=nameInput.value.trim().split(' ')[0]})}
   caja.style.display='none';document.body.style.overflow=''}
 // La tienda (y sus fotos) solo se descarga la primera vez que se entra
 function abrirTienda(){
+  if(!sesionGuardada()){pedirSesion();return false}
   caja.style.display='block';document.body.style.overflow='hidden';
-  if(marco){sesionATienda();return}
+  if(marco){sesionATienda();return true}
   marco=document.createElement('iframe');marco.title='Tienda';
   marco.onload=function(){
     const d=marco.contentDocument;
@@ -1125,14 +1131,15 @@ function abrirTienda(){
       if(a&&r&&a.getAttribute('href')===r.getAttribute('href')){e.preventDefault();irCitas()}
     },true);
   };
-  marco.src=ARCHIVO_TIENDA;caja.appendChild(marco);
+  marco.src=ARCHIVO_TIENDA;caja.appendChild(marco);return true;
 }
 function haySesion(){
   try{const n=localStorage.getItem('mono_nombre'),t=localStorage.getItem('mono_tel');
     return !!n&&!!t&&n===nameInput.value.trim()&&t===phoneInput.value.trim()}catch(e){return !btnStart.disabled}
 }
 function irCitas(){
-  cerrarTienda();
+  pendienteTienda=false;cerrarTienda();
+  document.getElementById('avisoSesion').textContent='Toca «Entrar» para poder reservar.';
   if(!homeScreen.classList.contains('active')){marca('citas');return}
   if(haySesion()&&!btnStart.disabled){btnStart.click();return}
   marca('inicio');
@@ -1141,6 +1148,7 @@ function irCitas(){
 }
 [nameInput,phoneInput].forEach(x=>x.addEventListener('input',()=>document.getElementById('avisoSesion').classList.add('hidden')));
 btnStart.addEventListener('click',()=>document.getElementById('avisoSesion').classList.add('hidden'));
+btnStart.addEventListener('click',()=>{if(pendienteTienda){pendienteTienda=false;if(abrirTienda())marca('tienda')}});
 document.querySelectorAll('.hello').forEach(el=>{
   el.setAttribute('role','button');el.setAttribute('aria-label','Cambiar nombre y teléfono');
   el.addEventListener('click',()=>{showScreen('home');nameInput.focus();nameInput.select()});
@@ -1148,7 +1156,7 @@ document.querySelectorAll('.hello').forEach(el=>{
 document.getElementById('nav').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
   if(v==='inicio'){cerrarTienda();showScreen('home')}
-  else if(v==='tienda'){abrirTienda();marca('tienda')}
+  else if(v==='tienda'){pendienteTienda=false;if(abrirTienda())marca('tienda')}
   else irCitas();
 };
 const mostrarAntes=showScreen;
