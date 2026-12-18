@@ -338,6 +338,43 @@ body{background:#f8f4ea}
 #avisoSesion{margin:10px 0 0;text-align:center;font-size:.8rem;color:#b3261e}
 #home .home-top{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
 .screen .top{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(14px,calc(50vw - 220px));padding-right:max(14px,calc(50vw - 220px))}
+
+/* ===== Servicios y Fecha y hora como las fotos ===== */
+.service-row{margin-bottom:11px}
+.service-item,.service-item.selected{min-height:58px;padding:8px 16px;border:1.5px solid #e0c78f;border-radius:16px;background:linear-gradient(180deg,#fcf8ee,#f7eedb);box-shadow:0 2px 6px rgba(90,70,30,.08)}
+.service-item.selected{border-color:#b8934a;background:linear-gradient(180deg,#f8edd2,#f1e2bd)}
+.service-item>span:first-child{font-size:.95rem;font-weight:500;color:#111a2b}
+.service-row:not(.locked) .service-item>span:first-child::before{width:26px;height:26px}
+.service-row.locked .service-item{opacity:.55}
+.service-item .info-btn{flex:none;width:22px;height:22px;margin:0 0 0 4px;border:1.5px solid #c8a15c;background:transparent;color:#b08f4f;font:italic 700 .8rem 'Cormorant Garamond',Georgia,serif;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.p-usd{font-size:1rem;color:#14301f}
+.p-tasa{font-size:.74rem}
+.grp{font-size:.74rem;letter-spacing:3px;color:#b08f4f;margin:20px 0 10px}
+.prox-banner{background:#f8eed6;border:1px solid #ecd9a8;border-radius:14px}
+.prox-banner b{font-size:1rem;letter-spacing:1.5px;color:#7a5c25}
+.prog{height:4px}.prog i{background:linear-gradient(90deg,#f1dc9c,#c8a15c)}
+.titulo h2{font-size:1.05rem}.titulo span{font-size:.78rem;letter-spacing:0;text-transform:none;color:#b08f4f}
+.bar .total{font-size:1.25rem;color:#14301f}
+.cuando span{font-size:1rem;font-weight:700;color:#14301f}
+.bar .btn{min-height:46px;border-radius:10px;font-size:.9rem;min-width:150px}
+#btnToDate::after{font-size:1.25rem}
+#datetime .fila2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+#datetime .campo{margin-bottom:0}
+#datetime .fw2{position:relative;background:#fff;border:1.5px solid #e6d9bd;border-radius:14px}
+#datetime .fw2:focus-within{border-color:#c8a15c;box-shadow:0 0 0 2px rgba(200,161,92,.25)}
+#datetime .fw2::before{content:"";position:absolute;z-index:2;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;pointer-events:none;background:center/contain no-repeat}
+#datetime .ic-cal::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2314301f'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'3'%20y%3D'5'%20width%3D'18'%20height%3D'16'%20rx%3D'2.5'%2F%3E%3Cpath%20d%3D'M3%2010h18M8%203v4M16%203v4'%2F%3E%3C%2Fsvg%3E")}#datetime .ic-clk::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2314301f'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'9'%2F%3E%3Cpath%20d%3D'M12%207v5l3%202'%2F%3E%3C%2Fsvg%3E")}
+#datetime .fw2 input[type="date"],#datetime .fw2 select{height:46px;border:0;border-radius:14px;background:transparent;box-shadow:none;padding:0 10px 0 44px;font:500 .9rem var(--sans);color:#111a2b;text-align:left;text-align-last:left;justify-content:flex-start}
+#datetime .fw2 input[type="date"]::-webkit-date-and-time-value{text-align:left}
+#datetime .fw2 input[type="date"]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#datetime .pista{margin:2px 0 14px;font-size:.78rem;color:#6b665c}
+.card.terms{border-radius:16px;background:#fcfaf4;border-color:#e8dcc0}
+.terms-t{display:flex;align-items:center;gap:8px;font-size:1rem;letter-spacing:1.5px;color:#14301f}
+.terms-t::after{content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%236b665c'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M6%203h8l5%205v13H6zM14%203v5h5M9%2013h7M9%2017h7'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.terms-l{font-size:.88rem;color:#2a3140}.terms-l b{color:#111a2b}
+.check{border:1.5px solid #cfae6c;border-radius:12px;background:#fbf6ea;font-size:.88rem;color:#14301f}
+.check input{-webkit-appearance:none;appearance:none;width:28px;height:28px;border:1.5px solid #cfae6c;border-radius:7px;background:#fff;cursor:pointer}
+.check input:checked{background:#14301f url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M5%2012.5l4.5%204.5L19%207.5'%20stroke-width%3D'3'%2F%3E%3C%2Fsvg%3E") center/72% no-repeat;border-color:#14301f}
 </style>
     
 </head>
@@ -385,64 +422,56 @@ body{background:#f8f4ea}
             <div class="grp">Corte y arreglo</div>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'main-cut')">
-                        <span><input type="checkbox" name="service" value="Corte sencillo" data-price="0.70" data-group="main-cut" data-name="Corte sencillo"> Corte sencillo</span>
+                        <span><input type="checkbox" name="service" value="Corte sencillo" data-price="0.70" data-group="main-cut" data-name="Corte sencillo"> Corte sencillo <button type="button" class="info-btn" data-info="Corte con tijera o con máquina sencillo. También puede ser un afeitado completo de cabeza." aria-label="Más información">i</button></span>
                         <span class="precio-box"><b class="p-usd">$0.70 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Corte con tijera o con máquina sencillo. También puede ser un afeitado completo de cabeza." aria-label="Más información">i</button>
                 </div>
                 <p class="cortesia hidden" data-for="Corte sencillo">Incluye un ponquecito de cortesía, si lo deseas.</p>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'main-cut')">
-                        <span><input type="checkbox" name="service" value="Degradado" data-price="1.00" data-group="main-cut" data-name="Degradado"> Degradado</span>
+                        <span><input type="checkbox" name="service" value="Degradado" data-price="1.00" data-group="main-cut" data-name="Degradado"> Degradado <button type="button" class="info-btn" data-info="Corte degradado desde el cero o desde el afeitado, hasta el número que desee, según el tipo de corte y estilo que se vaya a realizar." aria-label="Más información">i</button></span>
                         <span class="precio-box"><b class="p-usd">$1.00 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Corte degradado desde el cero o desde el afeitado, hasta el número que desee, según el tipo de corte y estilo que se vaya a realizar." aria-label="Más información">i</button>
                 </div>
                 <p class="cortesia hidden" data-for="Degradado">Incluye un ponquecito de cortesía, si lo deseas.</p>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Barba" data-price="0.30" data-group="addon" data-name="Barba"> Barba</span>
+                        <span><input type="checkbox" name="service" value="Barba" data-price="0.30" data-group="addon" data-name="Barba"> Barba <button type="button" class="info-btn" data-info="Perfilado de barba o afeitado completo, según la preferencia del cliente." aria-label="Más información">i</button></span>
                         <span class="precio-box"><b class="p-usd">$0.30 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Perfilado de barba o afeitado completo, según la preferencia del cliente." aria-label="Más información">i</button>
                 </div>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Diseño Personalizado" data-price="0.20" data-group="addon" data-name="Diseño Personalizado"> Diseño Personalizado</span>
+                        <span><input type="checkbox" name="service" value="Diseño Personalizado" data-price="0.20" data-group="addon" data-name="Diseño Personalizado"> Diseño Personalizado <button type="button" class="info-btn" data-info="Diseño personalizado que puede incluir dibujos o figuras a elección del cliente." aria-label="Más información">i</button></span>
                         <span class="precio-box"><b class="p-usd">$0.20 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Diseño personalizado que puede incluir dibujos o figuras a elección del cliente." aria-label="Más información">i</button>
                 </div>
 
             <div class="grp">Nuevos servicios</div>
             <div class="prox-banner" id="proxBanner"><b>Próximamente</b><small>Estos servicios se activarán muy pronto. Aún no se pueden reservar.</small></div>
                 <div class="service-row locked">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Peinado con producto" data-price="0.40" data-group="addon" data-name="Peinado con producto" data-prox="1" disabled> Peinado con producto</span>
+                        <span><input type="checkbox" name="service" value="Peinado con producto" data-price="0.40" data-group="addon" data-name="Peinado con producto" data-prox="1" disabled> Peinado con producto <button type="button" class="info-btn" data-info="Peinado y estilizado con productos profesionales: cera, gel o polvo texturizador." aria-label="Más información">i</button></span>
                         <span class="precio-box"><b class="p-usd">$0.40 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Peinado y estilizado con productos profesionales: cera, gel o polvo texturizador." aria-label="Más información">i</button>
                 </div>
                 <div class="service-row locked">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Fibra capilar" data-price="1.00" data-group="addon" data-name="Fibra capilar" data-prox="1" disabled> Fibra capilar</span>
+                        <span><input type="checkbox" name="service" value="Fibra capilar" data-price="1.00" data-group="addon" data-name="Fibra capilar" data-prox="1" disabled> Fibra capilar <button type="button" class="info-btn" data-info="Terminación profesional con fibra capilar." aria-label="Más información">i</button></span>
                         <span class="precio-box"><b class="p-usd">$1.00 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Terminación profesional con fibra capilar." aria-label="Más información">i</button>
                 </div>
                 <div class="service-row locked">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Activación de rizos" data-price="1.00" data-group="addon" data-name="Activación de rizos" data-prox="1" disabled> Activación de rizos</span>
+                        <span><input type="checkbox" name="service" value="Activación de rizos" data-price="1.00" data-group="addon" data-name="Activación de rizos" data-prox="1" disabled> Activación de rizos <button type="button" class="info-btn" data-info="Activación de rizos." aria-label="Más información">i</button></span>
                         <span class="precio-box"><b class="p-usd">$1.00 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Activación de rizos." aria-label="Más información">i</button>
                 </div>
                 <div class="service-row locked">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Mascarilla de carbón" data-price="1.00" data-group="addon" data-name="Mascarilla de carbón" data-prox="1" disabled> Mascarilla de carbón</span>
+                        <span><input type="checkbox" name="service" value="Mascarilla de carbón" data-price="1.00" data-group="addon" data-name="Mascarilla de carbón" data-prox="1" disabled> Mascarilla de carbón <button type="button" class="info-btn" data-info="Tratamiento de mascarilla facial con carbón activado." aria-label="Más información">i</button></span>
                         <span class="precio-box"><b class="p-usd">$1.00 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Tratamiento de mascarilla facial con carbón activado." aria-label="Más información">i</button>
                 </div>
 
         </div>
@@ -462,15 +491,11 @@ body{background:#f8f4ea}
             <div class="prog"><i style="width:100%"></i></div>
 
             <form id="bookingForm">
-                <div class="campo">
-                    <label class="lab" for="date">Día</label>
-                    <input type="date" id="date" required>
-                    <p class="pista">Cerrado los domingos.</p>
+                <div class="fila2">
+                    <div class="campo"><label class="lab" for="date">Día</label><div class="fw2 ic-cal"><input type="date" id="date" required></div></div>
+                    <div class="campo"><label class="lab" for="time">Hora</label><div class="fw2 ic-clk"><select id="time" required disabled><option value="">Selecciona fecha primero...</option></select></div></div>
                 </div>
-                <div class="campo">
-                    <label class="lab" for="time">Hora</label>
-                    <select id="time" required disabled><option value="">Selecciona fecha primero...</option></select>
-                </div>
+                <p class="pista">· Cerrado los domingos.</p>
                 <div class="card stitch resumen hidden">
                     <div><small>Duración</small><b id="live-duration">--</b></div>
                     <div class="t"><small>Total</small><b id="live-total">$0.00 USD</b></div>
@@ -478,9 +503,9 @@ body{background:#f8f4ea}
                 <div class="card stitch terms">
                     <p class="terms-t">Términos de reserva</p>
                     <ul class="terms-l">
-                        <li>Llega puntual.</li>
-                        <li>Si no puedes venir, avísanos con tiempo para ceder tu turno.</li>
-                        <li>Si no avisas, se cobrará en tu próxima cita como si se hubiera realizado el servicio.</li>
+                        <li><b>Puntualidad:</b> Llega puntual.</li>
+                        <li><b>Cancelaciones:</b> Si no puedes venir, avísanos con tiempo para ceder tu turno.</li>
+                        <li><b>Inasistencia:</b> Si no avisas, se cobrará en tu próxima cita como si se hubiera realizado el servicio.</li>
                     </ul>
                     <label class="check"><input type="checkbox" id="acceptTerms"><span>He leído y acepto las condiciones</span></label>
                 </div>
