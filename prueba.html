@@ -161,9 +161,13 @@ body{padding-bottom:var(--menu)}
 .nav button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:0;color:#6b7280;font:500 .66rem var(--sans);cursor:pointer}
 .nav button.on{font-weight:700}
 .nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#tiendaBox{position:fixed;left:0;right:0;top:0;bottom:var(--menu);z-index:200;background:#f8f9fa;color:#1c3823;text-align:center;display:none}
-#tiendaBox p{position:absolute;left:0;right:0;top:45%}
+#tiendaBox{position:fixed;left:0;right:0;top:0;bottom:var(--menu);z-index:200;background:#f8f4ea;color:#1c3823;text-align:center;display:none}
+#tiendaBox > p.tienda-carga{position:absolute;left:0;right:0;top:45%;margin:0;color:#8a7446;font-size:.85rem}
 #tiendaBox iframe{position:relative;width:100%;height:100%;border:0}
+#tiendaBox .tienda-vacia{position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%);max-width:360px;margin:0 auto}
+#tiendaBox .tienda-vacia .prox-banner{margin:0;background:#f8eed6;border:1px solid #ecd9a8;border-radius:14px;padding:14px 16px}
+#tiendaBox .tienda-vacia .prox-banner b{color:#7a5c25;font:700 1rem var(--sans);letter-spacing:1.5px}
+#tiendaBox .tienda-vacia .prox-banner small{display:block;margin-top:6px;font-size:.78rem;line-height:1.45;color:#8a7446;opacity:1}
 body{color:#111a2b;font-size:15px}
 .screen{--crema:#111a2b;--suave:#5f6674;--linea:#e5e7eb;color:#111a2b}
 .modal{--crema:#111a2b;--suave:#5f6674;--linea:#e5e7eb;color:#111a2b}
@@ -1121,7 +1125,15 @@ phoneInput.addEventListener('input', async () => {
             if (e.persisted && homeScreen.classList.contains('active') && !document.getElementById('confirmBox').classList.contains('open')) recargarFresco();
         });
     </script>
-<div id="tiendaBox"><p>Cargando tienda...</p></div>
+<div id="tiendaBox">
+  <p class="tienda-carga" id="tiendaCarga">Cargando tienda...</p>
+  <div class="tienda-vacia hidden" id="tiendaVacia">
+    <div class="prox-banner">
+      <b>Próximamente</b>
+      <small>Estamos preparando productos para la tienda. Muy pronto estarán disponibles aquí; mantente atento.</small>
+    </div>
+  </div>
+</div>
 <nav class="nav" id="nav">
   <button type="button" data-v="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></svg>Inicio</button>
   <button type="button" data-v="citas"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>Reservar</button>
@@ -1145,18 +1157,25 @@ function pedirSesion(){
 function cerrarTienda(){
   if(caja.style.display==='block'){cargarDatos();validarLogin();document.querySelectorAll('.hello span').forEach(s=>{s.textContent=nameInput.value.trim().split(' ')[0]})}
   caja.style.display='none';document.body.style.overflow=''}
+// Comprueba si hay productos activos; si no, muestra cartel de próximos
 // La tienda (y sus fotos) solo se descarga la primera vez que se entra
 function abrirTienda(){
   if(!sesionGuardada()){pedirSesion();return false}
   caja.style.display='block';document.body.style.overflow='hidden';
-  if(marco){sesionATienda();return true}
+  const carga=document.getElementById('tiendaCarga');
+  const vacia=document.getElementById('tiendaVacia');
+  if(carga)carga.classList.add('hidden');
+  if(vacia)vacia.classList.add('hidden');
+  if(marco){marco.style.display='block';sesionATienda();return true}
+  if(carga){carga.textContent='Cargando tienda...';carga.classList.remove('hidden')}
   marco=document.createElement('iframe');marco.title='Tienda';
   marco.onload=function(){
     const d=marco.contentDocument;
-    d.addEventListener('click',e=>{
+    if(d)d.addEventListener('click',e=>{
       const a=e.target.closest('a'),r=d.querySelector('.lnkres');
       if(a&&r&&a.getAttribute('href')===r.getAttribute('href')){e.preventDefault();irCitas()}
     },true);
+    if(carga)carga.classList.add('hidden');
   };
   marco.src=ARCHIVO_TIENDA;caja.appendChild(marco);return true;
 }
