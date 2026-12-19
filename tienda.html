@@ -223,7 +223,7 @@ body{background:#f8f4ea;color:#111a2b}
     <button type="submit" class="go" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
   </form>
 </div></header>
-<div class="band"><div class="w"><span>¿Quieres lucir limpio, fino y mono?</span><a class="pill lnkres" href="prueba.html">Reservar cita</a></div></div>
+<div class="band"><div class="w"><span>¿Quieres lucir limpio, fino y mono?</span><a class="pill lnkres" href="index.html">Reservar cita</a></div></div>
 
 <main class="w">
   <div class="fil hidden" id="fil"></div>
@@ -249,7 +249,7 @@ async function api(ruta,cuerpo,ms){
 var sb={rpc:async(n,a)=>{try{return{data:await api("rpc/"+n,a||{})}}catch(e){return{error:{message:e.name==="TypeError"?"NETWORK":e.message}}}}};
 </script>
 <script>
-const URL_RESERVAS="prueba.html",MAX_QTY=20;
+const URL_RESERVAS="index.html",MAX_QTY=20;
 document.querySelectorAll(".lnkres").forEach(a=>{a.href=URL_RESERVAS});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
