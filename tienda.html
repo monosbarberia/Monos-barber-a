@@ -64,6 +64,10 @@ body{min-height:100vh;background:#fff;color:var(--txt);font:15px/1.4 var(--sans)
 .mini button{width:28px;height:28px;background:none;border:0;color:var(--verde);font-size:1.15rem;cursor:pointer}
 .mini b{min-width:16px;text-align:center;font-size:.82rem;color:var(--txt)}
 .msg{text-align:center;color:var(--sub);padding:30px 8px}
+.prox-vacio{max-width:340px;margin:48px auto 20px;padding:14px 16px;text-align:center;background:#f8eed6;border:1px solid #ecd9a8;border-radius:14px}
+.prox-vacio b{display:block;font:700 1rem var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:#7a5c25}
+.prox-vacio b::before{content:"";display:inline-block;width:18px;height:18px;margin-right:7px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%237a5c25'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M6%2016v-5a6%206%200%200%201%2012%200v5l2%202H4zM10%2021h4'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.prox-vacio small{display:block;margin-top:6px;font-size:.78rem;line-height:1.45;color:#8a7446}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--oro-grad);color:var(--verde);font:700 .9rem var(--sans);letter-spacing:.7px;text-transform:uppercase;cursor:pointer;text-decoration:none;box-shadow:0 3px 8px rgba(120,90,20,.3),inset 0 1px 0 rgba(255,255,255,.6)}
 .btn:active{filter:brightness(.95)}
 .btn:disabled{background:#e6e9e1;color:#9aa49b;box-shadow:none}
@@ -363,7 +367,7 @@ function pintaGrid(){
   let l;
   if(QS){l=buscar(QS)||[];$("#res").textContent=l.length?l.length+" resultado"+(l.length!==1?"s":"")+" para “"+QS.trim()+"”":""}
   else{$("#res").textContent="";l=PRODS.filter(p=>cat==="all"||(String(cat)==="0"?!CATS.some(c=>c.id===p.categoria_id):String(p.categoria_id)===String(cat)))}
-  if(!l.length){$("#grid").innerHTML='<p class="msg">'+(QS?"No encontramos “"+esc(QS.trim())+"”.<br>Prueba con otra palabra, por ejemplo: cera, fibra, barba o facial.":(PRODS.length?"No hay productos en esta categoría.":"Pronto tendremos productos disponibles."))+'</p>';return}
+  if(!l.length){if(QS)$("#grid").innerHTML='<p class="msg">No encontramos “'+esc(QS.trim())+'”.<br>Prueba con otra palabra, por ejemplo: cera, fibra, barba o facial.</p>';else if(PRODS.length)$("#grid").innerHTML='<p class="msg">No hay productos en esta categoría.</p>';else $("#grid").innerHTML='<div class="prox-vacio"><b>Próximamente</b><small>Estamos preparando productos para la tienda. Muy pronto estarán disponibles aquí; mantente atento.</small></div>';return}
   const T=tasa();
   $("#grid").innerHTML=l.map(p=>`<article class="it"><div class="im${p.stock<1?" ag":""}" onclick="detalle(${p.id})">${p.imagen?`<img loading="lazy" decoding="async" alt="${esc(p.nombre)}" src="${imgUrl(p.imagen)}" onerror="this.remove()">`:"Sin foto"}${p.stock<1?'<span class="ag-t">Agotado</span>':""}</div><div class="tx" onclick="detalle(${p.id})"><div class="nm">${esc(p.nombre)}</div>${p.descripcion?`<div class="ds">${esc(p.descripcion)}</div>`:""}</div><div class="pr"><div class="pu">$${num(p.precio_usd)}<small>USD</small></div><div class="pc">${T?"= "+cup(p.precio_usd*T):""}</div><div class="ctl" id="ctl-${p.id}">${ctlHtml(p)}</div></div></article>`).join("");
 }
@@ -513,7 +517,7 @@ function pintaGrid(){
   if(ORDEN==="barato")l=[...l].sort((a,b)=>a.precio_usd-b.precio_usd);
   else if(ORDEN==="caro")l=[...l].sort((a,b)=>b.precio_usd-a.precio_usd);
   else if(!QS)l=[...l].sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
-  if(!l.length){$("#grid").innerHTML='<p class="msg">'+(QS?"No encontramos “"+esc(QS.trim())+"”.<br>Prueba con otra palabra: cera, fibra, barba o facial.":(PRODS.length?"No hay productos en esta categoría.":"Pronto tendremos productos disponibles."))+'</p>';return}
+  if(!l.length){if(QS)$("#grid").innerHTML='<p class="msg">No encontramos “'+esc(QS.trim())+'”.<br>Prueba con otra palabra: cera, fibra, barba o facial.</p>';else if(PRODS.length)$("#grid").innerHTML='<p class="msg">No hay productos en esta categoría.</p>';else $("#grid").innerHTML='<div class="prox-vacio"><b>Próximamente</b><small>Estamos preparando productos para la tienda. Muy pronto estarán disponibles aquí; mantente atento.</small></div>';return}
   const T=tasa();
   $("#grid").innerHTML=l.map(p=>{const c=CATS.find(x=>x.id===p.categoria_id);
     return `<article class="it"><div class="im${p.stock<1?" ag":""}" onclick="detalle(${p.id})">${p.imagen?`<img loading="lazy" decoding="async" alt="${esc(p.nombre)}" src="${imgUrl(p.imagen)}" onerror="this.remove()">`:"Sin foto"}${p.stock<1?'<span class="ag-t">Agotado</span>':""}</div><div class="tx" onclick="detalle(${p.id})"><div class="kat">${c?esc(c.nombre):""}</div><div class="nm">${esc(p.nombre)}</div><div class="ds">${esc(p.descripcion||"")}</div></div><div class="prow"><div class="pu">$${num(p.precio_usd)}<small>USD</small></div><div class="pc">${T?"= "+cup(p.precio_usd*T):""}</div></div><div class="ctl" id="ctl-${p.id}">${ctlHtml(p)}</div></article>`}).join("");

@@ -165,7 +165,9 @@ body{padding-bottom:var(--menu)}
 #tiendaBox > p.tienda-carga{position:absolute;left:0;right:0;top:45%;margin:0;color:#8a7446;font-size:.85rem}
 #tiendaBox iframe{position:relative;width:100%;height:100%;border:0}
 #tiendaBox .tienda-vacia{position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%);max-width:360px;margin:0 auto}
-#tiendaBox .tienda-vacia .prox-banner{margin:0}
+#tiendaBox .tienda-vacia .prox-banner{margin:0;background:#f8eed6;border:1px solid #ecd9a8;border-radius:14px;padding:14px 16px}
+#tiendaBox .tienda-vacia .prox-banner b{color:#7a5c25;font:700 1rem var(--sans);letter-spacing:1.5px}
+#tiendaBox .tienda-vacia .prox-banner small{display:block;margin-top:6px;font-size:.78rem;line-height:1.45;color:#8a7446;opacity:1}
 body{color:#111a2b;font-size:15px}
 .screen{--crema:#111a2b;--suave:#5f6674;--linea:#e5e7eb;color:#111a2b}
 .modal{--crema:#111a2b;--suave:#5f6674;--linea:#e5e7eb;color:#111a2b}
@@ -1156,49 +1158,16 @@ function cerrarTienda(){
   if(caja.style.display==='block'){cargarDatos();validarLogin();document.querySelectorAll('.hello span').forEach(s=>{s.textContent=nameInput.value.trim().split(' ')[0]})}
   caja.style.display='none';document.body.style.overflow=''}
 // Comprueba si hay productos activos; si no, muestra cartel de próximos
-async function tiendaTieneProductos(){
-  try{
-    if(!window.supabaseClient)return null; // null = no se pudo comprobar → abrir tienda normal
-    let q=window.supabaseClient.from('productos').select('id',{count:'exact',head:true});
-    // Preferir solo activos; si la columna no filtra bien, se cuenta igual
-    const r=await q.or('activo.is.null,activo.eq.true');
-    if(r.error){
-      const r2=await window.supabaseClient.from('productos').select('id',{count:'exact',head:true});
-      if(r2.error)return null;
-      return (r2.count||0)>0;
-    }
-    return (r.count||0)>0;
-  }catch(e){return null}
-}
-function mostrarTiendaVacia(){
-  const carga=document.getElementById('tiendaCarga');
-  const vacia=document.getElementById('tiendaVacia');
-  if(marco){marco.style.display='none'}
-  if(carga)carga.classList.add('hidden');
-  if(vacia)vacia.classList.remove('hidden');
-}
-function mostrarTiendaIframe(){
-  const carga=document.getElementById('tiendaCarga');
-  const vacia=document.getElementById('tiendaVacia');
-  if(carga)carga.classList.add('hidden');
-  if(vacia)vacia.classList.add('hidden');
-  if(marco)marco.style.display='block';
-}
-// La tienda (y sus fotos) solo se descarga la primera vez que se entra (si hay productos)
-async function abrirTienda(){
+// La tienda (y sus fotos) solo se descarga la primera vez que se entra
+function abrirTienda(){
   if(!sesionGuardada()){pedirSesion();return false}
   caja.style.display='block';document.body.style.overflow='hidden';
   const carga=document.getElementById('tiendaCarga');
   const vacia=document.getElementById('tiendaVacia');
-  if(carga){carga.textContent='Cargando tienda...';carga.classList.remove('hidden')}
+  if(carga)carga.classList.add('hidden');
   if(vacia)vacia.classList.add('hidden');
-  if(marco)marco.style.display='none';
-
-  const hay=await tiendaTieneProductos();
-  if(hay===false){mostrarTiendaVacia();return true}
-  // hay===true o null (error de red/permiso): se abre la tienda normal
-
-  if(marco){mostrarTiendaIframe();sesionATienda();return true}
+  if(marco){marco.style.display='block';sesionATienda();return true}
+  if(carga){carga.textContent='Cargando tienda...';carga.classList.remove('hidden')}
   marco=document.createElement('iframe');marco.title='Tienda';
   marco.onload=function(){
     const d=marco.contentDocument;
@@ -1206,7 +1175,7 @@ async function abrirTienda(){
       const a=e.target.closest('a'),r=d.querySelector('.lnkres');
       if(a&&r&&a.getAttribute('href')===r.getAttribute('href')){e.preventDefault();irCitas()}
     },true);
-    mostrarTiendaIframe();
+    if(carga)carga.classList.add('hidden');
   };
   marco.src=ARCHIVO_TIENDA;caja.appendChild(marco);return true;
 }
