@@ -47,8 +47,8 @@ body{font-family:var(--sans);line-height:1.5;overflow-x:hidden;-webkit-font-smoo
 .stitch::before{top:10.5px;right:7.5px;bottom:7.5px;left:10.5px;border:1.5px dashed rgba(0,0,0,0.45)}
 .stitch::after{top:9px;right:9px;bottom:9px;left:9px;border:1.5px dashed rgba(243,234,210,0.38)}
 #home .col{flex:1;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
-.logo{display:block;width:70%;max-width:262px;height:auto;margin:0 auto 8px;position:relative;left:-2.5%}
-.marca{margin:0;padding-left:5px;font:700 0.95rem var(--serif);letter-spacing:5px;text-transform:uppercase}
+.logo{display:block;width:70%;max-width:262px;height:auto;margin:0 auto 8px;position:relative;left:0}
+.marca{margin:0;padding-left:0;text-align:center;font:700 0.95rem var(--serif);letter-spacing:5px;text-transform:uppercase}
 .home-mid{padding:14px 0}
 .slogan{margin:0 0 6px;font:italic 600 1.4rem/1.2 var(--serif)}
 .bienvenida{margin:0 auto 18px;max-width:320px;line-height:1.5;color:var(--suave)}
@@ -261,7 +261,7 @@ select{height:38px}
 .cuando span{font-size:.8rem}
 .bar small{font-size:.66rem}
 .bar .btn{min-width:110px}
-#home .home-top{padding:calc(34px + env(safe-area-inset-top,0px)) 20px 30px}
+#home .home-top{text-align:center;padding:calc(34px + env(safe-area-inset-top,0px)) 20px 30px}
 #home .logo{width:230px;max-width:68%;margin:0 auto 10px}
 #home .marca{font-size:.95rem}
 .hello{display:flex;align-items:center;gap:5px;font:600 .75rem var(--sans)}
@@ -339,7 +339,7 @@ body{background:#f8f4ea}
 #tiendaBox{background:#f8f4ea}
 .hello{cursor:pointer;min-height:44px}
 .hello::after{content:"✎";font-size:.85rem;opacity:.8}
-#avisoSesion{margin:10px 0 0;text-align:center;font-size:.8rem;color:#b3261e}
+#avisoSesion{margin:10px 0 0;text-align:center;font-size:.8rem;line-height:1.35;color:#8a7446}
 #home .home-top{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
 .screen .top{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(14px,calc(50vw - 220px));padding-right:max(14px,calc(50vw - 220px))}
 
@@ -402,7 +402,7 @@ body{background:#f8f4ea}
                     <label class="lab" for="clientPhone">Teléfono</label>
                     <div class="field-wrap" id="wrapPhone"><input type="tel" id="clientPhone" placeholder="8 dígitos" pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="tel" required></div>
                     <button type="button" class="btn btn-oro" id="btnStart" disabled>Entrar</button>
-                    <p id="avisoSesion" class="hidden" role="alert">Toca «Entrar» para poder reservar.</p>
+                    <p id="avisoSesion" class="hidden" role="alert">Para continuar, escribe tu nombre y teléfono y toca Entrar.</p>
                 </div>
             </div>
             <div class="home-bottom">
@@ -1159,7 +1159,7 @@ let pendienteTienda=false;
 function sesionGuardada(){try{return (localStorage.getItem('mono_nombre')||'').trim().length>=2&&/^[0-9]{8}$/.test(localStorage.getItem('mono_tel')||'')}catch(e){return false}}
 function pedirSesion(){
   pendienteTienda=true;cerrarTienda();showScreen('home');marca('inicio');
-  const a=document.getElementById('avisoSesion');a.textContent='Toca «Entrar» para ver la tienda.';a.classList.remove('hidden');
+  const a=document.getElementById('avisoSesion');a.textContent='Para ver la tienda, escribe primero tu nombre y teléfono y toca Entrar.';a.classList.remove('hidden');try{nameInput.focus()}catch(e){}
 }
 function cerrarTienda(){
   if(caja.style.display==='block'){cargarDatos();validarLogin();document.querySelectorAll('.hello span').forEach(s=>{s.textContent=nameInput.value.trim().split(' ')[0]})}
@@ -1192,7 +1192,7 @@ function haySesion(){
 }
 function irCitas(){
   pendienteTienda=false;cerrarTienda();
-  document.getElementById('avisoSesion').textContent='Toca «Entrar» para poder reservar.';
+  document.getElementById('avisoSesion').textContent='Para reservar, escribe primero tu nombre y teléfono y toca Entrar.';
   if(!homeScreen.classList.contains('active')){marca('citas');return}
   if(haySesion()&&!btnStart.disabled){btnStart.click();return}
   marca('inicio');
