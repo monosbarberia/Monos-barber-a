@@ -1,11 +1,13 @@
 (function(){
   var B="https://ldxxflhwpyzldisydhmd.supabase.co/storage/v1/object/public/marca/";
   function aplica(a){
-    if(a.logo){var i=document.querySelector("img.logo");
-      if(i){var u=B+encodeURIComponent(a.logo);if(i.getAttribute("src")!==u)i.src=u}}
-    if(a.favicon){var f=B+encodeURIComponent(a.favicon);
-      document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){
-        l.removeAttribute("sizes");l.removeAttribute("type");l.href=f})}
+    var i=document.querySelector("img.logo");
+    if(i){var u=a.logo?B+encodeURIComponent(a.logo):"logo.png";
+      if(i.getAttribute("src")!==u)i.src=u}
+    var f=a.favicon?B+encodeURIComponent(a.favicon):"favicon.jpg";
+    document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){
+      l.removeAttribute("sizes");l.removeAttribute("type");
+      if(l.getAttribute("href")!==f)l.href=f});
   }
   try{aplica(JSON.parse(localStorage.getItem("marca")||"{}"))}catch(e){}
   fetch("https://ldxxflhwpyzldisydhmd.supabase.co/rest/v1/ajustes_web?id=eq.1&select=logo,favicon",
