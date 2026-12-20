@@ -5,6 +5,7 @@
     <meta name="description" content="Bienvenido a Mono's Barbería. Especialistas en cortes de caballero, barbas y estilo vintage. Reserva tu cita fácilmente desde nuestra web.">
     <meta name="keywords" content="barbería, corte de cabello, Mono's Barbería, barbero, reserva de citas, barber shop">
     <meta name="author" content="Félix">
+    <meta name="robots" content="noindex, nofollow">
     <meta property="og:title" content="Mono's Barbería">
     <meta property="og:description" content="Agenda tu cita para un corte de nivel profesional.">
     <meta property="og:image" content="https://monosbarberia.github.io/Monos-barber-a/logo.jpg">
@@ -22,207 +23,364 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
 
     <style>
-        /* Colores 60 / 30 / 10
-           60% verde bosque: fondos y paneles
-           30% crema: textos, líneas y botones secundarios
-           10% dorado: lo que llama la atención (botón principal, seleccionado, precios, marca) */
-        :root {
-            --verde: #1c3823;
-            --verde-2: #234530;
-            --crema: #f3ead2;
-            --oro: #cbb26a;
-            --oro-grad: linear-gradient(135deg, #f8eab6 0%, #dcc477 26%, #b8973f 62%, #ecd890 100%);
-            --linea: rgba(243, 234, 210, 0.2);
-            --suave: rgba(243, 234, 210, 0.72);
-            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            --serif: 'Cormorant Garamond', Georgia, serif;
-        }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html, body { margin: 0; padding: 0; }
-        body {
-            background-color: var(--verde);
-            color: var(--crema);
-            font-family: var(--sans);
-            font-size: 16px;
-            line-height: 1.5;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-        .hidden { display: none !important; }
-        .col { width: 100%; max-width: 440px; margin: 0 auto; }
-
-        .screen { display: none; min-height: 100vh; min-height: 100dvh; flex-direction: column; padding: 16px 20px 20px; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
-        .screen.active { display: flex; }
-        .screen.con-barra { padding-bottom: 110px; }
-
-        /* ---------- Botones ---------- */
-        .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0 18px; border-radius: 12px; font: 700 0.95rem var(--sans); letter-spacing: 0.8px; text-transform: uppercase; text-decoration: none; text-align: center; cursor: pointer; border: 1px solid transparent; }
-        .btn-oro { position: relative; overflow: hidden; background-color: var(--oro); background-image: var(--oro-grad); color: var(--verde); box-shadow: 0 4px 12px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -2px 4px rgba(120,90,20,0.38); }
-        .btn-oro:active { filter: brightness(0.95); }
-        .btn-oro:disabled { background-image: none; background-color: rgba(243,234,210,0.1); color: rgba(243,234,210,0.4); box-shadow: none; cursor: not-allowed; }
-        .btn-oro:not(:disabled)::after { content: ''; position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent); transform: translateX(-150%) skewX(-20deg); animation: sheen 3s ease-in-out infinite; will-change: transform; pointer-events: none; }
-        @keyframes sheen { 0% { transform: translateX(-150%) skewX(-20deg); } 40% { transform: translateX(350%) skewX(-20deg); } 100% { transform: translateX(350%) skewX(-20deg); } }
-        .btn-line { min-height: 46px; background: transparent; color: var(--crema); border-color: rgba(243,234,210,0.3); font-size: 0.78rem; }
-        .btn-line:active { background: rgba(243,234,210,0.08); }
-        .btn-link { background: none; border: none; color: var(--suave); font: 600 0.9rem var(--sans); text-decoration: underline; min-height: 44px; cursor: pointer; }
-
-        /* ---------- Costura ---------- */
-        .stitch { position: relative; }
-        .stitch::before, .stitch::after { content: ''; position: absolute; border-radius: 8px; pointer-events: none; }
-        .stitch::before { top: 10.5px; right: 7.5px; bottom: 7.5px; left: 10.5px; border: 1.5px dashed rgba(0,0,0,0.45); }
-        .stitch::after { top: 9px; right: 9px; bottom: 9px; left: 9px; border: 1.5px dashed rgba(243,234,210,0.38); }
-        .card { background: rgba(255,255,255,0.04); border: 1px solid var(--linea); border-radius: 14px; padding: 22px 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
-
-        /* ---------- Inicio ---------- */
-        #home { background-image: radial-gradient(ellipse 85% 34% at 50% 26%, rgba(96,150,104,0.28), rgba(96,150,104,0)); background-size: 100% 100%; background-repeat: no-repeat; }
-        #home .col { flex: 1; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
-        .home-top { padding-top: 8px; }
-        .logo { display: block; width: 70%; max-width: 262px; height: auto; margin: 0 auto 8px; position: relative; left: -2.5%; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45)); }
-        .marca { margin: 0; padding-left: 5px; font: 700 0.95rem var(--serif); letter-spacing: 5px; text-transform: uppercase; color: var(--oro); }
-        .home-mid { padding: 14px 0; }
-        .slogan { margin: 0 0 6px; font: italic 600 1.4rem/1.2 var(--serif); }
-        .bienvenida { margin: 0 auto 18px; max-width: 320px; font-size: 0.88rem; line-height: 1.5; color: var(--suave); }
-        .lab { display: block; margin-bottom: 6px; text-align: left; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--suave); }
-        .field-wrap { margin-bottom: 14px; border: 1px solid rgba(243,234,210,0.28); border-radius: 10px; background: rgba(0,0,0,0.25); transition: border-color 0.2s; }
-        .field-wrap:focus-within { border-color: var(--oro); }
-        .field-wrap input { display: block; width: 100%; height: 50px; padding: 0 14px; background: transparent; border: none; outline: none; color: var(--oro); caret-color: var(--oro); font: 1rem var(--sans); }
-        .field-wrap input:-webkit-autofill { -webkit-text-fill-color: var(--oro); box-shadow: 0 0 0 1000px #1b3522 inset; caret-color: var(--oro); }
-        .field-wrap input::placeholder { color: rgba(243,234,210,0.45); }
-        .home-bottom .btn-link { display: block; margin: 0 auto 6px; }
-        .quick { display: flex; margin: 0 -4px; }
-        .quick .btn-line { flex: 1; margin: 0 4px; padding: 0 4px; }
-
-        /* ---------- Pantallas 2 y 3 ---------- */
-        .top { display: flex; align-items: center; justify-content: space-between; }
-        .back { min-height: 44px; padding: 0 12px 0 0; background: none; border: none; color: var(--crema); font: 600 1rem var(--sans); cursor: pointer; }
-        .hello { max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 1.15rem var(--sans); color: var(--crema); }
-        .titulo { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 0 10px; }
-        .titulo h2 { margin: 0; font: 700 2rem/1.1 var(--serif); }
-        .titulo span { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--oro); font-weight: 700; }
-        .prog { height: 3px; margin-bottom: 8px; background: rgba(243,234,210,0.15); border-radius: 2px; }
-        .prog i { display: block; height: 100%; background: var(--oro-grad); border-radius: 2px; }
-        .grp { margin: 18px 0 8px; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--suave); }
-
-        .service-row { display: flex; align-items: center; margin-bottom: 10px; }
-        .service-item { flex: 1; display: flex; justify-content: space-between; align-items: center; min-height: 56px; margin-bottom: 0; padding: 0 16px; background: rgba(0,0,0,0.18); border: 1px solid var(--linea); border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; -webkit-user-select: none; user-select: none; transition: background-color 0.2s, border-color 0.2s; }
-        .service-item input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
-        .service-item span:last-child { font: 700 1.4rem var(--serif); color: var(--oro); white-space: nowrap; padding-left: 10px; }
-        .service-item.selected { background-color: var(--oro); background-image: var(--oro-grad); border-color: var(--oro); color: var(--verde); }
-        .service-item.selected span:last-child { color: var(--verde); }
-        .info-sp { flex-shrink: 0; width: 48px; }
-        .info-btn { flex-shrink: 0; width: 40px; height: 40px; margin-left: 8px; border-radius: 50%; border: 1px solid rgba(243,234,210,0.3); background: transparent; color: var(--suave); font: italic 700 1.1rem var(--serif); cursor: pointer; padding: 0; }
-
-        /* ---------- Barra inferior ---------- */
-        .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background-color: #162b1b; border-top: 1px solid var(--linea); padding: 10px 20px 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-        .bar .col { display: flex; align-items: center; justify-content: space-between; }
-        .bar small { display: block; font-size: 0.72rem; color: var(--suave); }
-        .bar .total { font: 700 1.8rem/1.1 var(--serif); color: var(--oro); }
-        .cuando span { display: block; font: 700 1.05rem/1.25 var(--sans); color: var(--oro); }
-        .bar .btn { width: auto; min-width: 150px; margin-left: 14px; }
-
-        /* ---------- Fecha y hora ---------- */
-        .campo { margin-bottom: 16px; }
-        input[type="date"], select { display: block; width: 100%; height: 52px; padding: 0 14px; background-color: rgba(0,0,0,0.25); color: var(--crema); border: 1px solid rgba(243,234,210,0.28); border-radius: 10px; font: 1rem var(--sans); outline: none; -webkit-appearance: none; appearance: none; }
-        input[type="date"]:focus, select:focus { border-color: var(--oro); }
-        input[type="date"], select { text-align: center; text-align-last: center; }
-        input[type="date"] { display: flex; align-items: center; justify-content: center; line-height: normal; }
-        input[type="date"]::-webkit-date-and-time-value { text-align: center; margin: 0; min-height: 1.4em; }
-        input[type="date"]::-webkit-datetime-edit { padding: 0; }
-        select:disabled { opacity: 0.55; }
-        select option { background-color: #1c3823; color: var(--crema); }
-        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(80%) sepia(30%) saturate(300%) hue-rotate(5deg); }
-        .pista { margin: 6px 0 0; font-size: 0.82rem; color: var(--suave); }
-        .resumen { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; margin-bottom: 14px; }
-        .resumen small { display: block; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--suave); }
-        .resumen b { font: 700 1.5rem var(--serif); color: var(--crema); }
-        .resumen .t { text-align: right; }
-        .resumen .t b { color: var(--oro); font-size: 1.9rem; }
-        .terms { margin-top: 6px; padding: 20px; }
-        .terms-t { margin: 0 0 10px; font: 700 1.35rem var(--serif); letter-spacing: 1px; text-transform: uppercase; color: var(--oro); }
-        .terms-l { margin: 0 0 14px; padding-left: 20px; font-size: 0.95rem; line-height: 1.5; color: var(--crema); }
-        .terms-l li { margin-bottom: 6px; }
-        .terms-l li::marker { color: var(--oro); }
-        .check { display: flex; align-items: center; padding: 12px 14px; background: rgba(0,0,0,0.22); border: 1px solid rgba(203,178,106,0.55); border-radius: 10px; font: 700 0.98rem var(--sans); color: var(--crema); cursor: pointer; }
-        .check input { flex-shrink: 0; width: 24px; height: 24px; margin: 0 12px 0 0; accent-color: var(--oro); }
-
-        .info-tooltip { display: none; position: fixed; z-index: 300; max-width: 260px; padding: 12px 14px; background-color: #162b1b; border: 1px solid rgba(243,234,210,0.3); border-radius: 10px; font-size: 0.88rem; line-height: 1.45; color: var(--crema); box-shadow: 0 8px 28px rgba(0,0,0,0.5); pointer-events: none; }
-        .info-tooltip.visible { display: block; }
-
-        /* ---------- Ventanas ---------- */
-        .overlay { display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 500; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; background-color: rgba(10,22,14,0.9); }
-        .overlay.open { display: flex; }
-        .modal { width: 100%; max-width: 380px; margin: auto; padding: 28px 22px 22px; background-color: var(--verde-2); border: 1px solid var(--linea); border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center; }
-        .modal h3 { margin: 0 0 8px; font: 700 1.6rem/1.15 var(--serif); }
-        .modal p { margin: 0 0 18px; font-size: 0.95rem; line-height: 1.5; color: var(--suave); }
-        .modal .btn { margin-top: 10px; position: relative; z-index: 2; }
-        .pasos { text-align: left; margin-bottom: 14px; }
-        .paso { display: flex; align-items: flex-start; margin-bottom: 12px; font-size: 0.93rem; line-height: 1.4; }
-        .paso b { color: #fff; }
-        .num { flex-shrink: 0; width: 26px; height: 26px; margin-right: 12px; border-radius: 50%; background: var(--oro-grad); color: var(--verde); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
-        .aviso { padding: 12px 14px; margin-bottom: 6px; background: rgba(0,0,0,0.25); border-left: 3px solid var(--oro); border-radius: 8px; text-align: left; font-size: 0.88rem; line-height: 1.45; }
-
-        .datos { margin: 0 0 14px; }
-        .dato { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(243,234,210,0.12); font-size: 0.92rem; text-align: left; }
-        .dato span:first-child { color: var(--suave); padding-right: 12px; flex-shrink: 0; }
-        .dato b { text-align: right; }
-        .dato.total b { font: 700 1.3rem var(--serif); color: var(--oro); }
-        /* ---------- Prueba: estilo "reloj" solo en el inicio (verde profundo con brillo + dorado cálido) ---------- */
-        #home {
-            background-color: #16301d;
-            background-image:
-                radial-gradient(ellipse 80% 38% at 50% 24%, rgba(46, 160, 96, 0.30), rgba(46, 160, 96, 0) 70%),
-                linear-gradient(160deg, #21502f 0%, #1a3d25 45%, #122a19 100%);
-            background-size: 100% 100%;
-            background-repeat: no-repeat;
-        }
-        #home .marca {
-            background: linear-gradient(180deg, #f6e7ad 0%, #cbb26a 55%, #a98b40 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            -webkit-text-fill-color: transparent;
-        }
-        #home .card {
-            background: linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 45%, rgba(0,0,0,0.18) 100%);
-            border-color: rgba(240, 220, 150, 0.28);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.10);
-        }
-        #home .btn-oro { background-image: linear-gradient(135deg, #f6e7ad 0%, #d9bf72 38%, #b8963f 72%, #8f7430 100%); }
-        #home .field-wrap:focus-within { border-color: #46c283; box-shadow: 0 0 0 3px rgba(70, 194, 131, 0.18); }
-        #home .btn-line { border-color: rgba(240, 220, 150, 0.28); }
-
-        /* ===== ESTILO RELOJ (todo estático: degradados y sombras suaves, sin filtros ni blur) ===== */
-        body { background-color: #173620; }
-        .screen {
-            --g1: 0.20; --g2: 0.10;
-            --fondo:
-                radial-gradient(ellipse 80% 36% at 50% 16%, rgba(52,170,102,var(--g1)) 0%, rgba(30,110,66,var(--g2)) 42%, rgba(28,56,35,0) 78%),
+:root{--verde:#1c3823;--verde-2:#234530;--crema:#f3ead2;--oro:#cbb26a;--oro-grad:linear-gradient(135deg, #f8eab6 0%, #dcc477 26%, #b8973f 62%, #ecd890 100%);--linea:rgba(243, 234, 210, 0.2);--suave:rgba(243, 234, 210, 0.72);--sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--serif:'Cormorant Garamond', Georgia, serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{margin:0;padding:0}
+body{margin:0;padding:0}
+body{font-family:var(--sans);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.hidden{display:none !important}
+.col{width:100%;max-width:440px;margin:0 auto}
+.screen{display:none;flex-direction:column;padding:16px 20px 20px;padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px))}
+.screen.active{display:flex}
+.screen.con-barra{padding-bottom:135px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:0 18px;font:700 0.95rem var(--sans);text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;border:1px solid transparent}
+.btn-oro{position:relative;overflow:hidden}
+.btn-oro:active{filter:brightness(0.95)}
+.btn-oro:disabled{box-shadow:none;cursor:not-allowed}
+.btn-oro:not(:disabled)::after{content:'';position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);transform:translateX(-150%) skewX(-20deg);animation:sheen 3s ease-in-out infinite;will-change:transform;pointer-events:none}
+@keyframes sheen{0% { transform: translateX(-150%) skewX(-20deg); } 40% { transform: translateX(350%) skewX(-20deg); } 100% { transform: translateX(350%) skewX(-20deg); }}
+.btn-line:active{background:rgba(243,234,210,0.08)}
+.btn-link{background:none;border:none;font:600 0.9rem var(--sans);text-decoration:underline;cursor:pointer}
+.stitch{position:relative}
+.stitch::before{content:'';position:absolute;border-radius:8px;pointer-events:none}
+.stitch::after{content:'';position:absolute;border-radius:8px;pointer-events:none}
+.stitch::before{top:10.5px;right:7.5px;bottom:7.5px;left:10.5px;border:1.5px dashed rgba(0,0,0,0.45)}
+.stitch::after{top:9px;right:9px;bottom:9px;left:9px;border:1.5px dashed rgba(243,234,210,0.38)}
+#home .col{flex:1;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+.logo{display:block;width:70%;max-width:262px;height:auto;margin:0 auto 8px;position:relative;left:0}
+.marca{margin:0;padding-left:0;text-align:center;font:700 0.95rem var(--serif);letter-spacing:5px;text-transform:uppercase}
+.home-mid{padding:14px 0}
+.slogan{margin:0 0 6px;font:italic 600 1.4rem/1.2 var(--serif)}
+.bienvenida{margin:0 auto 18px;max-width:320px;line-height:1.5;color:var(--suave)}
+.lab{display:block;margin-bottom:6px;text-align:left;letter-spacing:1.5px;text-transform:uppercase}
+.field-wrap{margin-bottom:14px;border-radius:10px;transition:border-color 0.2s}
+.field-wrap input{display:block;width:100%;padding:0 14px;border:none;outline:none;font:1rem var(--sans)}
+.field-wrap input:-webkit-autofill{caret-color:var(--oro)}
+.home-bottom .btn-link{display:block;margin:0 auto 6px}
+.quick{display:flex;margin:0 -4px}
+.quick .btn-line{flex:1;margin:0 4px;padding:0 4px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.back{min-height:44px;padding:0 12px 0 0;background:none;border:none;font:600 1rem var(--sans);cursor:pointer}
+.hello{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.titulo{display:flex;align-items:baseline;justify-content:space-between}
+.titulo h2{margin:0}
+.titulo span{font-weight:700}
+.prog{height:3px;margin-bottom:8px;border-radius:2px}
+.prog i{display:block;height:100%;background:var(--oro-grad);border-radius:2px}
+.grp{margin:18px 0 8px;letter-spacing:2px;text-transform:uppercase}
+.service-row{display:flex;align-items:center}
+.service-item{flex:1;display:flex;justify-content:space-between;align-items:center;margin-bottom:0;font-weight:600;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color 0.2s, border-color 0.2s}
+.service-item input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.service-item > span:first-child{font-size:1.1rem}
+.precio-box{flex-shrink:0;text-align:right;padding-left:10px;line-height:1.15}
+.p-usd{display:block;font:700 1.35rem var(--sans);letter-spacing:-0.2px;font-variant-numeric:lining-nums;white-space:nowrap}
+.p-tasa{display:block;margin-top:3px;font:500 0.78rem var(--sans);font-variant-numeric:lining-nums;opacity:0.9;white-space:nowrap}
+.p-tasa:empty{display:none}
+.info-btn{flex-shrink:0;margin-left:8px;border-radius:50%;font:italic 700 1.1rem var(--serif);cursor:pointer;padding:0}
+.bar .total-cup{margin-top:2px;font-size:0.78rem;font-weight:500;font-variant-numeric:lining-nums;opacity:0.9}
+.bar .total-cup:empty{display:none}
+.service-row.locked .service-item{opacity:0.5;cursor:not-allowed}
+.prox-banner{margin:18px 0 12px;padding:10px 14px;text-align:center;border-radius:12px}
+.prox-banner b{display:block;text-transform:uppercase}
+.prox-banner small{display:block;margin-top:2px;font-size:0.74rem;color:var(--suave)}
+.cortesia{margin:-4px 6px 12px;font-size:0.8rem;line-height:1.35}
+.bar{position:fixed;left:0;right:0;z-index:40;padding:10px 20px 12px}
+.bar .col{display:flex;align-items:center;justify-content:space-between}
+.bar small{display:block}
+.bar .total{font:700 1.6rem/1.1 var(--sans);letter-spacing:-0.3px;font-variant-numeric:lining-nums}
+.cuando span{display:block;font:700 1.05rem/1.25 var(--sans)}
+.bar .btn{width:auto;margin-left:14px}
+.campo{margin-bottom:16px}
+input[type="date"]{width:100%;padding:0 14px;border-radius:10px;font:1rem var(--sans);outline:none;-webkit-appearance:none;appearance:none}
+select{display:block;width:100%;padding:0 14px;border-radius:10px;font:1rem var(--sans);outline:none;-webkit-appearance:none;appearance:none}
+input[type="date"]{text-align:center;text-align-last:center}
+select{text-align:center;text-align-last:center}
+input[type="date"]{display:flex;align-items:center;justify-content:center;line-height:normal}
+input[type="date"]::-webkit-date-and-time-value{text-align:center;margin:0;min-height:1.4em}
+input[type="date"]::-webkit-datetime-edit{padding:0}
+select:disabled{opacity:0.55}
+select option{color:var(--crema)}
+.pista{margin:6px 0 0;font-size:0.82rem;color:var(--suave)}
+.resumen{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;margin-bottom:14px}
+.resumen small{display:block;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--suave)}
+.resumen b{font:700 1.5rem var(--serif);color:var(--crema)}
+.resumen .t{text-align:right}
+.resumen .t b{font-size:1.9rem}
+.terms{margin-top:6px}
+.terms-t{margin:0 0 10px;text-transform:uppercase}
+.terms-l{margin:0 0 14px;padding-left:20px;line-height:1.5;color:var(--crema)}
+.terms-l li{margin-bottom:6px}
+.terms-l li::marker{color:var(--oro)}
+.check{display:flex;align-items:center;padding:12px 14px;border:1px solid rgba(203,178,106,0.55);border-radius:10px;font:700 0.98rem var(--sans);color:var(--crema);cursor:pointer}
+.check input{flex-shrink:0;width:24px;height:24px;margin:0 12px 0 0}
+.info-tooltip{display:none;position:fixed;z-index:300;max-width:260px;padding:12px 14px;border:1px solid rgba(243,234,210,0.3);border-radius:10px;font-size:0.88rem;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,0.5);pointer-events:none}
+.info-tooltip.visible{display:block}
+.overlay{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:500;align-items:center;justify-content:center;padding:20px;overflow-y:auto;background-color:rgba(10,22,14,0.9)}
+.overlay.open{display:flex}
+.modal{width:100%;max-width:380px;margin:auto;padding:28px 22px 22px;border:1px solid var(--linea);border-radius:14px;text-align:center}
+.modal h3{margin:0 0 8px}
+.modal p{margin:0 0 18px;line-height:1.5;color:var(--suave)}
+.modal .btn{margin-top:10px;position:relative;z-index:2}
+.pasos{text-align:left;margin-bottom:14px}
+.paso{display:flex;align-items:flex-start;margin-bottom:12px;line-height:1.4}
+.num{flex-shrink:0;width:26px;height:26px;margin-right:12px;border-radius:50%;background:var(--oro-grad);color:var(--verde);font-weight:700;font-size:0.85rem;display:flex;align-items:center;justify-content:center}
+.aviso{padding:12px 14px;margin-bottom:6px;border-left:3px solid var(--oro);border-radius:8px;text-align:left;line-height:1.45}
+.datos{margin:0 0 14px}
+.dato{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(243,234,210,0.12);text-align:left}
+.dato span:first-child{color:var(--suave);padding-right:12px;flex-shrink:0}
+.dato b{text-align:right}
+.conf-tot{text-align:right}
+.conf-tot small{display:block;margin-top:1px;font-size:0.68rem;color:var(--suave);opacity:0.85}
+.conf-tot small:empty{display:none}
+.dato.total b{font:700 1.3rem var(--serif)}
+#home .marca{background:linear-gradient(180deg, #f6e7ad 0%, #cbb26a 55%, #a98b40 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.screen{--g1:0.20;--g2:0.10;--fondo:radial-gradient(ellipse 80% 36% at 50% 16%, rgba(52,170,102,var(--g1)) 0%, rgba(30,110,66,var(--g2)) 42%, rgba(28,56,35,0) 78%),
                 radial-gradient(ellipse 120% 55% at 12% 0%, rgba(255,255,255,0.06), rgba(255,255,255,0) 60%),
-                linear-gradient(180deg, #1f4a2c 0%, #163220 100%);
-        }
-        #home { --g1: 0.40; --g2: 0.20; }
-        .screen, #home { background-color: #173620; background-image: var(--fondo); background-size: 100% 100%; background-repeat: no-repeat; }
-        .logo { filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45)) drop-shadow(0 0 14px rgba(63,194,122,0.22)); }
-        .marca { background: linear-gradient(180deg, #f6e7b0 0%, #cdb06a 55%, #a98b40 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-        .stitch::after { border-color: rgba(214,190,112,0.55); }
-        .card { background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 40%, rgba(0,0,0,0.20) 100%); border-color: rgba(214,190,112,0.38); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.14), inset -1px -1px 0 rgba(0,0,0,0.28), 0 10px 24px rgba(0,0,0,0.42); }
-        .field-wrap { background: rgba(0,0,0,0.32); border-color: rgba(214,190,112,0.30); box-shadow: inset 0 2px 5px rgba(0,0,0,0.38); }
-        .field-wrap:focus-within { border-color: #4fd18b; box-shadow: inset 0 2px 5px rgba(0,0,0,0.38), 0 0 0 2px rgba(63,194,122,0.30); }
-        .service-item { background-image: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(0,0,0,0.16)); border-color: rgba(214,190,112,0.28); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.08), inset -1px -1px 0 rgba(0,0,0,0.22); }
-        .service-item.selected { border-color: #dcc477; box-shadow: 0 3px 10px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -2px 4px rgba(120,90,20,0.38); }
-        .info-btn { border-color: rgba(214,190,112,0.38); }
-        input[type="date"], select { background-color: rgba(0,0,0,0.32); border-color: rgba(214,190,112,0.30); box-shadow: inset 0 2px 5px rgba(0,0,0,0.38); }
-        input[type="date"]:focus, select:focus { border-color: #4fd18b; box-shadow: inset 0 2px 5px rgba(0,0,0,0.38), 0 0 0 2px rgba(63,194,122,0.30); }
-        .btn-line { border-color: rgba(214,190,112,0.38); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.08), inset -1px -1px 0 rgba(0,0,0,0.25); }
-        .bar { background-color: #132c1a; background-image: linear-gradient(180deg, #183623, #112718); border-top-color: rgba(214,190,112,0.38); }
-        .modal { background-color: #1d4029; background-image: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(0,0,0,0.20)); border-color: rgba(214,190,112,0.40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.12), 0 16px 40px rgba(0,0,0,0.5); }
-        .info-tooltip { border-color: rgba(214,190,112,0.4); }
-        /* ===== fin ESTILO RELOJ ===== */
+                linear-gradient(180deg, #1f4a2c 0%, #163220 100%)}
+#home{--g1:0.40;--g2:0.20}
+.logo{filter:drop-shadow(0 6px 8px rgba(0,0,0,0.45)) drop-shadow(0 0 14px rgba(63,194,122,0.22))}
+.marca{background:linear-gradient(180deg, #f6e7b0 0%, #cdb06a 55%, #a98b40 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.stitch::after{border-color:rgba(214,190,112,0.55)}
+.modal{box-shadow:inset 1px 1px 0 rgba(255,255,255,0.12), 0 16px 40px rgba(0,0,0,0.5)}
+@media (max-height: 640px){
+.logo{width:56%}
+.bienvenida{margin-bottom:12px}
+}
+@media (max-width: 340px){
+.quick .btn-line{font-size:0.7rem;letter-spacing:0.3px}
+.titulo h2{font-size:1.7rem}
+}
+@media (prefers-reduced-motion: reduce){
+.btn-oro::after{animation:none}
+}
+:root{--menu:calc(50px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:var(--menu)}
+.screen{min-height:calc(100vh - var(--menu));min-height:calc(100dvh - var(--menu))}
+.bar{bottom:var(--menu);padding-bottom:10px}
+.nav{position:fixed;left:0;right:0;bottom:0;height:var(--menu);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;border-top:1px solid #e5e7eb;z-index:400}
+.nav button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:0;color:#6b7280;font:500 .66rem var(--sans);cursor:pointer}
+.nav button.on{font-weight:700}
+.nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tiendaBox{position:fixed;left:0;right:0;top:0;bottom:var(--menu);z-index:200;background:#f8f4ea;color:#1c3823;text-align:center;display:none}
+#tiendaBox > p.tienda-carga{position:absolute;left:0;right:0;top:45%;margin:0;color:#8a7446;font-size:.85rem}
+#tiendaBox iframe{position:relative;width:100%;height:100%;border:0}
+#tiendaBox .tienda-vacia{position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%);max-width:360px;margin:0 auto}
+#tiendaBox .tienda-vacia .prox-banner{margin:0;background:#f8eed6;border:1px solid #ecd9a8;border-radius:14px;padding:14px 16px}
+#tiendaBox .tienda-vacia .prox-banner b{color:#7a5c25;font:700 1rem var(--sans);letter-spacing:1.5px}
+#tiendaBox .tienda-vacia .prox-banner small{display:block;margin-top:6px;font-size:.78rem;line-height:1.45;color:#8a7446;opacity:1}
+body{color:#111a2b;font-size:15px}
+.screen{--crema:#111a2b;--suave:#5f6674;--linea:#e5e7eb;color:#111a2b}
+.modal{--crema:#111a2b;--suave:#5f6674;--linea:#e5e7eb;color:#111a2b}
+.info-tooltip{--crema:#111a2b;--suave:#5f6674;--linea:#e5e7eb;color:#111a2b}
+.screen{padding-top:0}
+#home{padding-top:0}
+.stitch::before{display:none}
+.stitch::after{display:none}
+.home-top{margin:0 -20px}
+.screen .top{margin:0 -20px}
+.home-top{padding:calc(12px + env(safe-area-inset-top,0px)) 20px 12px}
+.screen .top{position:sticky;top:0;z-index:30;padding:env(safe-area-inset-top,0px) 14px 0}
+.titulo{margin:14px 0 8px}
+.titulo h2{font:700 1.05rem var(--sans)}
+#services .titulo h2{font:700 1.05rem var(--sans)}
+#datetime .titulo h2{font:700 1.05rem var(--sans)}
+.titulo span{text-transform:none;letter-spacing:0}
+.slogan{color:#1c3823}
+.card{border-radius:14px}
+#home .card{border-radius:14px}
+.service-item{border-radius:14px}
+.card{padding:16px}
+#home .card{padding:16px}
+.field-wrap{background:#fff;border:1px solid #d6dbd0;box-shadow:none}
+input[type="date"]{background:#fff;border:1px solid #d6dbd0;box-shadow:none}
+select{background:#fff;border:1px solid #d6dbd0;box-shadow:none}
+input[type="date"]{color:#111a2b}
+select{color:#111a2b}
+.field-wrap input{color:#111a2b;caret-color:#1c3823;font-size:16px}
+.field-wrap input::placeholder{color:#8a948b}
+.field-wrap input:-webkit-autofill{-webkit-text-fill-color:#111a2b;box-shadow:0 0 0 1000px #fff inset}
+.field-wrap:focus-within{border-color:#2b5c3b;box-shadow:none}
+#home .field-wrap:focus-within{border-color:#2b5c3b;box-shadow:none}
+input[type="date"]:focus{border-color:#2b5c3b;box-shadow:none}
+select:focus{border-color:#2b5c3b;box-shadow:none}
+select option{background:#fff}
+input[type="date"]::-webkit-calendar-picker-indicator{filter:none}
+.service-row{margin-bottom:8px}
+.service-item{padding:6px 12px;font-size:.9rem}
+.p-usd{color:#111a2b}
+.prox-banner b{font:700 .92rem var(--sans);letter-spacing:1px}
+.terms-t{font:700 .92rem var(--sans);color:#1c3823;letter-spacing:1px}
+.btn{border-radius:8px;font-size:.8rem;letter-spacing:.4px}
+.btn-oro:not(:disabled)::after{display:none}
+.btn-line{color:#1c3823;border-color:#c9a45c;background:#fff;box-shadow:none}
+#home .btn-line{color:#1c3823;border-color:#c9a45c;background:#fff;box-shadow:none}
+.bar{border-top:1px solid #e5e7eb;padding-top:8px}
+.bar .col{color:#111a2b}
+.bar small{color:#5f6674}
+.bar .total{color:#1c3823}
+.cuando span{color:#1c3823}
+.terms{padding:16px}
+.check{background:#f7f4e6;border-color:#c9a45c}
+.check input{accent-color:#1c3823}
+.modal{background:#fff;background-image:none;border-color:#e5e7eb}
+.info-tooltip{background:#fff;background-image:none;border-color:#e5e7eb}
+.modal h3{font:700 1.1rem var(--sans);color:#1c3823}
+.modal p{font-size:.85rem}
+.paso{font-size:.85rem}
+.dato{font-size:.85rem}
+.paso b{color:#1c3823}
+.aviso{background:#f7f4e6;font-size:.8rem}
+.dato{border-bottom-color:#e5e7eb}
+.dato.total b{color:#1c3823}
+.resumen .t b{color:#1c3823}
+.screen .top{min-height:calc(42px + env(safe-area-inset-top,0px))}
+.back{font-size:.75rem}
+.titulo h2{font-size:.92rem}
+#services .titulo h2{font-size:.92rem}
+#datetime .titulo h2{font-size:.92rem}
+.titulo span{font-size:.66rem}
+.grp{font-size:.66rem}
+.lab{font-size:.66rem}
+.slogan{font-size:1rem}
+.bienvenida{font-size:.73rem}
+.btn{min-height:34px}
+.btn-line{min-height:32px;font-size:.66rem}
+#home .btn-line{min-height:32px;font-size:.66rem}
+.btn-link{font-size:.73rem;min-height:34px}
+.field-wrap input{height:38px}
+input[type="date"]{height:38px}
+select{height:38px}
+.service-item{min-height:44px}
+.service-item>span:first-child{font-size:.85rem}
+.p-usd{font-size:.92rem}
+.p-tasa{font-size:.66rem}
+.info-btn{width:28px;height:28px;font-size:.85rem}
+.terms-l{font-size:.76rem}
+.check{font-size:.76rem}
+.bar .total{font-size:.98rem}
+.cuando span{font-size:.8rem}
+.bar small{font-size:.66rem}
+.bar .btn{min-width:110px}
+#home .home-top{text-align:center;padding:calc(34px + env(safe-area-inset-top,0px)) 20px 30px}
+#home .logo{width:230px;max-width:68%;margin:0 auto 10px}
+#home .marca{font-size:.95rem}
+.hello{display:flex;align-items:center;gap:5px;font:600 .75rem var(--sans)}
+.hello svg{width:20px;height:20px;flex-shrink:0}
+.hello span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-height:640px){
+#home .home-top{padding-top:18px;padding-bottom:16px}
+#home .logo{width:170px}
+}
+body{background:#f8f4ea}
+.screen{background:#f8f4ea}
+#home{background:#f8f4ea}
+.home-top{background:linear-gradient(115deg,#12301f,#25503a)}
+#home .home-top{background:linear-gradient(115deg,#12301f,#25503a)}
+.screen .top{background:#142e1f}
+.back{color:#d9b979}
+.hello{color:#d9b979}
+#home .slogan{color:#14301f;font-size:1.05rem}
+.slogan::before{content:"“"}
+.slogan::after{content:"”"}
+.card{background:#fcfaf4;border:1px solid #e8dcc0;box-shadow:0 6px 16px rgba(90,70,30,.1)}
+#home .card{background:#fcfaf4;border:1px solid #e8dcc0;box-shadow:0 6px 16px rgba(90,70,30,.1)}
+.rtc{margin:0 0 12px;text-align:left;font-weight:700;font-size:.85rem;color:#bf9b55;text-transform:uppercase}
+.lab{color:#77726a}
+.grp{color:#b08f4f}
+.field-wrap{border-color:#e6d9bd;background-repeat:no-repeat;background-position:12px center;background-size:18px}
+#wrapName{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23bf9b55'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'8'%20r%3D'4'%2F%3E%3Cpath%20d%3D'M4%2021c0-4.4%203.6-7%208-7s8%202.6%208%207'%2F%3E%3C%2Fsvg%3E")}
+#wrapPhone{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23bf9b55'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M5%203h4l2%205-3%202a12%2012%200%200%200%206%206l2-3%205%202v4c0%201-1%202-2%202C10%2021%203%2014%203%205c0-1%201-2%202-2z'%2F%3E%3C%2Fsvg%3E")}
+.field-wrap input{padding-left:40px;background:transparent}
+.btn-oro{background:linear-gradient(100deg,#c8a15c,#e2c382 50%,#c8a15c);color:#14241a;box-shadow:0 3px 8px rgba(120,90,30,.25)}
+#home .btn-oro{background:linear-gradient(100deg,#c8a15c,#e2c382 50%,#c8a15c);color:#14241a;box-shadow:0 3px 8px rgba(120,90,30,.25)}
+.btn-oro:disabled{background:linear-gradient(100deg,#c8a15c,#e2c382 50%,#c8a15c);color:#14241a;opacity:.55}
+#home .btn-oro:disabled{background:linear-gradient(100deg,#c8a15c,#e2c382 50%,#c8a15c);color:#14241a;opacity:.55}
+.btn-link{color:#6b665c}
+#btnHow::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%236b665c'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'9'%2F%3E%3Cpath%20d%3D'M9.500%209a2.500%202.500%200%201%201%203.500%202.300c-.700.400-1%20.900-1%201.700M12%2017h.01'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.quick .btn-line{color:#b08f4f;border-color:#cfae6c;background:#fcfaf4;gap:5px}
+#home .quick .btn-line{color:#b08f4f;border-color:#cfae6c;background:#fcfaf4;gap:5px}
+.quick a::before{content:"";width:14px;height:14px;flex-shrink:0;background:center/contain no-repeat}
+.quick a:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23bf9b55'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%2021s-7-6-7-11a7%207%200%200%201%2014%200c0%205-7%2011-7%2011z'%2F%3E%3Ccircle%20cx%3D'12'%20cy%3D'10'%20r%3D'2.5'%2F%3E%3C%2Fsvg%3E")}
+.quick a:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23bf9b55'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'3'%20y%3D'3'%20width%3D'18'%20height%3D'18'%20rx%3D'5'%2F%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'4'%2F%3E%3Cpath%20d%3D'M17.5%206.5h.01'%2F%3E%3C%2Fsvg%3E")}
+.quick a:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23bf9b55'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'9'%2F%3E%3Cpath%20d%3D'M13%2021v-8h3M10%2013h3V9.500c0-1.500%201-2.500%203-2.500'%2F%3E%3C%2Fsvg%3E")}
+@media(max-width:380px){
+.quick a::before{display:none}
+}
+.titulo span{color:#b08f4f}
+.prog{background:#ede5d2}
+.service-item{background:#f9f4e9;border:1px solid #ddc699;color:#111a2b;box-shadow:0 2px 5px rgba(90,70,30,.08)}
+.service-item.selected{border:1px solid #ddc699;color:#111a2b;box-shadow:0 2px 5px rgba(90,70,30,.08)}
+.service-item.selected{background:#f4e9cf;border-color:#b8934a}
+.service-item.selected .p-usd{color:#111a2b}
+.p-tasa{color:#8a7446}
+.service-item.selected .p-tasa{color:#8a7446}
+.service-row:not(.locked) .service-item>span:first-child{display:flex;align-items:center;gap:9px}
+.service-row:not(.locked) .service-item>span:first-child::before{content:"";width:21px;height:21px;flex-shrink:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2314301f'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'9'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.service-row:not(.locked) .service-item.selected>span:first-child::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2314301f'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'9'%2F%3E%3Cpath%20d%3D'M8%2012l3%203%205-6'%2F%3E%3C%2Fsvg%3E")}
+.cortesia{color:#8a7446}
+.info-btn{background:transparent;border:1.500px solid #c8a15c;color:#b08f4f}
+.prox-banner{background:#f8eed6;border:1px dashed #d5b877}
+.prox-banner b{color:#7a5c25}
+.prox-banner b::before{content:"";display:inline-block;width:18px;height:18px;margin-right:7px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%237a5c25'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M6%2016v-5a6%206%200%200%201%2012%200v5l2%202H4zM10%2021h4'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.bar{background:#fcfaf4;border-top-color:#eadfc6}
+#btnToDate::after{content:"→";display:inline;position:static;width:auto;height:auto;background:none;transform:none;animation:none;margin-left:9px;font-size:1rem}
+.nav{background:#fcfaf4;border-top-color:#eadfc6}
+.nav button.on{color:#bf9b55}
+.nav button.on::after{content:"";position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);width:5px;height:5px;border-radius:50%;background:#c8a15c}
 
-        @media (max-height: 640px) { .logo { width: 56%; } .bienvenida { margin-bottom: 12px; } }
-        @media (max-width: 340px) { .quick .btn-line { font-size: 0.7rem; letter-spacing: 0.3px; } .titulo h2 { font-size: 1.7rem; } }
-        @media (prefers-reduced-motion: reduce) { .btn-oro::after { animation: none; } }
-    </style>
+#wrapName,#wrapPhone{position:relative;background-image:none;background-color:#fff}
+#wrapName::before,#wrapPhone::before{content:"";position:absolute;z-index:2;left:12px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none;background:center/contain no-repeat}
+#wrapName::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23bf9b55'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'8'%20r%3D'4'%2F%3E%3Cpath%20d%3D'M4%2021c0-4.4%203.6-7%208-7s8%202.6%208%207'%2F%3E%3C%2Fsvg%3E")}
+#wrapPhone::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23bf9b55'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M5%203h4l2%205-3%202a12%2012%200%200%200%206%206l2-3%205%202v4c0%201-1%202-2%202C10%2021%203%2014%203%205c0-1%201-2%202-2z'%2F%3E%3C%2Fsvg%3E")}
+#home .field-wrap input{border-radius:9px}
+#home .field-wrap input:-webkit-autofill{-webkit-text-fill-color:#111a2b;box-shadow:0 0 0 1000px #fff inset}
+#home .field-wrap:focus-within{border-color:#c8a15c;box-shadow:0 0 0 2px rgba(200,161,92,.25)}
+.dato b,.dato.total b,.resumen b,.resumen .t b{font-family:var(--sans);font-variant-numeric:lining-nums}
+#tiendaBox{background:#f8f4ea}
+.hello{cursor:pointer;min-height:44px}
+.hello::after{content:"✎";font-size:.85rem;opacity:.8}
+#avisoSesion{margin:10px 0 0;text-align:center;font-size:.8rem;line-height:1.35;color:#8a7446}
+#home .home-top{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.screen .top{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(14px,calc(50vw - 220px));padding-right:max(14px,calc(50vw - 220px))}
+
+/* ===== Servicios y Fecha y hora como las fotos ===== */
+.service-row{margin-bottom:11px}
+.service-item,.service-item.selected{min-height:58px;padding:8px 16px;border:1.5px solid #e0c78f;border-radius:16px;background:linear-gradient(180deg,#fcf8ee,#f7eedb);box-shadow:0 2px 6px rgba(90,70,30,.08)}
+.service-item.selected{border-color:#b8934a;background:linear-gradient(180deg,#f8edd2,#f1e2bd)}
+.service-item>span:first-child{font-size:.95rem;font-weight:500;color:#111a2b}
+.service-row:not(.locked) .service-item>span:first-child::before{width:26px;height:26px}
+.service-row.locked .service-item{opacity:.55}
+.service-item .info-btn{flex:none;width:22px;height:22px;margin:0 0 0 4px;border:1.5px solid #c8a15c;background:transparent;color:#b08f4f;font:italic 700 .8rem 'Cormorant Garamond',Georgia,serif;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.p-usd{font-size:1rem;color:#14301f}
+.p-tasa{font-size:.74rem}
+.grp{font-size:.74rem;letter-spacing:3px;color:#b08f4f;margin:20px 0 10px}
+.prox-banner{background:#f8eed6;border:1px solid #ecd9a8;border-radius:14px}
+.prox-banner b{font-size:1rem;letter-spacing:1.5px;color:#7a5c25}
+.prog{height:4px}.prog i{background:linear-gradient(90deg,#f1dc9c,#c8a15c)}
+.titulo h2{font-size:1.05rem}.titulo span{font-size:.78rem;letter-spacing:0;text-transform:none;color:#b08f4f}
+.bar .total{font-size:1.25rem;color:#14301f}
+.cuando span{font-size:1rem;font-weight:700;color:#14301f}
+.bar .btn{min-height:46px;border-radius:10px;font-size:.9rem;min-width:150px}
+#btnToDate::after{font-size:1.25rem}
+#datetime .fila2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+#datetime .campo{margin-bottom:0}
+#datetime .fw2{position:relative;background:#fff;border:1.5px solid #e6d9bd;border-radius:14px}
+#datetime .fw2:focus-within{border-color:#c8a15c;box-shadow:0 0 0 2px rgba(200,161,92,.25)}
+#datetime .fw2::before{content:"";position:absolute;z-index:2;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;pointer-events:none;background:center/contain no-repeat}
+#datetime .ic-cal::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2314301f'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'3'%20y%3D'5'%20width%3D'18'%20height%3D'16'%20rx%3D'2.5'%2F%3E%3Cpath%20d%3D'M3%2010h18M8%203v4M16%203v4'%2F%3E%3C%2Fsvg%3E")}#datetime .ic-clk::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2314301f'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'9'%2F%3E%3Cpath%20d%3D'M12%207v5l3%202'%2F%3E%3C%2Fsvg%3E")}
+#datetime .fw2 input[type="date"],#datetime .fw2 select{height:46px;border:0;border-radius:14px;background:transparent;box-shadow:none;padding:0 10px 0 44px;font:500 .9rem var(--sans);color:#111a2b;text-align:left;text-align-last:left;justify-content:flex-start}
+#datetime .fw2 input[type="date"]::-webkit-date-and-time-value{text-align:left}
+#datetime .fw2 input[type="date"]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#datetime .pista{margin:2px 0 14px;font-size:.78rem;color:#6b665c}
+.card.terms{border-radius:16px;background:#fcfaf4;border-color:#e8dcc0}
+.terms-t{display:flex;align-items:center;gap:8px;font-size:1rem;letter-spacing:1.5px;color:#14301f}
+.terms-t::after{content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%236b665c'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M6%203h8l5%205v13H6zM14%203v5h5M9%2013h7M9%2017h7'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.terms-l{font-size:.88rem;color:#2a3140}.terms-l b{color:#111a2b}
+.check{border:1.5px solid #cfae6c;border-radius:12px;background:#fbf6ea;font-size:.88rem;color:#14301f}
+.check input{-webkit-appearance:none;appearance:none;width:28px;height:28px;border:1.5px solid #cfae6c;border-radius:7px;background:#fff;cursor:pointer}
+.check input:checked{background:#14301f url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M5%2012.5l4.5%204.5L19%207.5'%20stroke-width%3D'3'%2F%3E%3C%2Fsvg%3E") center/72% no-repeat;border-color:#14301f}
+</style>
+    
 </head>
 <body>
     <div class="info-tooltip" id="globalTooltip"></div>
@@ -238,11 +396,13 @@
                 <p class="slogan">Para que luzcas limpio, fino, mono...</p>
                 <p class="bienvenida">Dirigida por Félix y Paola. Elegancia clásica con estilo moderno y atención al detalle.</p>
                 <div class="card stitch">
+                    <p class="rtc">Reserva tu cita</p>
                     <label class="lab" for="clientName">Nombre</label>
                     <div class="field-wrap" id="wrapName"><input type="text" id="clientName" placeholder="Tu nombre" maxlength="60" autocomplete="name" required></div>
                     <label class="lab" for="clientPhone">Teléfono</label>
                     <div class="field-wrap" id="wrapPhone"><input type="tel" id="clientPhone" placeholder="8 dígitos" pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="tel" required></div>
-                    <button type="button" class="btn btn-oro" id="btnStart" disabled>Reservar</button>
+                    <button type="button" class="btn btn-oro" id="btnStart" disabled>Entrar</button>
+                    <p id="avisoSesion" class="hidden" role="alert">Para continuar, escribe tu nombre y teléfono y toca Entrar.</p>
                 </div>
             </div>
             <div class="home-bottom">
@@ -266,62 +426,62 @@
             <div class="grp">Corte y arreglo</div>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'main-cut')">
-                        <span><input type="checkbox" name="service" value="Corte sencillo" data-price="400" data-group="main-cut" data-name="Corte sencillo"> Corte sencillo</span>
-                        <span>$400</span>
+                        <span><input type="checkbox" name="service" value="Corte sencillo" data-price="0.70" data-group="main-cut" data-name="Corte sencillo"> Corte sencillo <button type="button" class="info-btn" data-info="Corte con tijera o con máquina sencillo. También puede ser un afeitado completo de cabeza." aria-label="Más información">i</button></span>
+                        <span class="precio-box"><b class="p-usd">$0.70 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Corte con tijera o con máquina sencillo. También puede ser un afeitado completo de cabeza." aria-label="Más información">i</button>
                 </div>
+                <p class="cortesia hidden" data-for="Corte sencillo">Incluye un ponquecito de cortesía, si lo deseas.</p>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'main-cut')">
-                        <span><input type="checkbox" name="service" value="Degradado" data-price="650" data-group="main-cut" data-name="Degradado"> Degradado</span>
-                        <span>$650</span>
+                        <span><input type="checkbox" name="service" value="Degradado" data-price="1.00" data-group="main-cut" data-name="Degradado"> Degradado <button type="button" class="info-btn" data-info="Corte degradado desde el cero o desde el afeitado, hasta el número que desee, según el tipo de corte y estilo que se vaya a realizar." aria-label="Más información">i</button></span>
+                        <span class="precio-box"><b class="p-usd">$1.00 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Corte degradado desde el cero o desde el afeitado, hasta el número que desee, según el tipo de corte y estilo que se vaya a realizar." aria-label="Más información">i</button>
+                </div>
+                <p class="cortesia hidden" data-for="Degradado">Incluye un ponquecito de cortesía, si lo deseas.</p>
+                <div class="service-row">
+                    <label class="service-item" onclick="toggleService(this, 'addon')">
+                        <span><input type="checkbox" name="service" value="Barba" data-price="0.30" data-group="addon" data-name="Barba"> Barba <button type="button" class="info-btn" data-info="Perfilado de barba o afeitado completo, según la preferencia del cliente." aria-label="Más información">i</button></span>
+                        <span class="precio-box"><b class="p-usd">$0.30 USD</b><small class="p-tasa"></small></span>
+                    </label>
                 </div>
                 <div class="service-row">
                     <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Barba" data-price="150" data-group="addon" data-name="Barba"> Barba</span>
-                        <span>$150</span>
+                        <span><input type="checkbox" name="service" value="Diseño Personalizado" data-price="0.20" data-group="addon" data-name="Diseño Personalizado"> Diseño Personalizado <button type="button" class="info-btn" data-info="Diseño personalizado que puede incluir dibujos o figuras a elección del cliente." aria-label="Más información">i</button></span>
+                        <span class="precio-box"><b class="p-usd">$0.20 USD</b><small class="p-tasa"></small></span>
                     </label>
-                    <button type="button" class="info-btn" data-info="Perfilado de barba o afeitado completo, según la preferencia del cliente." aria-label="Más información">i</button>
-                </div>
-                <div class="service-row">
-                    <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Diseño Personalizado" data-price="100" data-group="addon" data-name="Diseño Personalizado"> Diseño Personalizado</span>
-                        <span>$100</span>
-                    </label>
-                    <button type="button" class="info-btn" data-info="Diseño personalizado que puede incluir dibujos o figuras a elección del cliente." aria-label="Más información">i</button>
-                </div>
-                <div class="service-row">
-                    <label class="service-item" onclick="toggleService(this, 'addon')">
-                        <span><input type="checkbox" name="service" value="Peinado" data-price="200" data-group="addon" data-name="Peinado"> Peinado</span>
-                        <span>$200</span>
-                    </label>
-                    <button type="button" class="info-btn" data-info="Peinado y estilizado con los productos disponibles en el momento." aria-label="Más información">i</button>
                 </div>
 
-            <div class="grp">Para acompañar</div>
-            <div class="extras">
-                <div class="service-row">
-                <label class="service-item" onclick="toggleExtra(this, 'cafeCheck')">
-                    <span><input type="checkbox" id="cafeCheck" data-price="40" data-name="Café expresso"> Café expresso</span>
-                    <span>+$40</span>
-                </label>
-                <span class="info-sp"></span>
+            <div class="grp">Nuevos servicios</div>
+            <div class="prox-banner" id="proxBanner"><b>Próximamente</b><small>Estos servicios se activarán muy pronto. Aún no se pueden reservar.</small></div>
+                <div class="service-row locked">
+                    <label class="service-item" onclick="toggleService(this, 'addon')">
+                        <span><input type="checkbox" name="service" value="Peinado con producto" data-price="0.40" data-group="addon" data-name="Peinado con producto" data-prox="1" disabled> Peinado con producto <button type="button" class="info-btn" data-info="Peinado y estilizado con productos profesionales: cera, gel o polvo texturizador." aria-label="Más información">i</button></span>
+                        <span class="precio-box"><b class="p-usd">$0.40 USD</b><small class="p-tasa"></small></span>
+                    </label>
                 </div>
-                <div class="service-row">
-                <label class="service-item" onclick="toggleExtra(this, 'ponqueCheck')">
-                    <span><input type="checkbox" id="ponqueCheck" data-price="100" data-name="Ponquecito casero"> Ponquecito casero</span>
-                    <span>+$100</span>
-                </label>
-                <span class="info-sp"></span>
+                <div class="service-row locked">
+                    <label class="service-item" onclick="toggleService(this, 'addon')">
+                        <span><input type="checkbox" name="service" value="Fibra capilar" data-price="1.00" data-group="addon" data-name="Fibra capilar" data-prox="1" disabled> Fibra capilar <button type="button" class="info-btn" data-info="Terminación profesional con fibra capilar." aria-label="Más información">i</button></span>
+                        <span class="precio-box"><b class="p-usd">$1.00 USD</b><small class="p-tasa"></small></span>
+                    </label>
+                </div>
+                <div class="service-row locked">
+                    <label class="service-item" onclick="toggleService(this, 'addon')">
+                        <span><input type="checkbox" name="service" value="Activación de rizos" data-price="1.00" data-group="addon" data-name="Activación de rizos" data-prox="1" disabled> Activación de rizos <button type="button" class="info-btn" data-info="Activación de rizos." aria-label="Más información">i</button></span>
+                        <span class="precio-box"><b class="p-usd">$1.00 USD</b><small class="p-tasa"></small></span>
+                    </label>
+                </div>
+                <div class="service-row locked">
+                    <label class="service-item" onclick="toggleService(this, 'addon')">
+                        <span><input type="checkbox" name="service" value="Mascarilla de carbón" data-price="1.00" data-group="addon" data-name="Mascarilla de carbón" data-prox="1" disabled> Mascarilla de carbón <button type="button" class="info-btn" data-info="Tratamiento de mascarilla facial con carbón activado." aria-label="Más información">i</button></span>
+                        <span class="precio-box"><b class="p-usd">$1.00 USD</b><small class="p-tasa"></small></span>
+                    </label>
                 </div>
 
-            </div>
         </div>
         <div class="bar">
             <div class="col">
-                <div><small class="js-dur">Elige un servicio</small><span class="total js-total">$0</span></div>
+                <div><small class="js-dur">Elige un servicio</small><span class="total js-total">$0.00 USD</span><small class="total-cup" id="totalCup"></small></div>
                 <button type="button" class="btn btn-oro" id="btnToDate" disabled>Siguiente</button>
             </div>
         </div>
@@ -335,25 +495,22 @@
             <div class="prog"><i style="width:100%"></i></div>
 
             <form id="bookingForm">
-                <div class="campo">
-                    <label class="lab" for="date">Día</label>
-                    <input type="date" id="date" required>
-                    <p class="pista">Cerrado los domingos.</p>
+                <div class="fila2">
+                    <div class="campo"><label class="lab" for="date">Día</label><div class="fw2 ic-cal"><input type="date" id="date" required></div></div>
+                    <div class="campo"><label class="lab" for="time">Hora</label><div class="fw2 ic-clk"><select id="time" required disabled><option value="">Selecciona fecha primero...</option></select></div></div>
                 </div>
-                <div class="campo">
-                    <label class="lab" for="time">Hora</label>
-                    <select id="time" required disabled><option value="">Selecciona fecha primero...</option></select>
-                </div>
+                <p class="pista">· Cerrado los domingos.</p>
                 <div class="card stitch resumen hidden">
                     <div><small>Duración</small><b id="live-duration">--</b></div>
-                    <div class="t"><small>Total</small><b id="live-total">$0</b></div>
+                    <div class="t"><small>Total</small><b id="live-total">$0.00 USD</b></div>
                 </div>
                 <div class="card stitch terms">
                     <p class="terms-t">Términos de reserva</p>
                     <ul class="terms-l">
-                        <li>Llega puntual.</li>
-                        <li>Si no puedes venir, avísanos con tiempo para ceder tu turno.</li>
-                        <li>Si no avisas, se cobrará en tu próxima cita como si se hubiera realizado el servicio.</li>
+                        <li><b>Puntualidad:</b> Llega puntual.</li>
+                        <li><b>Cancelaciones:</b> Si no puedes venir, avísanos con tiempo para ceder tu turno.</li>
+                        <li><b>Inasistencia:</b> Si no avisas, se cobrará en tu próxima cita como si se hubiera realizado el servicio.</li>
+                        <li><b>Pago:</b> Puedes pagar en USD o en CUP. Si pagas en CUP, se cobra a la tasa del día de tu cita, guiada por elTOQUE. La tasa de hoy es solo una referencia.</li>
                     </ul>
                     <label class="check"><input type="checkbox" id="acceptTerms"><span>He leído y acepto las condiciones</span></label>
                 </div>
@@ -371,14 +528,14 @@
     <div class="overlay" id="howBox">
         <div class="modal stitch">
             <h3>Cómo reservar</h3>
-            <p>Solo 3 pasos y tu turno queda listo.</p>
+            <p>Solo 4 pasos y tu turno queda listo.</p>
             <div class="pasos">
-                <div class="paso"><span class="num">1</span><span><b>Nombre y teléfono</b>, y toca <b>«Reservar»</b>.</span></div>
-                <div class="paso"><span class="num">2</span><span><b>Elige tus servicios</b> y toca <b>«Siguiente»</b>.</span></div>
+                <div class="paso"><span class="num">1</span><span><b>Nombre y teléfono</b>, y toca <b>«Entrar»</b>.</span></div>
+                <div class="paso"><span class="num">2</span><span><b>Elige tus servicios</b> y toca <b>«Siguiente»</b>. Los precios van en USD, con su referencia en CUP.</span></div>
                 <div class="paso"><span class="num">3</span><span><b>Elige día y hora</b>, acepta las condiciones y toca <b>«Confirmar»</b>.</span></div>
-                <div class="paso"><span class="num">4</span><span><b>¡Listo!</b> Tu cita queda reservada y te llegará un mensaje con los datos.</span></div>
+                <div class="paso"><span class="num">4</span><span><b>¡Listo!</b> Tu cita queda reservada.</span></div>
             </div>
-            <div class="aviso"><b>Importante:</b> cuando sale «Tu cita está reservada», tu turno ya está guardado. <b>No reserves otra vez.</b></div>
+            <div class="aviso"><b>Importante:</b> cuando sale «Tu cita está reservada», tu turno ya está guardado. <b>No reserves otra vez.</b> El valor en CUP se cobra a la tasa del día de tu cita, guiada por elTOQUE.</div>
             <button type="button" class="btn btn-oro" id="howClose">Entendido</button>
         </div>
     </div>
@@ -393,10 +550,10 @@
                 <div class="dato"><span>Hora</span><b id="confHora"></b></div>
                 <div class="dato"><span>Servicios</span><b id="confServ"></b></div>
                 <div class="dato"><span>Duración</span><b id="confDur"></b></div>
-                <div class="dato total"><span>Total</span><b id="confTotal"></b></div>
+                <div class="dato total"><span>Total</span><div class="conf-tot"><b id="confTotal"></b><small id="confCup"></small></div></div>
                 <div class="dato"><span>Dirección</span><b>Maceo 254 e/ Cables y Ángel Guerra</b></div>
             </div>
-            <div class="aviso">En unos minutos te enviaremos un mensaje con los datos de tu cita. Puedes tomar una captura de esta pantalla. <b>No necesitas hacer nada más.</b> ¡Nos vemos pronto!</div>
+            <div class="aviso">La tasa de cambio de hoy es <b>solo una referencia</b>. El valor de tu servicio en CUP se cobrará a la tasa del día de tu cita, guiada por elTOQUE.</div>
             <button type="button" class="btn btn-oro" onclick="cerrarConfirmacion()">Listo</button>
         </div>
     </div>
@@ -475,6 +632,11 @@ phoneInput.addEventListener('input', async () => {
         }
         dateInput.setAttribute('min', getTodayStr());
 
+        const MAX_BLOQUES = 6; // 6 bloques de 30 min = 3 horas (cabe en la mañana)
+        function duracionTexto(b) {
+            const min = b * 30, h = Math.floor(min / 60), m = min % 60;
+            return (h ? (h === 1 ? '1 hora' : h + ' horas') : '') + (h && m ? ' y ' : '') + (m ? m + ' min' : '');
+        }
         function slotToMinutes(slot) {
             const m = slot.match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);
             if (!m) return 0;
@@ -553,6 +715,8 @@ phoneInput.addEventListener('input', async () => {
 
         btnStart.addEventListener('click', function() {
             if (btnStart.disabled) return;
+            guardarDatos(nameInput.value.trim(), phoneInput.value.trim());
+            guardarDatos(nameInput.value.trim(), phoneInput.value.trim());
             const hola = 'Hola, ' + nameInput.value.trim().split(' ')[0];
             document.getElementById('helloChip').textContent = hola;
             document.getElementById('helloChip2').textContent = hola;
@@ -574,6 +738,7 @@ phoneInput.addEventListener('input', async () => {
 
         function toggleService(label, group) {
             const cb = label.querySelector('input[type="checkbox"]');
+            if (cb.disabled) return;
             if (group === 'main-cut') {
                 if (cb.checked) {
                     cb.checked = false;
@@ -592,40 +757,30 @@ phoneInput.addEventListener('input', async () => {
             }
             updateSummary();
         }
-        function toggleExtra(label, id) {
-            const cb = document.getElementById(id);
-            cb.checked = !cb.checked;
-            label.classList.toggle('selected', cb.checked);
-            updateSummary();
-        }
         function getSelectedBlocksCount() {
-            return document.querySelectorAll('input[name="service"]:checked').length <= 1 ? 1 : 2;
+            return Math.max(1, document.querySelectorAll('input[name="service"]:checked').length);
         }
 
         function updateSummary() {
-            let total = 0, selectedCount = 0, isDegradado = false, addonsCount = 0;
+            let total = 0, selectedCount = 0;
             document.querySelectorAll('input[name="service"]').forEach(cb => {
                 if (cb.checked) {
                     selectedCount++;
-                    total += parseInt(cb.getAttribute('data-price'));
-                    if (cb.value === 'Degradado') isDegradado = true;
-                    if (cb.getAttribute('data-group') === 'addon') addonsCount++;
+                    total += parseFloat(cb.getAttribute('data-price'));
                 }
             });
-            ['cafeCheck', 'ponqueCheck'].forEach(id => {
-                const cb = document.getElementById(id);
-                if (cb && cb.checked) total += parseInt(cb.getAttribute('data-price'));
-            });
-            let durationText = '--';
-            if (selectedCount === 1) durationText = '30 minutos';
-            else if (isDegradado && addonsCount === 3) durationText = '1 hora y 30 min';
-            else if (selectedCount > 1) durationText = '1 hora aprox.';
+            total = Math.round(total * 100) / 100;
+            let durationText = selectedCount ? duracionTexto(selectedCount) : '--';
+            if (selectedCount > MAX_BLOQUES) durationText = 'Máximo ' + MAX_BLOQUES + ' servicios';
 
-            liveTotal.textContent = '$' + total;
+            ultimoTotal = total;
+            pintaCambio();
+            liveTotal.textContent = fmtUsd(total);
             liveDuration.textContent = durationText;
-            document.querySelectorAll('.js-total').forEach(e => { e.textContent = '$' + total; });
+            document.querySelectorAll('.js-total').forEach(e => { e.textContent = fmtUsd(total); });
             document.querySelectorAll('.js-dur').forEach(e => { e.textContent = durationText === '--' ? 'Elige un servicio' : durationText; });
-            btnToDate.disabled = selectedCount === 0;
+            document.querySelectorAll('.cortesia').forEach(el => { const cb = document.querySelector('input[name="service"][value="' + el.dataset.for + '"]'); el.classList.toggle('hidden', !(cb && cb.checked)); });
+            btnToDate.disabled = selectedCount === 0 || selectedCount > MAX_BLOQUES;
             validateSubmit();
             if (dateInput.value && datetimeScreen.classList.contains('active')) updateTimeSlots();
         }
@@ -699,15 +854,16 @@ phoneInput.addEventListener('input', async () => {
             const blocksNeeded = getSelectedBlocksCount();
             const esHoy = dateInput.value === getTodayStr();
             const freeSlots = allSlots.filter(slot => !occupiedSlots.includes(slot) && !(esHoy && slotYaPaso(slot)));
-            let availableSlots = freeSlots;
-            if (blocksNeeded === 2) {
-                availableSlots = freeSlots.filter(slot => {
-                    const sameGroup = morningSlots.includes(slot) ? morningSlots : afternoonSlots;
-                    const nextSlot = sameGroup[sameGroup.indexOf(slot) + 1];
-                    return nextSlot ? freeSlots.includes(nextSlot) : false;
-                });
-            }
-            if (await telBloqueado()) availableSlots = [];
+            const availableSlots = freeSlots.filter(slot => {
+                const grupo = morningSlots.includes(slot) ? morningSlots : afternoonSlots;
+                const i = grupo.indexOf(slot);
+                for (let k = 0; k < blocksNeeded; k++) {
+                    const sl = grupo[i + k];
+                    if (!sl || !freeSlots.includes(sl)) return false;
+                }
+                return true;
+            });
+            if (await telBloqueado()) availableSlots.length = 0;
             if (availableSlots.length === 0) {
                 timeSelect.innerHTML = '<option value="">No hay turnos disponibles este día</option>';
                 timeSelect.disabled = true;
@@ -726,11 +882,10 @@ phoneInput.addEventListener('input', async () => {
         }
 
         function getSlotsForBooking(selectedTurno) {
-            if (getSelectedBlocksCount() === 1) return [selectedTurno];
-            const allSlots = buildAllSlots();
-            const sameGroup = allSlots.filter(s => selectedTurno.includes('AM') ? s.includes('AM') : s.includes('PM'));
-            const nextSlot = sameGroup[sameGroup.indexOf(selectedTurno) + 1];
-            return nextSlot ? [selectedTurno, nextSlot] : [selectedTurno];
+            const n = getSelectedBlocksCount();
+            const grupo = buildAllSlots().filter(s => selectedTurno.includes('AM') ? s.includes('AM') : s.includes('PM'));
+            const i = grupo.indexOf(selectedTurno);
+            return grupo.slice(i, i + n);
         }
 
         dateInput.addEventListener('change', updateTimeSlots);
@@ -781,20 +936,61 @@ phoneInput.addEventListener('input', async () => {
 
         // Precios desde Supabase (si falla, se quedan los que ya están escritos)
         function normKey(s) { return String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+        let TASA = 0, ultimoTotal = 0;
+        function fmtCup(n) { return '= ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' CUP'; }
+        function pintaCambio() {
+            document.querySelectorAll('input[name="service"]').forEach(inp => {
+                const et = inp.closest('.service-item').querySelector('.p-tasa');
+                if (et) et.textContent = TASA > 0 ? fmtCup(parseFloat(inp.getAttribute('data-price')) * TASA) : '';
+            });
+            const tc = document.getElementById('totalCup');
+            if (tc) tc.textContent = (TASA > 0 && ultimoTotal > 0) ? fmtCup(ultimoTotal * TASA) : '';
+        }
+        function fmtUsd(n) { return '$' + (Math.round((+n || 0) * 100) / 100).toFixed(2) + ' USD'; }
         async function cargarPrecios() {
             try {
-                const { data, error } = await window.supabaseClient.from('precios').select('servicio,precio');
-                if (error || !data || !data.length) return;
-                const mapa = {};
-                data.forEach(r => { mapa[normKey(r.servicio)] = parseInt(r.precio); });
-                document.querySelectorAll('input[data-price]').forEach(inp => {
-                    const precio = mapa[normKey(inp.getAttribute('data-name') || inp.value)];
-                    if (!Number.isFinite(precio)) return;
-                    inp.setAttribute('data-price', precio);
-                    const etiqueta = inp.closest('.service-item').querySelector(':scope > span:last-child');
-                    if (etiqueta) etiqueta.textContent = (inp.id ? '+$' : '$') + precio;
-                });
-                updateSummary();
+                const { data, error } = await window.supabaseClient.from('precios').select('servicio,precio_usd');
+                if (!error && data && data.length) {
+                    const mapa = {};
+                    data.forEach(r => { const v = parseFloat(r.precio_usd); if (Number.isFinite(v)) mapa[normKey(r.servicio)] = v; });
+                    document.querySelectorAll('input[name="service"]').forEach(inp => {
+                        const precio = mapa[normKey(inp.getAttribute('data-name') || inp.value)];
+                        if (!Number.isFinite(precio)) return;
+                        inp.setAttribute('data-price', precio);
+                        const et = inp.closest('.service-item').querySelector('.p-usd');
+                        if (et) et.textContent = fmtUsd(precio);
+                    });
+                    updateSummary();
+                }
+            } catch (e) {}
+            cargarTasa();
+            cargarServiciosNuevos();
+        }
+        // Servicios nuevos: bloqueados por defecto; se activan desde la base de datos (si falla, siguen bloqueados)
+        async function cargarServiciosNuevos() {
+            try {
+                const { data, error } = await window.supabaseClient.rpc('obtener_servicios_nuevos');
+                if (!error && data) {
+                    document.querySelectorAll('input[data-prox]').forEach(inp => {
+                        if (data[inp.value] === true) {
+                            inp.disabled = false;
+                            inp.removeAttribute('data-prox');
+                            inp.closest('.service-row').classList.remove('locked');
+                        }
+                    });
+                }
+            } catch (e) {}
+            document.getElementById('proxBanner').classList.toggle('hidden', !document.querySelector('.service-row.locked'));
+        }
+        // Tasa del día (si falla, simplemente no se muestra y la reserva sigue funcionando)
+        async function cargarTasa() {
+            try {
+                const { data, error } = await window.supabaseClient.rpc('obtener_tasa');
+                if (error || !data) return;
+                const t = parseFloat(data.tasa);
+                if (!Number.isFinite(t) || t <= 0) return;
+                TASA = t;
+                pintaCambio();
             } catch (e) {}
         }
         if (window.supabaseClient) cargarPrecios();
@@ -803,10 +999,15 @@ phoneInput.addEventListener('input', async () => {
             e.preventDefault();
             if (submitBtn.disabled) return;
             const nombre = nameInput.value.trim();
-            const telefono = phoneInput.value.trim();
+            // Solo 8 dígitos: evita +53, espacios o guiones del autocompletado del iPhone
+            const telefono = phoneInput.value.replace(/\D/g, "").slice(-8);
             const turnoSeleccionado = timeSelect.value;
             const fecha = dateInput.value;
-            if (!nombre || !telefono || !fecha || !turnoSeleccionado) { validateSubmit(); return; }
+            if (!nombre || telefono.length !== 8 || !fecha || !turnoSeleccionado) {
+                if (telefono.length && telefono.length !== 8) alert("El teléfono debe tener 8 dígitos (sin código de país).");
+                validateSubmit(); return;
+            }
+            phoneInput.value = telefono;
             if (fecha < getTodayStr() || (fecha === getTodayStr() && slotYaPaso(turnoSeleccionado))) {
                 alert('Ese horario ya pasó. Elige otro turno disponible.');
                 updateTimeSlots();
@@ -817,16 +1018,11 @@ phoneInput.addEventListener('input', async () => {
             let totalReserva = 0;
             document.querySelectorAll('input[name="service"]:checked').forEach(cb => {
                 serviciosElegidos.push(cb.value);
-                totalReserva += parseInt(cb.getAttribute('data-price'));
+                totalReserva += parseFloat(cb.getAttribute('data-price'));
             });
-            [{ id: 'cafeCheck', label: 'Cafe expresso' }, { id: 'ponqueCheck', label: 'Ponquecito casero' }].forEach(ex => {
-                const cb = document.getElementById(ex.id);
-                if (cb && cb.checked) {
-                    serviciosElegidos.push(ex.label);
-                    totalReserva += parseInt(cb.getAttribute('data-price'));
-                }
-            });
+            
 
+            totalReserva = Math.round(totalReserva * 100) / 100;
             const reservaId = nuevoUUID();
             const filas = getSlotsForBooking(turnoSeleccionado).map(turno => ({
                 fecha, turno, nombre, telefono,
@@ -834,7 +1030,8 @@ phoneInput.addEventListener('input', async () => {
                 notificado: false,
                 estado: 'ocupado',
                 servicios: serviciosElegidos.join(', '),
-                total: totalReserva
+                total: 0,
+                total_usd: totalReserva
             }));
 
             const textoOriginal = submitBtn.textContent;
@@ -852,21 +1049,23 @@ phoneInput.addEventListener('input', async () => {
             if (error) {
                 submitBtn.textContent = textoOriginal;
                 validateSubmit();
-                if (error.message && error.message.includes('LIMITE_SEMANAL')) {
-                    alert('Este numero de telefono ya tiene 3 citas reservadas esta semana. Si necesitas otro turno, escribenos directo por WhatsApp.');
-                } else if (error.message && error.message.includes('CLIENTE_BLOQUEADO')) {
-    alert('Ese horario se acaba de ocupar. Elige otro turno disponible.');
-    updateTimeSlots();
-} else if (error.code === '23505') {
-                    alert('Ese horario se acaba de ocupar. Elige otro turno disponible.');
+                const msg = (error.message || "") + " " + (error.details || "") + " " + (error.hint || "");
+                const code = error.code || "";
+                if (msg.includes("LIMITE_SEMANAL")) {
+                    alert("Este número ya tiene el máximo de citas de esta semana. Si necesitas otro turno, escríbenos por WhatsApp.");
+                } else if (msg.includes("CLIENTE_BLOQUEADO") || msg.includes("BLOQUEADO") && !msg.includes("LIMITE")) {
+                    alert("Este número no puede reservar por ahora. Contáctanos por WhatsApp.");
+                } else if (code === "23505" || msg.includes("duplicate") || msg.includes("unique")) {
+                    alert("Ese horario se acaba de ocupar. Elige otro turno disponible.");
                     updateTimeSlots();
-                } else if (error.message && error.message.includes('BLOQUEADO')) {
-                    alert('Ese horario no está disponible. Elige otro turno.');
-                    updateTimeSlots();
-                } else if (error.code === 'NETWORK') {
-                    alert('No hay conexión en este momento. Revisa tu señal e intenta de nuevo.');
+                } else if (code === "NETWORK" || msg.includes("Failed to fetch") || msg.includes("network")) {
+                    alert("No hay conexión en este momento. Revisa tu señal e intenta de nuevo.");
+                } else if (msg.includes("permission denied") || code === "42501") {
+                    alert("No se pudo guardar la cita (permiso). Avisa al barbero para revisarlo.");
                 } else {
-                    alert('No se pudo completar la reserva. Intenta de nuevo en unos segundos.');
+                    // Mensaje claro + detalle corto para diagnosticar sin quedar a ciegas
+                    const corto = (error.message || "Error desconocido").slice(0, 140);
+                    alert("No se pudo completar la reserva.\n\n" + corto);
                 }
                 return;
             }
@@ -884,28 +1083,24 @@ phoneInput.addEventListener('input', async () => {
             let total = 0;
             document.querySelectorAll('input[name="service"]:checked').forEach(cb => {
                 selected.push(cb.value);
-                total += parseInt(cb.getAttribute('data-price'));
+                total += parseFloat(cb.getAttribute('data-price'));
             });
-            [{ id: 'cafeCheck', label: 'Café expresso' }, { id: 'ponqueCheck', label: 'Ponquecito casero' }].forEach(ex => {
-                const cb = document.getElementById(ex.id);
-                if (cb && cb.checked) {
-                    selected.push(ex.label);
-                    total += parseInt(cb.getAttribute('data-price'));
-                }
-            });
+            
             document.getElementById('confNombre').textContent = 'Gracias por elegirnos, ' + nombre.split(' ')[0] + '.';
             document.getElementById('confDia').textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + ' ' + p[2] + '/' + p[1] + '/' + p[0];
             document.getElementById('confHora').textContent = timeSelect.value;
             document.getElementById('confServ').textContent = selected.join(', ');
             document.getElementById('confDur').textContent = liveDuration.textContent;
-            document.getElementById('confTotal').textContent = '$' + total;
+            total = Math.round(total * 100) / 100;
+            document.getElementById('confTotal').textContent = fmtUsd(total);
+            document.getElementById('confCup').textContent = TASA > 0 ? fmtCup(total * TASA) : '';
             document.getElementById('confirmBox').classList.add('open');
         }
 
         function cerrarConfirmacion() {
             document.getElementById('confirmBox').classList.remove('open');
             document.querySelectorAll('.service-item.selected').forEach(el => el.classList.remove('selected'));
-            document.querySelectorAll('input[name="service"], #cafeCheck, #ponqueCheck').forEach(cb => { cb.checked = false; });
+            document.querySelectorAll('input[name="service"]').forEach(cb => { cb.checked = false; });
             dateInput.value = '';
             acceptTerms.checked = false;
             submitBtn.textContent = 'Confirmar';
@@ -937,5 +1132,99 @@ phoneInput.addEventListener('input', async () => {
             if (e.persisted && homeScreen.classList.contains('active') && !document.getElementById('confirmBox').classList.contains('open')) recargarFresco();
         });
     </script>
+<div id="tiendaBox">
+  <p class="tienda-carga" id="tiendaCarga">Cargando tienda...</p>
+  <div class="tienda-vacia hidden" id="tiendaVacia">
+    <div class="prox-banner">
+      <b>Próximamente</b>
+      <small>Estamos preparando productos para la tienda. Muy pronto estarán disponibles aquí; mantente atento.</small>
+    </div>
+  </div>
+</div>
+<nav class="nav" id="nav">
+  <button type="button" data-v="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></svg>Inicio</button>
+  <button type="button" data-v="citas"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>Reservar</button>
+  <button type="button" data-v="tienda"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8 8a4 4 0 0 1 8 0"/></svg>Tienda</button>
+</nav>
+<script>
+const ARCHIVO_TIENDA="tienda.html";
+let marco=null;
+const caja=document.getElementById('tiendaBox');
+function marca(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+function sesionATienda(){
+  const w=marco&&marco.contentWindow;
+  if(w&&typeof w.actualizarUsuario==='function')w.actualizarUsuario();
+}
+let pendienteTienda=false;
+function sesionGuardada(){try{return (localStorage.getItem('mono_nombre')||'').trim().length>=2&&/^[0-9]{8}$/.test(localStorage.getItem('mono_tel')||'')}catch(e){return false}}
+function pedirSesion(){
+  pendienteTienda=true;cerrarTienda();showScreen('home');marca('inicio');
+  const a=document.getElementById('avisoSesion');a.textContent='Para ver la tienda, escribe primero tu nombre y teléfono y toca Entrar.';a.classList.remove('hidden');try{nameInput.focus()}catch(e){}
+}
+function cerrarTienda(){
+  if(caja.style.display==='block'){cargarDatos();validarLogin();document.querySelectorAll('.hello span').forEach(s=>{s.textContent=nameInput.value.trim().split(' ')[0]})}
+  caja.style.display='none';document.body.style.overflow=''}
+// Comprueba si hay productos activos; si no, muestra cartel de próximos
+// La tienda (y sus fotos) solo se descarga la primera vez que se entra
+function abrirTienda(){
+  if(!sesionGuardada()){pedirSesion();return false}
+  caja.style.display='block';document.body.style.overflow='hidden';
+  const carga=document.getElementById('tiendaCarga');
+  const vacia=document.getElementById('tiendaVacia');
+  if(carga)carga.classList.add('hidden');
+  if(vacia)vacia.classList.add('hidden');
+  if(marco){marco.style.display='block';sesionATienda();return true}
+  if(carga){carga.textContent='Cargando tienda...';carga.classList.remove('hidden')}
+  marco=document.createElement('iframe');marco.title='Tienda';
+  marco.onload=function(){
+    const d=marco.contentDocument;
+    if(d)d.addEventListener('click',e=>{
+      const a=e.target.closest('a'),r=d.querySelector('.lnkres');
+      if(a&&r&&a.getAttribute('href')===r.getAttribute('href')){e.preventDefault();irCitas()}
+    },true);
+    if(carga)carga.classList.add('hidden');
+  };
+  marco.src=ARCHIVO_TIENDA;caja.appendChild(marco);return true;
+}
+function haySesion(){
+  try{const n=localStorage.getItem('mono_nombre'),t=localStorage.getItem('mono_tel');
+    return !!n&&!!t&&n===nameInput.value.trim()&&t===phoneInput.value.trim()}catch(e){return !btnStart.disabled}
+}
+function irCitas(){
+  pendienteTienda=false;cerrarTienda();
+  document.getElementById('avisoSesion').textContent='Para reservar, escribe primero tu nombre y teléfono y toca Entrar.';
+  if(!homeScreen.classList.contains('active')){marca('citas');return}
+  if(haySesion()&&!btnStart.disabled){btnStart.click();return}
+  marca('inicio');
+  document.getElementById('avisoSesion').classList.remove('hidden');
+  if(btnStart.disabled)nameInput.focus();
+}
+[nameInput,phoneInput].forEach(x=>x.addEventListener('input',()=>document.getElementById('avisoSesion').classList.add('hidden')));
+btnStart.addEventListener('click',()=>document.getElementById('avisoSesion').classList.add('hidden'));
+btnStart.addEventListener('click',()=>{if(pendienteTienda){pendienteTienda=false;if(abrirTienda())marca('tienda')}});
+document.querySelectorAll('.hello').forEach(el=>{
+  el.setAttribute('role','button');el.setAttribute('aria-label','Cambiar nombre y teléfono');
+  el.addEventListener('click',()=>{showScreen('home');nameInput.focus();nameInput.select()});
+});
+document.getElementById('nav').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
+  if(v==='inicio'){cerrarTienda();showScreen('home')}
+  else if(v==='tienda'){pendienteTienda=false;if(abrirTienda())marca('tienda')}
+  else irCitas();
+};
+const mostrarAntes=showScreen;
+showScreen=function(n){mostrarAntes(n);marca(n==='home'?'inicio':'citas')};
+const frescoAntes=recargarFresco;
+recargarFresco=function(){if(caja.style.display!=='block')frescoAntes()};
+
+btnStart.addEventListener('click',function(){
+  const n=nameInput.value.trim().split(' ')[0];
+  ['helloChip','helloChip2'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span></span>';
+    el.lastChild.textContent=n;
+  });
+});
+</script>
 </body>
 </html>
