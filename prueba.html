@@ -999,10 +999,15 @@ phoneInput.addEventListener('input', async () => {
             e.preventDefault();
             if (submitBtn.disabled) return;
             const nombre = nameInput.value.trim();
-            const telefono = phoneInput.value.trim();
+            // Solo 8 dígitos: evita +53, espacios o guiones del autocompletado del iPhone
+            const telefono = phoneInput.value.replace(/\D/g, "").slice(-8);
             const turnoSeleccionado = timeSelect.value;
             const fecha = dateInput.value;
-            if (!nombre || !telefono || !fecha || !turnoSeleccionado) { validateSubmit(); return; }
+            if (!nombre || telefono.length !== 8 || !fecha || !turnoSeleccionado) {
+                if (telefono.length && telefono.length !== 8) alert("El teléfono debe tener 8 dígitos (sin código de país).");
+                validateSubmit(); return;
+            }
+            phoneInput.value = telefono;
             if (fecha < getTodayStr() || (fecha === getTodayStr() && slotYaPaso(turnoSeleccionado))) {
                 alert('Ese horario ya pasó. Elige otro turno disponible.');
                 updateTimeSlots();
@@ -1044,21 +1049,23 @@ phoneInput.addEventListener('input', async () => {
             if (error) {
                 submitBtn.textContent = textoOriginal;
                 validateSubmit();
-                if (error.message && error.message.includes('LIMITE_SEMANAL')) {
-                    alert('Este numero de telefono ya tiene 3 citas reservadas esta semana. Si necesitas otro turno, escribenos directo por WhatsApp.');
-                } else if (error.message && error.message.includes('CLIENTE_BLOQUEADO')) {
-    alert('Ese horario se acaba de ocupar. Elige otro turno disponible.');
-    updateTimeSlots();
-} else if (error.code === '23505') {
-                    alert('Ese horario se acaba de ocupar. Elige otro turno disponible.');
+                const msg = (error.message || "") + " " + (error.details || "") + " " + (error.hint || "");
+                const code = error.code || "";
+                if (msg.includes("LIMITE_SEMANAL")) {
+                    alert("Este número ya tiene el máximo de citas de esta semana. Si necesitas otro turno, escríbenos por WhatsApp.");
+                } else if (msg.includes("CLIENTE_BLOQUEADO") || msg.includes("BLOQUEADO") && !msg.includes("LIMITE")) {
+                    alert("Este número no puede reservar por ahora. Contáctanos por WhatsApp.");
+                } else if (code === "23505" || msg.includes("duplicate") || msg.includes("unique")) {
+                    alert("Ese horario se acaba de ocupar. Elige otro turno disponible.");
                     updateTimeSlots();
-                } else if (error.message && error.message.includes('BLOQUEADO')) {
-                    alert('Ese horario no está disponible. Elige otro turno.');
-                    updateTimeSlots();
-                } else if (error.code === 'NETWORK') {
-                    alert('No hay conexión en este momento. Revisa tu señal e intenta de nuevo.');
+                } else if (code === "NETWORK" || msg.includes("Failed to fetch") || msg.includes("network")) {
+                    alert("No hay conexión en este momento. Revisa tu señal e intenta de nuevo.");
+                } else if (msg.includes("permission denied") || code === "42501") {
+                    alert("No se pudo guardar la cita (permiso). Avisa al barbero para revisarlo.");
                 } else {
-                    alert('No se pudo completar la reserva. Intenta de nuevo en unos segundos.');
+                    // Mensaje claro + detalle corto para diagnosticar sin quedar a ciegas
+                    const corto = (error.message || "Error desconocido").slice(0, 140);
+                    alert("No se pudo completar la reserva.\n\n" + corto);
                 }
                 return;
             }

@@ -207,6 +207,10 @@ body{background:#f8f4ea;color:#111a2b}
 .quick a:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23bf9b55'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'3'%20y%3D'3'%20width%3D'18'%20height%3D'18'%20rx%3D'5'%2F%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'4'%2F%3E%3Cpath%20d%3D'M17.5%206.5h.01'%2F%3E%3C%2Fsvg%3E")}
 .quick a:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23bf9b55'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'9'%2F%3E%3Cpath%20d%3D'M13%2021v-8h3M10%2013h3V9.500c0-1.500%201-2.500%203-2.500'%2F%3E%3C%2Fsvg%3E")}
 @media(max-width:380px){.quick a::before{display:none}}
+/* layout final 2 columnas — anula lista de una fila */
+.list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px;padding:12px 0}
+.list .it{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+.list .im{width:100%!important;height:auto!important;aspect-ratio:5/3}
 </style>
 </head>
 <body>
@@ -258,7 +262,7 @@ const imgUrl=p=>p?SB_URL+"/storage/v1/object/public/productos/"+encodeURICompone
 const num=n=>(Math.round(n*100)/100).toFixed(2);
 const usd=n=>"$"+num(n)+" USD";
 const cup=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")+" CUP";
-const tasa=()=>INFO&&+INFO.tasa>0?+INFO.tasa:0;
+const tasa=()=>INFO&&+INFO.tasa>0?+INFO.tasa:0; // tasa exacta de BD (tienda_info), sin recargo en front
 let INFO=null,CATS=[],PRODS=[],cat="all",CART={},ORD={tipo:"recoger"},USER=null,QS="";
 try{CART=JSON.parse(localStorage.getItem("mono_cart")||"{}")||{}}catch(e){CART={}}
 const guardaCart=()=>{try{localStorage.setItem("mono_cart",JSON.stringify(CART))}catch(e){}};
@@ -352,26 +356,9 @@ function abrirMenu(){
 }
 $("#dr").onclick=e=>{const b=e.target.closest("button[data-c]");if(!b)return;cat=b.dataset.c;QS="";$("#q").value="";$("#qx").classList.add("hidden");$("#dov").classList.add("hidden");pintaFiltro();pintaGrid()};
 $("#dov").onclick=e=>{if(e.target===$("#dov"))$("#dov").classList.add("hidden")};
-function pintaFiltro(){
-  const el=$("#fil");
-  if(QS||cat==="all"){el.classList.add("hidden");return}
-  const c=catsUsadas().find(x=>String(x.id)===String(cat));
-  el.innerHTML=`Categoría: <b>${esc(c?c.nombre:"")}</b> <button type="button" onclick="cat='all';pintaFiltro();pintaGrid()">Quitar &#10005;</button>`;
-  el.classList.remove("hidden");
-}
-function ctlHtml(p){
-  if(p.stock<1)return "";
-  const q=CART[p.id]||0;
-  return q?`<div class="mini"><button aria-label="Quitar uno" onclick="cambia(${p.id},-1)">&minus;</button><b>${q}</b><button aria-label="Añadir uno" onclick="cambia(${p.id},1)">+</button></div>`:`<button class="add" aria-label="Añadir al carrito" onclick="cambia(${p.id},1)">+</button>`;
-}
-function pintaGrid(){
-  let l;
-  if(QS){l=buscar(QS)||[];$("#res").textContent=l.length?l.length+" resultado"+(l.length!==1?"s":"")+" para “"+QS.trim()+"”":""}
-  else{$("#res").textContent="";l=PRODS.filter(p=>cat==="all"||(String(cat)==="0"?!CATS.some(c=>c.id===p.categoria_id):String(p.categoria_id)===String(cat)))}
-  if(!l.length){if(QS)$("#grid").innerHTML='<p class="msg">No encontramos “'+esc(QS.trim())+'”.<br>Prueba con otra palabra, por ejemplo: cera, fibra, barba o facial.</p>';else if(PRODS.length)$("#grid").innerHTML='<p class="msg">No hay productos en esta categoría.</p>';else $("#grid").innerHTML='<div class="prox-vacio"><b>Próximamente</b><small>Estamos preparando productos para la tienda. Muy pronto estarán disponibles aquí; mantente atento.</small></div>';return}
-  const T=tasa();
-  $("#grid").innerHTML=l.map(p=>`<article class="it"><div class="im${p.stock<1?" ag":""}" onclick="detalle(${p.id})">${p.imagen?`<img loading="lazy" decoding="async" alt="${esc(p.nombre)}" src="${imgUrl(p.imagen)}" onerror="this.remove()">`:"Sin foto"}${p.stock<1?'<span class="ag-t">Agotado</span>':""}</div><div class="tx" onclick="detalle(${p.id})"><div class="nm">${esc(p.nombre)}</div>${p.descripcion?`<div class="ds">${esc(p.descripcion)}</div>`:""}</div><div class="pr"><div class="pu">$${num(p.precio_usd)}<small>USD</small></div><div class="pc">${T?"= "+cup(p.precio_usd*T):""}</div><div class="ctl" id="ctl-${p.id}">${ctlHtml(p)}</div></div></article>`).join("");
-}
+/* pintaFiltro: diseño nuevo más abajo */
+/* ctlHtml: diseño nuevo más abajo */
+/* pintaGrid antiguo eliminado — queda el de 2 columnas */
 function detCtl(p){
   if(p.stock<1)return '<button class="btn" disabled>Agotado</button>';
   const q=CART[p.id]||0;
