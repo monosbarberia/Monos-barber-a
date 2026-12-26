@@ -258,7 +258,7 @@ select{height:38px}
 #home .logo{width:230px;max-width:68%;margin:0 auto 10px}
 #home .marca{font-size:.95rem}
 .hello{display:flex;align-items:center;gap:5px;font:600 .75rem var(--sans)}
-.hello svg{width:20px;height:20px;flex-shrink:0}
+.hello svg{width:16px;height:16px;flex-shrink:0}
 .hello span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-height:640px){
 #home .home-top{padding-top:18px;padding-bottom:16px}
@@ -322,7 +322,7 @@ body{background:#f8f4ea}
 #home .field-wrap:focus-within{border-color:#c8a15c;box-shadow:0 0 0 2px rgba(200,161,92,.25)}
 .dato b,.dato.total b,.resumen b,.resumen .t b{font-family:var(--sans);font-variant-numeric:lining-nums}
 #tiendaBox{background:#f8f4ea}
-.hello{cursor:pointer;min-height:44px}
+.hello{cursor:pointer;min-height:30px;margin:7px 0}
 .hello::after{content:"✎";font-size:.85rem;opacity:.8}
 #avisoSesion{margin:10px 0 0;text-align:center;font-size:.8rem;line-height:1.35;color:#8a7446}
 #home .home-top{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
@@ -1376,7 +1376,7 @@ btnStart.addEventListener('click',function(){
   box-shadow:0 6px 15px rgba(15,42,26,.18);
 }
 .back{color:var(--dorado-claro)}
-.hello{padding:4px 8px;border:1px solid rgba(236,217,168,.38);border-radius:999px;background:rgba(236,217,168,.12);color:#f3e3b3}
+.hello{padding:2px 10px;border:1px solid rgba(236,217,168,.38);border-radius:999px;background:rgba(236,217,168,.12);color:#f3e3b3}
 .titulo{align-items:center}
 .titulo h2,#services .titulo h2,#datetime .titulo h2{color:var(--verde-profundo)}
 .titulo span{padding:3px 7px;border-radius:999px;background:rgba(200,161,92,.16);color:#8a6a2f;font-weight:700}
@@ -1448,7 +1448,7 @@ input[type="date"],select{border-radius:12px}
 .info-btn{position:absolute;top:8px;right:8px;width:18px;height:18px;padding:0;border:1.3px solid #c8a15c;border-radius:50%;background:none;color:#a9823f;font:700 .72rem/1 Georgia,serif;cursor:pointer}
 .info-btn::after{content:"";position:absolute;inset:-9px}
 .service-item.selected .txt::before{content:"✓";position:absolute;top:7px;left:71px;width:17px;height:17px;border-radius:50%;background:#14603a;color:#fff;font-size:.7rem;font-weight:700;line-height:17px;text-align:center}
-.service-row.locked .service-item{opacity:.8;cursor:not-allowed}
+.service-row.locked .service-item{opacity:.45;filter:grayscale(.4);box-shadow:none;cursor:not-allowed}
 @media(max-width:400px){
 .service-item{gap:7px;padding-left:7px}
 .ico{width:44px;height:44px}
