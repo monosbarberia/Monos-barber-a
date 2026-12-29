@@ -3,7 +3,7 @@
    PUBLICO=false: solo funciona si abres la web con ?vip=1 (para probar).
    PUBLICO=true: funciona para todos los clientes. */
 (function(){
-const PUBLICO=false;
+const PUBLICO=true;
 try{if(/[?&]vip(=|&|$)/.test(location.search))localStorage.setItem('vip_test','1')}catch(e){}
 let probando=false;try{probando=localStorage.getItem('vip_test')==='1'}catch(e){}
 if(!PUBLICO&&!probando)return;
