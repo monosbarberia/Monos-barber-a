@@ -514,6 +514,11 @@ if(!PRODS.length){try{const g=JSON.parse(localStorage.getItem("mono_catalogo"));
 if(PRODS.length){pintaFiltro();pintaGrid()}
 cargar();
 </script>
-
+<style>
+/* FOTOS VERTICALES TIENDA */
+.list .im{aspect-ratio:3/4;height:auto;background:#f3efe6}
+.list .im img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
+.big{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;background:#f3efe6}
+</style>
 </body>
 </html>
