@@ -144,7 +144,7 @@ body{background:#f8f9fa}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:12px 0}
 .list .msg{grid-column:1/-1}
 .list .it{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 2px 8px rgba(17,26,43,.07)}
-.list .im{width:100%;height:auto;aspect-ratio:5/3;border-radius:9px;margin-bottom:8px}
+.list .im{position:relative;width:100%;height:auto;aspect-ratio:1/1;border-radius:9px;margin-bottom:8px;overflow:hidden;background:#f5f0e6}
 .list .tx{flex:1}
 .kat{font-size:.66rem;text-transform:uppercase;color:#7b8494;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.4em}
 .list .nm{font-size:.92rem;font-weight:700;color:#111a2b;-webkit-line-clamp:1}
@@ -160,7 +160,7 @@ body{background:#f8f9fa}
 .agr:disabled{background:#e6e9e1;color:#8c968d}
 .agr.q{justify-content:space-between;padding:0}
 .agr.q button{width:40px;height:32px;border:0;background:none;color:inherit;font-size:1.2rem;cursor:pointer}
-@supports not (aspect-ratio:1){.list .im{height:105px}}
+@supports not (aspect-ratio:1){.list .im{height:160px}}
 
 body{background:#f8f4ea;color:#111a2b}
 .hd,.hd .w{background-color:transparent}.hd{background:linear-gradient(115deg,#12301f,#25503a)}
@@ -210,7 +210,7 @@ body{background:#f8f4ea;color:#111a2b}
 /* layout final 2 columnas — anula lista de una fila */
 .list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px;padding:12px 0}
 .list .it{display:flex!important;flex-direction:column!important;align-items:stretch!important}
-.list .im{width:100%!important;height:auto!important;aspect-ratio:5/3}
+.list .im{width:100%!important;height:auto!important;aspect-ratio:1/1}
 </style>
 </head>
 <body>
@@ -515,10 +515,10 @@ if(PRODS.length){pintaFiltro();pintaGrid()}
 cargar();
 </script>
 <style>
-/* FOTOS VERTICALES TIENDA */
-.list .im{aspect-ratio:3/4;height:auto;background:#f3efe6}
-.list .im img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
-.big{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;background:#f3efe6}
+/* FOTOS PRODUCTO TIENDA — cuadradas y llenas, sin bandas */
+.list .im{aspect-ratio:1/1;height:auto;background:#f5f0e6;overflow:hidden}
+.list .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.big{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;background:#f5f0e6}
 </style>
 </body>
 </html>
