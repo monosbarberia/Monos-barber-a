@@ -1,4 +1,4 @@
-/* Corte VIP · 1:00 PM — Mono's Barbería
+/* Horario extra · 1:00 PM — Mono's Barbería
    Se carga con una sola línea al final de index.html.
    PUBLICO=false: solo funciona si abres la web con ?vip=1 (para probar).
    PUBLICO=true: funciona para todos los clientes. */
@@ -12,7 +12,7 @@ const VIP_SLOTS=['1:00 PM','1:30 PM'];
 let VIP=false;
 const $=s=>document.querySelector(s);
 
-/* ---------- Estilos del modo VIP ---------- */
+/* ---------- Estilos del modo horario extra ---------- */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .vip-banner{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:#5b1f3b;color:#f3e3b3;font-size:.76rem;line-height:1.35}
 .vip-banner b{font-size:.8rem;letter-spacing:1px;text-transform:uppercase;color:#e2c382}
@@ -37,7 +37,7 @@ body.vip #datetime .fw2{border-color:#d8b7c3}
 </style>`);
 
 /* ---------- Piezas nuevas en pantalla ---------- */
-const textoBanner='<b>Corte VIP · 1:00 PM</b><span>Horario extra. Precio doble. Máximo 2 servicios (30 min cada uno).</span><button type="button" class="vip-salir">Salir de VIP</button>';
+const textoBanner='<b>Horario extra</b><span>A la 1:00 P.M. Cada servicio cuesta el doble. Máximo 2 servicios.</span><button type="button" class="vip-salir">Salir del horario extra</button>';
 ['#services .prog','#datetime .prog'].forEach(sel=>{
   const el=$(sel);if(!el)return;
   const b=document.createElement('div');b.className='vip-banner hidden';b.innerHTML=textoBanner;el.after(b);
@@ -45,7 +45,7 @@ const textoBanner='<b>Corte VIP · 1:00 PM</b><span>Horario extra. Precio doble.
 const pista=$('#datetime .pista');
 const oferta=document.createElement('div');
 oferta.id='vipOferta';oferta.className='vip-oferta hidden';
-oferta.innerHTML='<b>¿No hay turno para tu día?</b>Reserva un <b style="display:inline">Corte VIP</b> a la 1:00 PM. Cuesta el doble y puedes elegir hasta 2 servicios.<button type="button" id="vipBtn">Corte VIP · 1:00 PM</button>';
+oferta.innerHTML='<b>¿No hay turno para el día que deseas?</b>Resérvate en el <b style="display:inline">horario extra</b> a la 1:00 P.M. Solo puedes elegir hasta dos servicios y cada servicio elegido cuesta el doble.<button type="button" id="vipBtn">Horario extra</button>';
 if(pista)pista.after(oferta);
 
 /* ---------- Precios dobles ---------- */
@@ -68,7 +68,7 @@ function applyVip(on){
 $('#vipBtn').onclick=()=>{showScreen('services');applyVip(true)};
 document.addEventListener('click',e=>{if(e.target.closest('.vip-salir'))applyVip(false)});
 
-/* ---------- Máximo 2 servicios en VIP ---------- */
+/* ---------- Máximo 2 servicios en horario extra ---------- */
 const tsOrig=toggleService;
 toggleService=function(label,group){
   if(VIP){
@@ -109,7 +109,7 @@ async function vipSlots(){
   timeSelect.innerHTML='<option value="">Cargando turnos...</option>';timeSelect.disabled=true;
   if(!await listos())return poner('Sin conexión. Cambia de fecha para reintentar');
   let r;try{r=await ocupados(f)}catch(e){return poner('Mala señal. Cambia de fecha para reintentar')}
-  if(!vipLibre(r,f,nVip()))return poner(r.cerrado?'Este día no hay turnos':'No hay hueco VIP este día');
+  if(!vipLibre(r,f,nVip()))return poner(r.cerrado?'Este día no hay turnos':'No hay hueco en horario extra este día');
   if(await telBloqueado())return poner('No hay turnos disponibles este día');
   timeSelect.innerHTML='<option value="">Elegir horario...</option><option value="1:00 PM">1:00 PM</option>';
   timeSelect.disabled=false;timeSelect.value='1:00 PM';validateSubmit();
@@ -144,7 +144,7 @@ cargarPrecios=async function(){
   if(era){dobla();updateSummary()}
 };
 
-/* ---------- Marca "VIP:" al guardar la cita ---------- */
+/* ---------- Marca "Horario extra:" al guardar la cita ---------- */
 function parchea(){
   const c=window.supabaseClient;
   if(!c)return false;
@@ -155,7 +155,7 @@ function parchea(){
     if(t==='turnos'&&q&&q.insert){
       const ins=q.insert.bind(q);
       q.insert=function(rows,o){
-        if(VIP&&Array.isArray(rows))rows=rows.map(r=>Object.assign({},r,{servicios:'VIP: '+r.servicios}));
+        if(VIP&&Array.isArray(rows))rows=rows.map(r=>Object.assign({},r,{servicios:'Horario extra: '+r.servicios}));
         return ins(rows,o);
       };
     }
@@ -171,8 +171,8 @@ const mcOrig=mostrarConfirmacion;
 mostrarConfirmacion=function(n){
   mcOrig(n);
   if(VIP){
-    $('#confirmBox h3').textContent='¡Tu cita VIP está reservada!';
-    const s=document.getElementById('confServ');s.textContent='VIP: '+s.textContent;
+    $('#confirmBox h3').textContent='¡Tu cita en horario extra está reservada!';
+    const s=document.getElementById('confServ');s.textContent='Horario extra: '+s.textContent;
   }
 };
 const ccOrig=cerrarConfirmacion;
